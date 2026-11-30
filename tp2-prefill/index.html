@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#06060f">
+    <meta name="description" content="Watch two M6 Macs run Forge C1 TP2 prefill, with GPU and Neural Engine work overlapping and partial results crossing a Thunderbolt 4 cable over RDMA.">
+    <title>Two M6 Macs over Thunderbolt 4 RDMA | ANEMLL</title>
+    <link rel="canonical" href="https://www.anemll.com/tp2-prefill/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ANEMLL">
+    <meta property="og:title" content="Two M6 Macs over Thunderbolt 4 RDMA">
+    <meta property="og:description" content="See the GPU + Neural Engine pipeline and both RDMA exchanges. In the matched 32K run, two Macs prefilled in 31.3 seconds vs 62.7 on one.">
+    <meta property="og:url" content="https://www.anemll.com/tp2-prefill/">
+    <meta property="og:image" content="https://www.anemll.com/tp2-prefill/poster.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Two M6 Macs each running the GPU on Tile B and the Neural Engine on Tile A.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@anemll">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #06060f;
+            --surface: #0d0d1a;
+            --border: #252538;
+            --text: #e4e4ef;
+            --muted: #ababca;
+            --accent: #a5b4fc;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 1rem/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        a { color: var(--accent); text-underline-offset: .2em; }
+        a:hover { color: var(--text); }
+        a:focus-visible, video:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(100% - 2rem, 60rem);
+            margin-inline: auto;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            padding-block: .7rem;
+            color: var(--text);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .brand img { display: block; object-fit: contain; }
+        main { padding-block: clamp(1.5rem, 4vw, 3rem); }
+        h1 {
+            margin: 0;
+            max-width: 21ch;
+            color: #f4f4fc;
+            font-size: clamp(1.95rem, 5vw, 3.25rem);
+            line-height: 1.08;
+            letter-spacing: -.045em;
+        }
+
+        .intro {
+            margin: .75rem 0 1.25rem;
+            max-width: 65ch;
+            color: var(--muted);
+        }
+
+        figure { margin: 0; }
+        video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface);
+        }
+
+        figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+        .benchmark { max-width: 70ch; margin: 1rem 0 .65rem; }
+        .sources { margin: 0; color: var(--muted); }
+        .sources a { display: inline-block; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/">
+                <img src="/AneMLL-robot.png" alt="" width="32" height="32">
+                ANEMLL
+            </a>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Two M6 Macs over Thunderbolt 4 RDMA</h1>
+        <p class="intro">Each Mac holds a shard of the Forge C1 model. During prefill, its GPU runs the mixer on one tile while its dual-cluster Neural Engine runs feed-forward on another. The Macs exchange and add partial results twice per layer.</p>
+        <figure>
+            <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="30-second animation of two-Mac TP2 prefill">
+                <source src="tp2-prefill.mp4" type="video/mp4">
+                <a href="tp2-prefill.mp4">Download the MP4 animation</a>.
+            </video>
+            <figcaption>Motion is slowed for illustration. <a href="tp2-prefill.mp4" download>Download MP4</a></figcaption>
+        </figure>
+        <p class="benchmark">In the matched 32K cold-prefill run, two Macs took <strong>31.3 s</strong> (1,027 tok/s) and one M6 took <strong>62.7 s</strong> (513 tok/s), using the same prompt and Forge C1 weights.</p>
+        <p class="sources">Architecture and benchmarks on
+            <a href="https://github.com/Anemll/anemll-forge/blob/1f6005666a5e2a7b0e147d9613431319aa2edb08/docs/papers/tp2-two-mac/paper.md">GitHub</a>,
+            <a href="https://x.com/anemll/article/2126745173648629797">X</a>, and
+            <a href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma">Hugging Face</a>.
+        </p>
+    </main>
+</body>
+</html>
