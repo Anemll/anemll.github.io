@@ -40,6 +40,9 @@
   .exhibit { margin-top: 1rem; padding: clamp(.75rem, 2.4vw, 1.25rem); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
   .exhibit header { display: flex; justify-content: space-between; align-items: center; gap: .45rem; }
   .exhibit > p { margin-top: .7rem; font-size: .875rem; color: var(--muted); }
+  .feed { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin-top: .65rem; font-size: .79rem; color: var(--muted); }
+  .feed b { color: var(--ink); font-weight: 650; }
+  .feed span[aria-hidden] { color: var(--mint); }
   .replay {
     flex-shrink: 0; color: var(--ink); background: #1c2b41; padding: .35rem .65rem;
     border: 1px solid #3c526e; border-radius: 7px; font: inherit; font-size: .75rem; cursor: pointer;
@@ -78,6 +81,13 @@
       <h2 id="engines-title">GPU + Neural Engine inside one Mac</h2>
       <button type="button" class="replay" aria-label="Replay the engine flow">Replay flow</button>
     </header>
+    <p class="feed">
+      <span>New prompt token IDs</span>
+      <span aria-hidden="true">→</span>
+      <span><b>One full feed</b> · 4,096 tokens</span>
+      <span aria-hidden="true">→</span>
+      <span><b>8 chunks</b> · 512 tokens each</span>
+    </p>
     <div id="engines" class="flow engines" role="group" aria-label="At the same moment, the next 512 prompt tokens enter the GPU and the first 512 enter the Neural Engine.">
       <canvas aria-hidden="true"></canvas>
       <div class="node gpu" data-node="gpu-in"><small>Next 512 prompt tokens</small><span class="tokens">D E F …</span></div>
@@ -103,6 +113,7 @@
       </div>
     </div>
     <p>Each layer does this twice. First the Macs exchange and add the GPU results, then they exchange and add the Neural Engine results.</p>
+    <p>The workers keep the attention cache and DeltaNet state in place for decode.</p>
   </section>
 
   <footer>

@@ -203,6 +203,10 @@
     .score:not([hidden]) { animation: none; }
     .stage[data-overlap] .unit.active::after { animation: none; background-position: center; }
   }
+  .worker-path { margin-top: 14px; color: var(--muted); font-size: .8rem; }
+  .worker-path summary { color: var(--ink); cursor: pointer; }
+  .worker-path li + li { margin-top: .35rem; }
+  .worker-path a { color: inherit; text-underline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -287,6 +291,16 @@
     <a href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" target="_blank" rel="noopener noreferrer">Hugging Face</a>.
   </p>
   <noscript><p>JavaScript is off. <a href="../">Watch the video instead</a>.</p></noscript>
+  <details class="worker-path">
+    <summary>How the server feeds the two workers</summary>
+    <ol>
+      <li>The server reuses a matching prompt prefix when available. The tokens that still need prefill go to the worker bridge.</li>
+      <li>The bridge chooses a prefill block size for the remaining tokens. A full 4,096-token feed runs as eight 512-token chunks. Shorter inputs can use smaller feeds or the verify-and-commit path for a short final tail.</li>
+      <li>On the token-ID path, the server puts IDs in shared memory and sends the worker a control message over the local socket. Each worker looks up embeddings locally. The Thunderbolt connection carries the partial results between Macs.</li>
+      <li>The workers update the attention cache and DeltaNet state in place as they process each feed. The final feed requests output logits, and decode continues with the same worker state.</li>
+    </ol>
+    <a href="https://github.com/Anemll/anemll-forge/blob/1f6005666a5e2a7b0e147d9613431319aa2edb08/docs/papers/tp2-two-mac/paper.md#45-prefill">Prefill architecture and benchmarks</a>
+  </details>
 </main>
 </body>
 </html>
