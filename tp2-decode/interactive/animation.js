@@ -28,23 +28,23 @@
   const tokenNames = ["Anchor", "A", "B", "C", "D", "E", "F", "G"];
   const scenes = [
     { at: 0, jump: 2, step: "Draft", cable: "Draft model runs across both Macs",
-      gpu: "Draft model shard", ane: "Draft vocabulary", cpu: "Residual and selection",
+      gpu: "Draft model shard", ane: "Draft vocabulary shard", cpu: "Residual and selection",
       title: "Draft seven tokens from one anchor",
       detail: "The GPUs run the small draft model. The ANEs score its vocabulary. The anchor plus seven proposals form an eight-row verify." },
-    { at: 4, jump: 4.35, step: "Attention / DeltaNet", cable: "Exchange 1 · 80 KiB each way",
-      gpu: "Attention / DeltaNet", ane: "Vocabulary scoring", cpu: "Add + normalize",
+    { at: 4, jump: 4.35, step: "Attention / DeltaNet", cable: "GPU exchange 1 · 80 KiB each way",
+      gpu: "Attention / DeltaNet", ane: "Vocabulary shard", cpu: "Add + normalize",
       title: "Run attention or DeltaNet, then exchange",
       detail: "Both GPUs take the same eight rows and run their own shard. Both Macs add the partial results, then the CPU handles the residual and normalization." },
-    { at: 10, jump: 13.15, step: "FFN + exchange", cable: "Exchange 2 · 80 KiB each way",
-      gpu: "Target FFN shard", ane: "Vocabulary scoring", cpu: "Add partials",
-      title: "Run feed-forward, then exchange again",
+    { at: 10, jump: 13.15, step: "Feed-forward", cable: "GPU exchange 2 · 80 KiB each way",
+      gpu: "Feed-forward shard", ane: "Vocabulary shard", cpu: "Add partials",
+      title: "Both GPUs also split feed-forward",
       detail: "The GPUs run feed-forward for their shards. A second sum completes the layer. Across 64 layers, an eight-row verify uses 128 exchanges." },
-    { at: 16, jump: 18.6, step: "Score", cable: "Exchange best tokens · 64–128 B, greedy",
-      gpu: "Prepare next draft", ane: "Score 124,160 entries", cpu: "Select candidates",
-      title: "The ANEs score the vocabulary",
-      detail: "After the last layer, each Mac scores half the vocabulary on its ANE while its GPU prepares inputs for the next draft." },
+    { at: 16, jump: 18.6, step: "ANE scoring", cable: "Compare best candidates · 64–128 B, greedy",
+      gpu: "Prepare next draft", ane: "124,160 vocabulary entries", cpu: "Select candidates",
+      title: "Each ANE scores half the possible next tokens",
+      detail: "Both ANEs score the current batch. Each handles 124,160 vocabulary entries while the GPUs prepare inputs for the next draft." },
     { at: 21, jump: 23.6, step: "Accept", cable: "Target results reach the API",
-      gpu: "Prepare next draft", ane: "Vocabulary scoring", cpu: "Accept and emit",
+      gpu: "Prepare next draft", ane: "Vocabulary shard", cpu: "Accept and emit",
       title: "Keep the matching prefix",
       detail: "In this greedy example, Mac 1 keeps A–D, emits the target’s E′ at the first mismatch, and drops the rest of the draft." },
     { at: benchmarkAt, jump: benchmarkAt, step: "Benchmark", cable: "",
@@ -232,11 +232,13 @@
         exchange(elapsed - 1.6, isMixer ? ["M₁", "M₂"] : ["F₁", "F₂"]);
       }
     } else if (position < 21) {
+      const t = position - 16;
       for (const mac of nodes) {
-        const t = position - 16;
-        travel(mac.sum, mac.ane, t / .8, "A–G", colors.ane);
+        if (t < 3.75) travel(mac.sum, mac.ane, t / .8, "A–G", colors.ane);
+        else travel(mac.ane, mac.sum, (t - 3.75) / .7, "Top", colors.ane);
         if (t > .5) marker(mac.gpu, "Next", colors.gpu);
       }
+      if (t >= 4.45) path([west, east], colors.link, 2.5, .8);
     } else if (position >= 22.3 && position < 23) {
       const output = batchPoint(3);
       travel(nodes[0].sum, { x: output.x, y: output.y - 14 }, (position - 22.3) / .7, "A–D + E′", colors.link);
@@ -288,7 +290,8 @@
       score.hidden = index !== scenes.length - 1;
       for (const [rank, mac] of units.entries()) {
         mac.gpu.querySelector("[data-job]").textContent = scene.gpu;
-        mac.ane.querySelector("[data-job]").textContent = scene.ane;
+        mac.ane.querySelector("[data-job]").textContent = scene.ane.includes("shard")
+          ? scene.ane + " " + (rank + 1) : scene.ane;
         mac.sum.querySelector("[data-job]").textContent = rank === 1 && index === 4 ? "Local state" : scene.cpu;
       }
       chapters.forEach((button, i) => {

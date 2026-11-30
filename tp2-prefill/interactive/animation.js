@@ -11,7 +11,6 @@
   const payload = document.getElementById("payload");
   const chapterBar = document.getElementById("chapters");
   const tileBatches = [...stage.querySelectorAll("[data-tile-batch]")];
-  const tileJobs = [...stage.querySelectorAll("[data-tile-job]")];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const colors = { gpu: "#77bbff", ane: "#ffbf77", link: "#7ff6da", b: "#c1a3ff", edge: "#4a697c" };
   const units = [...stage.querySelectorAll(".mac")].map(mac => ({
@@ -23,22 +22,18 @@
   const duration = 30;
   const scenes = [
     { at: 0, jump: 1.5, step: "Token IDs", cable: "Token IDs",
-      jobs: ["Token IDs shared", "Waiting to start"],
-      title: "One prompt reaches both Macs", detail: "Mac 1 sends the token IDs. Each Mac looks up its own embeddings." },
+      title: "One prompt reaches both Macs", detail: "Both Macs see the same token IDs. Each computes its shard of the model for those tokens." },
     { at: 4, jump: 6.6, step: "GPU", cable: "Idle",
-      jobs: ["Attention or DeltaNet on both GPUs", "Waiting to start"],
-      title: "Tile A enters both GPUs", detail: "Each GPU runs its own attention or DeltaNet shard across Tile A’s 512 tokens." },
-    { at: 8, jump: 10.2, step: "Exchange 1", cable: "Tile A partials · 5 MiB each way",
-      jobs: ["RDMA exchange and sum", "Waiting to start"],
-      title: "The Macs swap and add Tile A’s partials", detail: "Each sends its partial over Thunderbolt, then adds the one it receives. Both end up with the same sum." },
+      schedule: "start",
+      title: "The first 512 prompt tokens enter both GPUs", detail: "Both GPUs process Chunk A. Each runs its own attention or DeltaNet shard." },
+    { at: 8, jump: 10.2, step: "GPU results", cable: "Exchange 1 · GPU results · 5 MiB each way",
+      title: "RDMA exchange 1 adds both GPUs’ results", detail: "Each Mac sends its partial attention or DeltaNet output. Adding the two partials gives both Macs the same result for Chunk A." },
     { at: 13, jump: 16, step: "Overlap", cable: "Between exchanges",
-      jobs: ["Feed-forward on both ANEs", "Attention or DeltaNet on both GPUs"],
-      title: "Tile A enters the ANEs as Tile B enters the GPUs", detail: "On each Mac, the GPU processes the new tile while the dual-cluster ANE runs feed-forward for the previous tile." },
-    { at: 18, jump: 20.2, step: "Exchange 2", cable: "Feed-forward partials · 5 MiB each way",
-      jobs: ["Second RDMA sum, then next layer", "Pipeline continues"],
-      title: "The Macs swap and add the feed-forward partials", detail: "The second exchange completes Tile A’s layer output. It advances to the next layer and the pattern repeats across all 64 layers." },
+      schedule: "overlap",
+      title: "Both ANEs work on A while both GPUs start B", detail: "The ANEs run separate feed-forward channels for the first 512 tokens. At the same time, the GPUs start the next 512." },
+    { at: 18, jump: 20.2, step: "ANE results", cable: "Exchange 2 · ANE results · 5 MiB each way",
+      title: "RDMA exchange 2 adds both ANEs’ results", detail: "The Macs exchange and add the partial feed-forward outputs. Chunk A now has its complete layer output on both Macs." },
     { at: 25, jump: 25, step: "Benchmark", cable: "",
-      jobs: ["", ""],
       title: "The same 32K prefill takes half the time", detail: "Measured in the Nov. 27 matched cold-prefill run." },
   ];
 
@@ -156,8 +151,8 @@
   }
 
   function exchange(elapsed, source, isFeedForward) {
-    const label = ["A₁", "A₂"];
-    const partialColor = [colors.gpu, colors.b];
+    const accelerator = isFeedForward ? "ANE" : "GPU";
+    const partialColor = colors[source];
     const offset = width < 610 ? 11 : 16;
     const west = { x: ports[0], y: cableY };
     const east = { x: ports[1], y: cableY };
@@ -181,13 +176,14 @@
       const rise = rank ? offset : -offset;
       const from = { x: origin.x, y: origin.y + rise };
       const to = { x: destination.x, y: destination.y + rise };
+      const label = accelerator + " " + (rank + 1);
       if (elapsed < 1) {
-        travel(mac[source], from, elapsed, label[rank], partialColor[rank]);
+        travel(mac[source], from, elapsed, label, partialColor);
       } else if (elapsed < 3.05) {
         path([from, to], colors.link, 1.5, .35);
-        travel(from, to, (elapsed - 1) / 2.05, label[rank], partialColor[rank]);
+        travel(from, to, (elapsed - 1) / 2.05, label, partialColor);
       } else {
-        travel(to, nodes[1 - rank].sum, (elapsed - 3.05) / .7, label[rank], partialColor[rank]);
+        travel(to, nodes[1 - rank].sum, (elapsed - 3.05) / .7, label, partialColor);
       }
     }
   }
@@ -238,7 +234,7 @@
       title.textContent = scene.title;
       detail.textContent = scene.detail;
       payload.textContent = scene.cable;
-      tileJobs.forEach((label, rank) => { label.textContent = scene.jobs[rank]; });
+      stage.dataset.schedule = scene.schedule || "";
       score.hidden = index !== scenes.length - 1;
       chapters.forEach((button, i) => {
         if (i === index) button.setAttribute("aria-current", "step");

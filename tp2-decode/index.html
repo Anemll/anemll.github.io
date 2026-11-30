@@ -109,7 +109,7 @@
     </header>
     <main class="container">
         <h1>Two-Mac TP2 decoding over Thunderbolt 4 RDMA</h1>
-        <p class="intro">Follow proposals A–G through one eight-row speculative verify. Each GPU runs attention or DeltaNet, then feed-forward for its shard. Two RDMA exchanges per layer join the results. The Neural Engines score the current batch while the GPUs prepare the next draft. <a href="interactive/">Open the interactive animation</a>.</p>
+        <p class="intro">Both GPUs split each layer, including attention or DeltaNet and feed-forward. Two RDMA exchanges per layer add the GPU results. After the last layer, the ANEs each score half of the same 248,320-token vocabulary. The Macs compare top candidates while the GPUs prepare the next draft. <a href="interactive/">Open the interactive animation</a>.</p>
         <figure>
             <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="30-second animation of two-Mac speculative decoding">
                 <source src="tp2-decode.mp4" type="video/mp4">

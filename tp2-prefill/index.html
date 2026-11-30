@@ -15,7 +15,7 @@
     <meta property="og:image" content="https://www.anemll.com/tp2-prefill/poster.jpg">
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="720">
-    <meta property="og:image:alt" content="Two M6 Macs each running the GPU on Tile B and the Neural Engine on Tile A.">
+    <meta property="og:image:alt" content="Both Macs run the GPUs on the next prompt chunk while the ANEs finish the previous chunk.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@anemll">
     <style>
@@ -109,7 +109,7 @@
     </header>
     <main class="container">
         <h1>Two M6 Macs over Thunderbolt 4 RDMA</h1>
-        <p class="intro">Each Mac holds a shard of the Forge C1 model. During prefill, its GPU runs the mixer on one tile while its dual-cluster Neural Engine runs feed-forward on another. The Macs exchange and add partial results twice per layer. <a href="interactive/">Open the interactive animation</a>.</p>
+        <p class="intro">Both Macs process the same prompt chunk with different weight shards. The GPUs split attention or DeltaNet, then RDMA exchange 1 adds their results. The Neural Engines split feed-forward, and exchange 2 adds those results. Once the pipeline fills, both GPUs can start the next 512-token chunk while both ANEs work on the previous one. <a href="interactive/">Open the interactive animation</a>.</p>
         <figure>
             <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="30-second animation of two-Mac TP2 prefill">
                 <source src="tp2-prefill.mp4" type="video/mp4">

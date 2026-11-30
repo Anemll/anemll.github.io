@@ -150,20 +150,29 @@
   .chapters button[aria-current="step"] { color: var(--link); background: #142732; }
   .aside { margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.6; }
   .aside a { color: inherit; text-underline-offset: 2px; }
-  .tile-strip {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px;
-    margin: 0 clamp(14px, 3.3vw, 34px) 13px; padding-top: 8px; border-top: 1px solid var(--line);
+  .tile-schedule { padding: 0 clamp(14px, 3.3vw, 34px) 12px; }
+  .tile-schedule table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .tile-schedule caption { padding-bottom: 5px; text-align: left; color: var(--muted); font-size: 11px; }
+  .tile-schedule th, .tile-schedule td {
+    padding: 5px clamp(3px, 1.25vw, 13px); border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--muted); text-align: left;
   }
-  .tile-strip section { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 8px; }
-  .tile-strip p { font-size: 11px; color: var(--muted); }
-  .tile-strip b { color: var(--ink); }
+  .tile-schedule thead th { font-weight: 600; }
+  .tile-schedule thead th:first-child { width: 25%; }
+  .tile-schedule tbody th { font-weight: 650; }
+  .tile-schedule tr:first-child > th[scope="row"] { color: var(--gpu); }
+  .tile-schedule tr:last-child > th[scope="row"] { color: var(--ane); }
+  .tile-schedule td b { margin-right: 5px; color: var(--ink); font-weight: 600; }
+  .tile-schedule [data-when="overlap"] { background: #14262f; }
+  .tile-schedule thead [data-when="overlap"] { color: var(--link); }
+  .stage[data-schedule="start"] [data-when="start"],
+  .stage[data-schedule="overlap"] [data-when="overlap"] { background: #1b3340; }
   .tile-batch { display: inline-flex; gap: 3px; color: var(--gpu); }
-  .tile-strip section:nth-child(2) .tile-batch { color: var(--tile-b); }
+  .tile-batch[data-tile="b"] { color: var(--tile-b); }
   .tile-batch span {
     display: grid; place-items: center; min-width: 19px; height: 19px; border-radius: 4px;
     border: 1px solid currentColor; font: 600 11px ui-monospace, monospace;
   }
-  .tile-strip section p:last-child { flex-basis: 100%; text-align: center; }
   @media (max-height: 730px) and (min-width: 611px) {
     .film { padding-top: 19px; padding-bottom: 10px; }
     .masthead { margin-bottom: 15px; }
@@ -201,9 +210,9 @@
   <header class="masthead">
     <div>
       <h1>Two Macs. <span>One model.</span></h1>
-      <p>Inside a 32K prefill with GPUs and dual-cluster Neural Engines</p>
+      <p>Prefill · The GPUs split attention. The Neural Engines split feed-forward.</p>
     </div>
-    <span class="model">FORGE C1 / TP2</span>
+    <span class="model">TP2 ACROSS BOTH MACS</span>
   </header>
 
   <section class="stage" id="stage" aria-label="Animated data flow between two M6 Macs">
@@ -213,8 +222,8 @@
           <div><h2 id="mac-1">Mac 1</h2><p>32 GB · Weight shard 1</p></div>
           <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
         </header>
-        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
-        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet shard 1</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward · 8,192 channels</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="sum"><div><strong>Add</strong><small>Local + remote</small></div><i data-anchor></i></div>
       </section>
       <div class="wire-label"><strong>TB4 RDMA</strong><span id="payload">Token IDs</span></div>
@@ -223,22 +232,30 @@
           <div><h2 id="mac-2">Mac 2</h2><p>24 GB · Weight shard 2</p></div>
           <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
         </header>
-        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
-        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet shard 2</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward · 9,216 channels</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="sum"><div><strong>Add</strong><small>Local + remote</small></div><i data-anchor></i></div>
       </section>
     </div>
-    <div class="tile-strip" aria-label="Example tokens in two 512-token prefill tiles">
-      <section>
-        <p><b>Tile A</b> · 512 tokens</p>
-        <span class="tile-batch" data-tile-batch aria-label="Example tokens A, B, C"><span>A</span><span>B</span><span>C</span><span aria-hidden="true">…</span></span>
-        <p data-tile-job>Token IDs shared</p>
-      </section>
-      <section>
-        <p><b>Tile B</b> · 512 tokens</p>
-        <span class="tile-batch" data-tile-batch aria-label="Example tokens D, E, F"><span>D</span><span>E</span><span>F</span><span aria-hidden="true">…</span></span>
-        <p data-tile-job>Waiting to start</p>
-      </section>
+    <div class="tile-schedule">
+      <table>
+        <caption>Prompt chunks · 512 tokens each</caption>
+        <thead>
+          <tr><th scope="col">Engine pair</th><th scope="col" data-when="start">Start</th><th scope="col" data-when="overlap">Same moment</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Both GPUs</th>
+            <td data-when="start"><b>Chunk A</b><span class="tile-batch" data-tile-batch aria-label="Example tokens A, B, C"><span>A</span><span>B</span><span>C</span><span aria-hidden="true">…</span></span></td>
+            <td data-when="overlap"><b>Chunk B</b><span class="tile-batch" data-tile-batch data-tile="b" aria-label="Example tokens D, E, F"><span>D</span><span>E</span><span>F</span><span aria-hidden="true">…</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Both ANEs</th>
+            <td data-when="start">Waiting for Chunk A</td>
+            <td data-when="overlap"><b>Chunk A</b><span class="tile-batch" aria-label="Example tokens A, B, C"><span>A</span><span>B</span><span>C</span><span aria-hidden="true">…</span></span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
     <canvas id="motion" aria-hidden="true"></canvas>
     <section class="score" id="score" aria-label="Matched prefill benchmark" hidden>
@@ -253,7 +270,7 @@
 
   <section class="caption" aria-live="polite" aria-atomic="true">
     <h2 id="chapter-title">One prompt reaches both Macs</h2>
-    <p id="chapter-detail">Mac 1 sends the token IDs. Each Mac looks up its own embeddings.</p>
+    <p id="chapter-detail">Both Macs see the same token IDs. Each computes its shard of the model for those tokens.</p>
   </section>
 
   <div class="transport">

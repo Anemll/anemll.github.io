@@ -219,9 +219,9 @@
   <header class="masthead">
     <div>
       <h1>Two Macs. <span>One decode cycle.</span></h1>
-      <p>Speculative decoding with GPUs and dual-cluster Neural Engines</p>
+      <p>Decode · The GPUs split the layers. The Neural Engines split vocabulary scoring.</p>
     </div>
-    <span class="model">FORGE C1 / TP2</span>
+    <span class="model">TP2 ACROSS BOTH MACS</span>
   </header>
 
   <section class="stage" id="stage" aria-label="Animated data flow between two M6 Macs">
@@ -232,7 +232,7 @@
           <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
         </header>
         <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small data-job>Draft model shard</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
-        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small data-job>Draft vocabulary</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small data-job>Draft vocabulary shard 1</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="sum"><div><strong>CPU</strong><small data-job>Residual and selection</small></div><i data-anchor></i></div>
       </section>
       <div class="wire-label"><strong>TB4 RDMA</strong><span id="payload">Draft model runs across both Macs</span></div>
@@ -242,7 +242,7 @@
           <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
         </header>
         <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small data-job>Draft model shard</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
-        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small data-job>Draft vocabulary</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small data-job>Draft vocabulary shard 2</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="sum"><div><strong>CPU</strong><small data-job>Residual and selection</small></div><i data-anchor></i></div>
       </section>
     </div>
