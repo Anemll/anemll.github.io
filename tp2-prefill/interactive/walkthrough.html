@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e18">
+<title>Two M6 Macs over Thunderbolt 4 RDMA · Interactive | ANEMLL</title>
+<meta name="description" content="Play or scrub the 32K prefill animation. Follow GPU and Neural Engine work on two M6 Macs and both Thunderbolt 4 RDMA exchanges.">
+<link rel="canonical" href="https://www.anemll.com/tp2-prefill/interactive/walkthrough.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ANEMLL">
+<meta property="og:title" content="Two M6 Macs over Thunderbolt 4 RDMA · Interactive | ANEMLL">
+<meta property="og:description" content="Play or scrub the 32K prefill animation. Follow GPU and Neural Engine work on two M6 Macs and both Thunderbolt 4 RDMA exchanges.">
+<meta property="og:url" content="https://www.anemll.com/tp2-prefill/interactive/walkthrough.html">
+<meta property="og:image" content="https://www.anemll.com/tp2-prefill/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@anemll">
+<script src="animation.js?v=51f37d4" defer></script>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #f4f8ff;
+    --muted: #a8b9d0;
+    --line: #283752;
+    --panel: #101b2c;
+    --gpu: #77bbff;
+    --ane: #ffbf77;
+    --link: #7ff6da;
+    --tile-b: #c1a3ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #080e18;
+    color: var(--ink);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .film { max-width: 1160px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 60px) 24px; }
+  .masthead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(33px, 6vw, 68px); line-height: 1; letter-spacing: -.065em; font-weight: 740; }
+  h1 span { color: var(--gpu); }
+  .masthead p { color: var(--muted); margin-top: 9px; font-size: clamp(13px, 1.8vw, 17px); }
+  .model { color: var(--ink); margin-bottom: 4px; font: 12px ui-monospace, monospace; }
+  .stage {
+    position: relative; isolation: isolate; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: radial-gradient(ellipse at 50% 68%, #142c34 0, #111c2f 44%, #0a121f 80%);
+    box-shadow: 0 28px 78px #0005;
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(#8195ba14 1px, transparent 1px), linear-gradient(90deg, #8195ba14 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse, black, transparent 78%);
+  }
+  .topology {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(94px, .72fr) minmax(0, 1fr);
+    align-items: end; padding: clamp(14px, 3.3vw, 34px); min-height: 318px;
+  }
+  .mac {
+    display: grid; gap: 10px; min-width: 0; position: relative; padding: 14px clamp(9px, 1.5vw, 17px) 15px;
+    border: 1px solid #41536d; border-radius: 15px;
+    background: linear-gradient(145deg, #253549 0%, #142033 34%, #101828 85%);
+    box-shadow: 0 5px 0 #070f1c, 0 7px 0 #344259, 0 17px 27px #03080ecc, inset 0 1px #7289aa44;
+  }
+  .mac:last-child { grid-column: 3; }
+  .mac header { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; padding-bottom: 6px; }
+  .mac h2 { font-size: clamp(16px, 2.2vw, 25px); letter-spacing: -.045em; }
+  .mac header p { margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .mac-ports {
+    flex: 0 0 13px; width: 13px; display: grid; gap: 3px; padding: 5px 2px;
+    border-radius: 4px; border: 1px solid #7688a4; background: #a0aec3;
+    box-shadow: 0 3px 5px #0007;
+  }
+  .mac-ports i { width: 7px; height: 3px; border-radius: 2px; background: #273447; }
+  .unit {
+    --unit-color: var(--gpu);
+    position: relative; min-height: 53px; display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    padding: 7px 9px 7px 11px; border: 1px solid var(--line); border-radius: 8px;
+    background: #0b1525; transition: border-color .25s, background .25s, box-shadow .25s;
+  }
+  .unit [data-anchor] { position: absolute; inset: auto 25% 50% auto; width: 0; height: 0; }
+  .unit[data-unit="ane"] { --unit-color: var(--ane); }
+  .unit[data-unit="sum"] { --unit-color: var(--link); }
+  .unit strong { display: block; font-size: 14px; color: var(--unit-color); }
+  .unit small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .unit.active {
+    border-color: var(--unit-color);
+    background: color-mix(in srgb, var(--unit-color) 13%, #0b1525);
+    box-shadow: inset 0 0 15px color-mix(in srgb, var(--unit-color) 15%, transparent), 0 0 18px color-mix(in srgb, var(--unit-color) 17%, transparent);
+  }
+  .stage[data-overlap] .unit.active::after {
+    content: ""; position: absolute; bottom: 0; left: 7%; right: 7%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--unit-color), transparent);
+    background-size: 45% 100%; background-repeat: no-repeat;
+    animation: concurrent-work 1.3s linear infinite paused;
+  }
+  .stage[data-playing] .unit.active::after { animation-play-state: running; }
+  @keyframes concurrent-work {
+    from { background-position: -65% 0; }
+    to { background-position: 165% 0; }
+  }
+  .cores { display: grid; grid-template-columns: repeat(3, 4px); gap: 3px; color: var(--unit-color); opacity: .35; }
+  .cores i { width: 4px; height: 4px; border-radius: 1px; background: currentColor; }
+  .unit.active .cores { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+  .ane-cores { grid-template-columns: repeat(2, 7px); }
+  .ane-cores i { width: 7px; height: 7px; border: 1px solid currentColor; background: transparent; }
+  .unit.active .ane-cores i { background: currentColor; }
+  .wire-label {
+    position: relative; z-index: 2; align-self: end; margin-bottom: 94px; padding: 0 4px;
+    text-align: center; color: var(--muted); font: 11px/1.4 ui-monospace, monospace;
+  }
+  .wire-label strong { display: block; color: var(--link); font-weight: 650; }
+  .wire-label span { display: block; margin-top: 4px; }
+  canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .score {
+    position: absolute; z-index: 3; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px;
+    padding: 16px; text-align: center;
+    background: radial-gradient(ellipse at 50% 10%, #153d42, #111d31 65%, #0d1524);
+  }
+  .score h2 { color: var(--link); font-size: clamp(56px, 10vw, 110px); letter-spacing: -.092em; line-height: .88; }
+  .score > p { color: var(--muted); font-size: 13px; }
+  .score:not([hidden]) { animation: reveal .45s ease-out both; }
+  @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+  .score dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 3px 0 0; }
+  .score dl div { border-top: 1px solid #65758d; padding: 9px clamp(8px, 2.8vw, 24px) 0; }
+  .score dt { color: var(--muted); font-size: 12px; }
+  .score dd { margin: 4px 0 0; font-size: clamp(16px, 3vw, 27px); font-weight: 650; }
+  .score dd small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .caption { display: grid; gap: 4px; margin: 17px 0 14px; min-height: 65px; align-content: start; }
+  .caption h2 { font-size: clamp(19px, 3vw, 27px); letter-spacing: -.035em; }
+  .caption p { color: var(--muted); font-size: clamp(13px, 1.6vw, 16px); line-height: 1.48; }
+  .transport { display: flex; align-items: center; gap: 13px; }
+  .play {
+    min-width: 104px; min-height: 42px; border: 0; border-radius: 100px; padding: 8px 14px;
+    color: #101d2b; background: var(--ink); font-size: 14px; font-weight: 700;
+  }
+  .play:hover { background: var(--link); }
+  .scrubber { flex: 1; min-width: 0; margin: 0; accent-color: var(--link); }
+  .time { font: 12px ui-monospace, monospace; color: var(--muted); min-width: 73px; text-align: right; }
+  .chapters { display: flex; flex-wrap: wrap; gap: 3px 6px; margin-top: 5px; }
+  .chapters button {
+    background: transparent; color: var(--muted); padding: 8px 9px; border: 1px solid transparent;
+    font-size: 12px; border-radius: 7px;
+  }
+  .chapters button:hover { border-color: var(--line); color: var(--ink); }
+  .chapters button[aria-current="step"] { color: var(--link); background: #142732; }
+  .aside { margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .aside a { color: inherit; text-underline-offset: 2px; }
+  .tile-schedule { padding: 0 clamp(14px, 3.3vw, 34px) 12px; }
+  .tile-schedule table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .tile-schedule caption { padding-bottom: 5px; text-align: left; color: var(--muted); font-size: 11px; }
+  .tile-schedule th, .tile-schedule td {
+    padding: 5px clamp(3px, 1.25vw, 13px); border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--muted); text-align: left;
+  }
+  .tile-schedule thead th { font-weight: 600; }
+  .tile-schedule thead th:first-child { width: 25%; }
+  .tile-schedule tbody th { font-weight: 650; }
+  .tile-schedule tr:first-child > th[scope="row"] { color: var(--gpu); }
+  .tile-schedule tr:last-child > th[scope="row"] { color: var(--ane); }
+  .tile-schedule td b { margin-right: 5px; color: var(--ink); font-weight: 600; }
+  .tile-schedule [data-when="overlap"] { background: #14262f; }
+  .tile-schedule thead [data-when="overlap"] { color: var(--link); }
+  .stage[data-schedule="start"] [data-when="start"],
+  .stage[data-schedule="overlap"] [data-when="overlap"] { background: #1b3340; }
+  .tile-batch { display: inline-flex; gap: 3px; color: var(--gpu); }
+  .tile-batch[data-tile="b"] { color: var(--tile-b); }
+  .tile-batch span {
+    display: grid; place-items: center; min-width: 19px; height: 19px; border-radius: 4px;
+    border: 1px solid currentColor; font: 600 11px ui-monospace, monospace;
+  }
+  @media (max-height: 730px) and (min-width: 611px) {
+    .film { padding-top: 19px; padding-bottom: 10px; }
+    .masthead { margin-bottom: 15px; }
+    h1 { font-size: clamp(33px, 5.8vw, 52px); }
+    .topology { min-height: 292px; padding-block: 23px; }
+    .caption { margin-block: 13px 9px; min-height: 52px; }
+  }
+  @media (max-width: 610px) {
+    .film { padding-top: 20px; }
+    .masthead { margin-bottom: 14px; }
+    .stage { border-radius: 16px; }
+    .topology { min-height: 272px; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); }
+    .mac { gap: 7px; padding: 9px 6px 10px; }
+    .mac header p { font-size: 10px; }
+    .mac-ports, .cores { display: none; }
+    .unit { padding: 5px 5px 5px 6px; min-height: 52px; }
+    .unit strong { font-size: 12px; }
+    .unit small { font-size: 10px; }
+    .unit [data-anchor] { right: 15%; }
+    .wire-label { margin-bottom: 85px; padding: 0; font-size: 9px; }
+    .wire-label span { overflow-wrap: anywhere; }
+    .time { min-width: auto; white-space: nowrap; }
+    .transport { gap: 8px; }
+    .play { min-width: 87px; padding-inline: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .unit { transition: none; }
+    .score:not([hidden]) { animation: none; }
+    .stage[data-overlap] .unit.active::after { animation: none; background-position: center; }
+  }
+</style>
+</head>
+<body>
+<main class="film">
+  <header class="masthead">
+    <div>
+      <h1>Two Macs. <span>One model.</span></h1>
+      <p>Prefill · The GPUs split attention. The Neural Engines split feed-forward.</p>
+    </div>
+    <span class="model">TP2 ACROSS BOTH MACS</span>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Animated data flow between two M6 Macs">
+    <div class="topology">
+      <section class="mac" aria-labelledby="mac-1">
+        <header>
+          <div><h2 id="mac-1">Mac 1</h2><p>32 GB · Weight shard 1</p></div>
+          <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet shard 1</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward · 8,192 channels</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="sum"><div><strong>Add</strong><small>Local + remote</small></div><i data-anchor></i></div>
+      </section>
+      <div class="wire-label"><strong>TB4 RDMA</strong><span id="payload">Token IDs</span></div>
+      <section class="mac" aria-labelledby="mac-2">
+        <header>
+          <div><h2 id="mac-2">Mac 2</h2><p>24 GB · Weight shard 2</p></div>
+          <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
+        </header>
+        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet shard 2</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward · 9,216 channels</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="sum"><div><strong>Add</strong><small>Local + remote</small></div><i data-anchor></i></div>
+      </section>
+    </div>
+    <div class="tile-schedule">
+      <table>
+        <caption>Prompt chunks · 512 tokens each</caption>
+        <thead>
+          <tr><th scope="col">Engine pair</th><th scope="col" data-when="start">Start</th><th scope="col" data-when="overlap">Same moment</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Both GPUs</th>
+            <td data-when="start"><b>Chunk A</b><span class="tile-batch" data-tile-batch aria-label="Example tokens A, B, C"><span>A</span><span>B</span><span>C</span><span aria-hidden="true">…</span></span></td>
+            <td data-when="overlap"><b>Chunk B</b><span class="tile-batch" data-tile-batch data-tile="b" aria-label="Example tokens D, E, F"><span>D</span><span>E</span><span>F</span><span aria-hidden="true">…</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Both ANEs</th>
+            <td data-when="start">Waiting for Chunk A</td>
+            <td data-when="overlap"><b>Chunk A</b><span class="tile-batch" aria-label="Example tokens A, B, C"><span>A</span><span>B</span><span>C</span><span aria-hidden="true">…</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <canvas id="motion" aria-hidden="true"></canvas>
+    <section class="score" id="score" aria-label="Matched prefill benchmark" hidden>
+      <h2>2.00×</h2>
+      <p>32,138 tokens · Same prompt and Forge C1 weights</p>
+      <dl>
+        <div><dt>One M6</dt><dd>62.7 s <small>513 tok/s</small></dd></div>
+        <div><dt>Two M6s</dt><dd>31.3 s <small>1,027 tok/s</small></dd></div>
+      </dl>
+    </section>
+  </section>
+
+  <section class="caption" aria-live="polite" aria-atomic="true">
+    <h2 id="chapter-title">One prompt reaches both Macs</h2>
+    <p id="chapter-detail">Both Macs see the same token IDs. Each computes its shard of the model for those tokens.</p>
+  </section>
+
+  <div class="transport">
+    <button class="play" id="play" type="button">▶ Play</button>
+    <input class="scrubber" id="scrubber" type="range" min="0" max="30" step=".01" value="0" aria-label="Animation playback position">
+    <span class="time" id="time" aria-hidden="true">0:00 / 0:30</span>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="Animation chapters"></nav>
+  <p class="aside">
+    <a href="./">Two-diagram overview</a> · <a href="/tp2-decode/interactive/">Decode animation</a>.
+    Motion is slowed for illustration. Architecture and benchmarks on
+    <a href="https://github.com/Anemll/anemll-forge/blob/1f6005666a5e2a7b0e147d9613431319aa2edb08/docs/papers/tp2-two-mac/paper.md" target="_blank" rel="noopener noreferrer">GitHub</a>,
+    <a href="https://x.com/anemll/article/2126745173648629797" target="_blank" rel="noopener noreferrer">X</a>, and
+    <a href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" target="_blank" rel="noopener noreferrer">Hugging Face</a>.
+  </p>
+  <noscript><p>JavaScript is off. <a href="../">Watch the video instead</a>.</p></noscript>
+</main>
+</body>
+</html>
