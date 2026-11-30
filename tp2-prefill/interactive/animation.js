@@ -10,6 +10,8 @@
   const detail = document.getElementById("chapter-detail");
   const payload = document.getElementById("payload");
   const chapterBar = document.getElementById("chapters");
+  const tileBatches = [...stage.querySelectorAll("[data-tile-batch]")];
+  const tileJobs = [...stage.querySelectorAll("[data-tile-job]")];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const colors = { gpu: "#77bbff", ane: "#ffbf77", link: "#7ff6da", b: "#c1a3ff", edge: "#4a697c" };
   const units = [...stage.querySelectorAll(".mac")].map(mac => ({
@@ -21,16 +23,22 @@
   const duration = 30;
   const scenes = [
     { at: 0, jump: 1.5, step: "Token IDs", cable: "Token IDs",
+      jobs: ["Token IDs shared", "Waiting to start"],
       title: "One prompt reaches both Macs", detail: "Mac 1 sends the token IDs. Each Mac looks up its own embeddings." },
     { at: 4, jump: 6.6, step: "GPU", cable: "Idle",
-      title: "Both GPUs start the first tile", detail: "A tile holds 512 tokens. Each GPU uses its own weight shard to produce a partial mixer result." },
-    { at: 8, jump: 10.2, step: "Exchange 1", cable: "Mixer partials · 5 MiB each way",
-      title: "The Macs swap and add the mixer partials", detail: "Each sends its partial over Thunderbolt, then adds the one it receives. Both end up with the same sum." },
+      jobs: ["Attention or DeltaNet on both GPUs", "Waiting to start"],
+      title: "Tile A enters both GPUs", detail: "Each GPU runs its own attention or DeltaNet shard across Tile A’s 512 tokens." },
+    { at: 8, jump: 10.2, step: "Exchange 1", cable: "Tile A partials · 5 MiB each way",
+      jobs: ["RDMA exchange and sum", "Waiting to start"],
+      title: "The Macs swap and add Tile A’s partials", detail: "Each sends its partial over Thunderbolt, then adds the one it receives. Both end up with the same sum." },
     { at: 13, jump: 16, step: "Overlap", cable: "Between exchanges",
-      title: "The GPU and ANE work at the same time", detail: "On each Mac, the GPU runs Tile B’s mixer while the dual-cluster ANE runs Tile A’s feed-forward step." },
+      jobs: ["Feed-forward on both ANEs", "Attention or DeltaNet on both GPUs"],
+      title: "Tile A enters the ANEs as Tile B enters the GPUs", detail: "On each Mac, the GPU processes the new tile while the dual-cluster ANE runs feed-forward for the previous tile." },
     { at: 18, jump: 20.2, step: "Exchange 2", cable: "Feed-forward partials · 5 MiB each way",
+      jobs: ["Second RDMA sum, then next layer", "Pipeline continues"],
       title: "The Macs swap and add the feed-forward partials", detail: "The second exchange completes Tile A’s layer output. It advances to the next layer and the pattern repeats across all 64 layers." },
     { at: 25, jump: 25, step: "Benchmark", cable: "",
+      jobs: ["", ""],
       title: "The same 32K prefill takes half the time", detail: "Measured in the Nov. 27 matched cold-prefill run." },
   ];
 
@@ -38,6 +46,7 @@
   let height = 0;
   let nodes = [];
   let ports = [];
+  let tileOrigins = [];
   let cableY = 0;
   let position = 0;
   let currentScene = -1;
@@ -79,6 +88,10 @@
       return (rank ? box.left : box.right) - bounds.left;
     });
     cableY = nodes[0].sum.y;
+    tileOrigins = tileBatches.map(batch => {
+      const box = rect(batch);
+      return { x: box.left + box.width / 2 - bounds.left, y: box.top + box.height / 2 - bounds.top };
+    });
     draw();
   }
 
@@ -197,19 +210,19 @@
 
     if (position < 4) {
       if (position < 2.7) travel(west, east, position / 2.65, "IDs", colors.link);
-      else for (const mac of nodes) marker(mac.gpu, "A", colors.gpu);
     } else if (position < 8) {
       const t = position - 4;
       for (const [rank, mac] of nodes.entries()) {
-        marker(mac.gpu, t < 2.15 ? "A" : (rank ? "A₂" : "A₁"), t < 2.15 || !rank ? colors.gpu : colors.b);
+        if (t < 2.15) travel(tileOrigins[0], mac.gpu, t / .9, "A–C", colors.gpu);
+        else marker(mac.gpu, rank ? "A₂" : "A₁", rank ? colors.b : colors.gpu);
       }
     } else if (position < 13) {
       exchange(position - 8, "gpu", false);
     } else if (position < 18) {
       const t = position - 13;
       for (const [rank, mac] of nodes.entries()) {
-        travel(mac.sum, mac.ane, t / 1.25, t > 3.7 ? (rank ? "A₂" : "A₁") : "A", colors.ane);
-        if (t > .55) marker(mac.gpu, "B", colors.b, Math.min((t - .55) * 2, 1));
+        travel(mac.sum, mac.ane, t / 1.25, t > 3.7 ? (rank ? "A₂" : "A₁") : "A–C", colors.ane);
+        if (t > .35) travel(tileOrigins[1], mac.gpu, (t - .35) / .9, "D–F", colors.b);
       }
     } else {
       exchange(position - 18, "ane", true);
@@ -225,6 +238,7 @@
       title.textContent = scene.title;
       detail.textContent = scene.detail;
       payload.textContent = scene.cable;
+      tileJobs.forEach((label, rank) => { label.textContent = scene.jobs[rank]; });
       score.hidden = index !== scenes.length - 1;
       chapters.forEach((button, i) => {
         if (i === index) button.setAttribute("aria-current", "step");

@@ -150,6 +150,20 @@
   .chapters button[aria-current="step"] { color: var(--link); background: #142732; }
   .aside { margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.6; }
   .aside a { color: inherit; text-underline-offset: 2px; }
+  .tile-strip {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px;
+    margin: 0 clamp(14px, 3.3vw, 34px) 13px; padding-top: 8px; border-top: 1px solid var(--line);
+  }
+  .tile-strip section { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 8px; }
+  .tile-strip p { font-size: 11px; color: var(--muted); }
+  .tile-strip b { color: var(--ink); }
+  .tile-batch { display: inline-flex; gap: 3px; color: var(--gpu); }
+  .tile-strip section:nth-child(2) .tile-batch { color: var(--tile-b); }
+  .tile-batch span {
+    display: grid; place-items: center; min-width: 19px; height: 19px; border-radius: 4px;
+    border: 1px solid currentColor; font: 600 11px ui-monospace, monospace;
+  }
+  .tile-strip section p:last-child { flex-basis: 100%; text-align: center; }
   @media (max-height: 730px) and (min-width: 611px) {
     .film { padding-top: 19px; padding-bottom: 10px; }
     .masthead { margin-bottom: 15px; }
@@ -199,7 +213,7 @@
           <div><h2 id="mac-1">Mac 1</h2><p>32 GB · Weight shard 1</p></div>
           <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
         </header>
-        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Mixer</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="sum"><div><strong>Add</strong><small>Local + remote</small></div><i data-anchor></i></div>
       </section>
@@ -209,9 +223,21 @@
           <div><h2 id="mac-2">Mac 2</h2><p>24 GB · Weight shard 2</p></div>
           <span class="mac-ports" aria-hidden="true"><i></i><i></i><i></i></span>
         </header>
-        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Mixer</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
+        <div class="unit" data-unit="gpu"><div><strong>GPU</strong><small>Attention / DeltaNet</small></div><span class="cores" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="ane"><div><strong>ANE</strong><small>Feed-forward</small></div><span class="cores ane-cores" aria-hidden="true"><i></i><i></i></span><i data-anchor></i></div>
         <div class="unit" data-unit="sum"><div><strong>Add</strong><small>Local + remote</small></div><i data-anchor></i></div>
+      </section>
+    </div>
+    <div class="tile-strip" aria-label="Example tokens in two 512-token prefill tiles">
+      <section>
+        <p><b>Tile A</b> · 512 tokens</p>
+        <span class="tile-batch" data-tile-batch aria-label="Example tokens A, B, C"><span>A</span><span>B</span><span>C</span><span aria-hidden="true">…</span></span>
+        <p data-tile-job>Token IDs shared</p>
+      </section>
+      <section>
+        <p><b>Tile B</b> · 512 tokens</p>
+        <span class="tile-batch" data-tile-batch aria-label="Example tokens D, E, F"><span>D</span><span>E</span><span>F</span><span aria-hidden="true">…</span></span>
+        <p data-tile-job>Waiting to start</p>
       </section>
     </div>
     <canvas id="motion" aria-hidden="true"></canvas>
@@ -237,7 +263,7 @@
   </div>
   <nav class="chapters" id="chapters" aria-label="Animation chapters"></nav>
   <p class="aside">
-    <a href="../">Video and benchmark summary</a>.
+    <a href="../">Video and benchmark summary</a> · <a href="/tp2-decode/interactive/">Decode animation</a>.
     Motion is slowed for illustration. Architecture and benchmarks on
     <a href="https://github.com/Anemll/anemll-forge/blob/1f6005666a5e2a7b0e147d9613431319aa2edb08/docs/papers/tp2-two-mac/paper.md" target="_blank" rel="noopener noreferrer">GitHub</a>,
     <a href="https://x.com/anemll/article/2126745173648629797" target="_blank" rel="noopener noreferrer">X</a>, and
