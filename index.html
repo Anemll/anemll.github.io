@@ -642,6 +642,43 @@
             margin-top: 4px;
         }
 
+        /* ─── PAPERS TEASER ─── */
+        .papers-header-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+        .papers-header-row .section-title { margin-bottom: 0; }
+        .paper-mini-date {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+        .paper-mini-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.8rem;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .paper-mini-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .paper-mini-links a:hover { color: var(--text); }
+
         /* ─── CONNECT ─── */
         .connect-grid {
             display: flex;
@@ -797,13 +834,16 @@
             </div>
 
             <div class="flagship-actions">
-                <a href="https://github.com/Anemll/Anemll" class="btn btn-primary" target="_blank">
+                <a href="https://github.com/Anemll/Anemll" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-github"></i> GitHub
                 </a>
-                <a href="https://huggingface.co/anemll" class="btn btn-secondary" target="_blank">
+                <a href="/papers/" class="btn btn-secondary">
+                    <i class="fas fa-book-open"></i> Papers
+                </a>
+                <a href="https://huggingface.co/anemll" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-robot"></i> Models on HuggingFace
                 </a>
-                <a href="https://testflight.apple.com/join/jrQq1D1C" class="btn btn-secondary" target="_blank">
+                <a href="https://testflight.apple.com/join/jrQq1D1C" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-paper-plane"></i> TestFlight Beta
                 </a>
             </div>
@@ -859,6 +899,57 @@
         </div>
     </div>
 </div>
+
+<!-- ─── PAPERS & RESEARCH ─── -->
+<section id="papers">
+    <div class="container">
+        <div class="papers-header-row">
+            <div>
+                <p class="section-label">Research &amp; Engineering Notes</p>
+                <h2 class="section-title">Latest Papers</h2>
+            </div>
+            <a href="/papers/" class="btn btn-secondary">
+                <i class="fas fa-book-open"></i> View All 6 Papers &rarr;
+            </a>
+        </div>
+
+        <div class="repo-grid">
+            <div class="repo-card animate">
+                <div class="paper-mini-date">Dec 3, 2026 &middot; Latest</div>
+                <h4><a href="/papers/#ternary-to-vq-bonsai-2-5-27b-m6">Ternary-to-VQ: Running Bonsai 2.5 27B on the Apple Neural Engine (M6)</a></h4>
+                <p>Repacks ternary Bonsai 2.5 27B into 16-entry paired-codebook VQ (6.37 GiB) — reaching 203.4 tok/s cold prefill and 30.2 tok/s decode at 64K on a single 32 GB M6 Mac mini.</p>
+                <div class="paper-mini-links">
+                    <a href="https://huggingface.co/blog/anemll/ternary-to-vq-bonsai-2-5-27b-m6" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> HF</a>
+                    <a href="https://x.com/anemll/status/2128196465331933534" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> X</a>
+                    <a href="https://github.com/Anemll/anemll-forge/tree/bonsai-2.5" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <div class="repo-card animate delay-1">
+                <div class="paper-mini-date">Nov 28, 2026</div>
+                <h4><a href="/papers/#two-mac-m6-tp2-thunderbolt-rdma">Two-Mac TP2 Inference on M6 via Thunderbolt 4 RDMA</a></h4>
+                <p>Splits Qwen3.8-27B across two M6 Mac minis (~20 &mu;s RDMA sync) with GPU+ANE pipelining — 2.0–2.3&times; faster prefill and 77–82 tok/s decode (117.6 peak).</p>
+                <div class="paper-mini-links">
+                    <a href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> HF</a>
+                    <a href="https://x.com/anemll/article/2126745173648629797" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> X</a>
+                    <a href="https://github.com/Anemll/anemll-forge/blob/RDMA-tp2/docs/papers/tp2-two-mac/paper.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="/tp2-decode/" style="margin-left:auto;color:var(--green);">Demo &rarr;</a>
+                </div>
+            </div>
+
+            <div class="repo-card animate delay-2">
+                <div class="paper-mini-date">Nov 23, 2026</div>
+                <h4><a href="/papers/#tree-speculative-decoding-apple-m6">Tree Speculative Decoding on a Split ANE + GPU Target</a></h4>
+                <p>Dynamic 7-node DFlash2 verification tree inside an 8-row ANE+GPU verify budget for Qwen3.8-27B — +8.5% to +10.2% sampled tok/s over chain8.</p>
+                <div class="paper-mini-links">
+                    <a href="https://huggingface.co/blog/anemll/tree-speculative-decoding-apple-m6" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> HF</a>
+                    <a href="https://x.com/anemll/status/2124739793057955856" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> X</a>
+                    <a href="https://github.com/Anemll/anemll-forge/blob/40d36376b49ccc1be6d65567ed2512f5125ff611/research/v8_prefill/TREE_VERIFY.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- ─── TESTFLIGHT APPS ─── -->
 <section id="apps">
