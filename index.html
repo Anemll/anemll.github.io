@@ -998,11 +998,36 @@
 <section id="trending">
     <div class="container">
         <p class="section-label">Trending Now</p>
-        <h2 class="section-title">Most Active Project</h2>
+        <h2 class="section-title">Active Projects</h2>
+
+        <div class="trending-card animate" style="margin-bottom: 20px;">
+            <div class="trending-badge" style="color:var(--green);background:rgba(34,197,94,0.12);"><i class="fas fa-bolt"></i> Active Research — M6 ANE &middot; Hybrid GPU+ANE &middot; TB4 RDMA</div>
+            <h3><a href="https://github.com/Anemll/anemll-forge" target="_blank" rel="noopener noreferrer">anemll-forge</a></h3>
+            <p>Research runtime and quantization pipeline for large dense LLMs on Apple Silicon (M5/M6). Combines 3-bit &amp; ternary-to-VQ paired-codebook quantization, Core AI + Swift execution, hybrid ANE + GPU pipelining, DFlash2 tree speculative decoding, and two-Mac Thunderbolt 4 RDMA tensor parallelism (TP2).</p>
+
+            <div class="model-chips" style="margin:16px 0;">
+                <span class="model-chip" style="border-color:var(--green);color:var(--green);">Bonsai 2.5 27B (64K / 96K)</span>
+                <span class="model-chip" style="border-color:var(--green);color:var(--green);">Qwen3.8-27B (V8 96K)</span>
+                <span class="model-chip" style="border-color:var(--green);color:var(--green);">Qwen3.8-27B (TP2-C1 RDMA)</span>
+                <span class="model-chip" style="border-color:var(--accent);color:var(--accent);">DFlash2 Tree Speculation</span>
+                <span class="model-chip" style="border-color:var(--accent);color:var(--accent);">3-bit &amp; Ternary VQ</span>
+            </div>
+
+            <div class="stats-row">
+                <span class="stat"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-anemll-forge">73</span> stars</span>
+                <span class="stat"><i class="fas fa-code-branch"></i> Python &middot; Swift &middot; Metal</span>
+                <a href="/papers/" class="stat" style="color:var(--accent);text-decoration:none;margin-left:auto;">
+                    <i class="fas fa-book-open"></i> Read papers
+                </a>
+                <a href="/tp2-decode/" class="stat" style="color:var(--green);text-decoration:none;">
+                    <i class="fas fa-play-circle"></i> TP2 demo
+                </a>
+            </div>
+        </div>
 
         <div class="trending-card animate">
             <div class="trending-badge"><i class="fas fa-fire"></i> Hot — 1,303 views &middot; 727 clones / 14 days</div>
-            <h3><a href="https://github.com/Anemll/anemll-flash-llama.cpp" target="_blank">anemll-flash-llama.cpp</a></h3>
+            <h3><a href="https://github.com/Anemll/anemll-flash-llama.cpp" target="_blank" rel="noopener noreferrer">anemll-flash-llama.cpp</a></h3>
             <p>Flash-MoE sidecar slot-bank runtime for large GGUF MoE models on Apple Silicon. A llama.cpp fork enabling massive Mixture-of-Experts models to run efficiently on devices with limited memory — experts stream from SSD while dense weights stay resident.</p>
 
             <div class="model-chips" style="margin:16px 0;">
@@ -1015,11 +1040,11 @@
             </div>
 
             <div class="stats-row">
-                <span class="stat"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-flash-llama">39</span> stars</span>
+                <span class="stat"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-flash-llama">133</span> stars</span>
                 <span class="stat"><i class="fas fa-code-branch"></i> C++</span>
                 <span class="stat"><i class="fas fa-download"></i> <span class="num">727</span> clones</span>
                 <span class="stat"><i class="fas fa-eye"></i> <span class="num">1,303</span> views</span>
-                <a href="https://x.com/anemll/status/2041744772239688021" target="_blank" class="stat" style="color:var(--accent);text-decoration:none;margin-left:auto;">
+                <a href="https://x.com/anemll/status/2041744772239688021" target="_blank" rel="noopener noreferrer" class="stat" style="color:var(--accent);text-decoration:none;margin-left:auto;">
                     <i class="fas fa-play-circle"></i> See demo
                 </a>
             </div>
@@ -1197,6 +1222,7 @@
 (function() {
     var selectorMap = {
         'Anemll':                 ['#stars-anemll'],
+        'anemll-forge':           ['#stars-anemll-forge'],
         'flash-moe':              ['#stars-flash-moe'],
         'anemll-flash-llama.cpp': ['#stars-flash-llama', '#stars-flash-llama-2'],
         'Flash-iOS':              ['#stars-flash-ios'],
