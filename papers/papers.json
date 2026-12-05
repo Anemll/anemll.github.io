@@ -1,0 +1,164 @@
+[
+  {
+    "id": "ternary-to-vq-bonsai-2-5-27b-m6",
+    "date": "2026-12-03",
+    "dateDisplay": "December 3, 2026",
+    "title": "Ternary-to-VQ: Running Bonsai 2.5 27B on the Apple Neural Engine (M6)",
+    "tags": ["M6", "Quantization", "ANE", "Bonsai 2.5"],
+    "excerpt": "Repacks PrismML's group-scaled ternary Bonsai 2.5 27B checkpoint into a shared 16-entry paired-codebook vector quantization format with per-output scales so projections execute natively on the Apple Neural Engine. Refined via activation-weighted LoftQ and QAT, the 401 packed matrices occupy 6.37 GiB and reach 203.4 tok/s cold prefill and 30.2 tok/s decode at 64K context on a single 32 GB M6 Mac mini (44–47 tok/s code, 45–65 tok/s JSON at 8K).",
+    "highlights": [
+      "6.37 GiB packed weights",
+      "203.4 tok/s prefill (64K)",
+      "30.2 tok/s decode (64K)"
+    ],
+    "links": {
+      "hf": "https://huggingface.co/blog/anemll/ternary-to-vq-bonsai-2-5-27b-m6",
+      "github": "https://github.com/Anemll/anemll-forge/tree/bonsai-2.5",
+      "x": "https://x.com/anemll/status/2128196465331933534",
+      "models": [
+        {
+          "label": "Bonsai 2.5 27B (64K)",
+          "url": "https://huggingface.co/anemll/anemll-forge-bonsai-2.5-27B-64K"
+        },
+        {
+          "label": "Bonsai 2.5 27B (96K)",
+          "url": "https://huggingface.co/anemll/anemll-forge-bonsai-2.5-27B-96K"
+        }
+      ],
+      "demos": []
+    }
+  },
+  {
+    "id": "two-mac-m6-tp2-thunderbolt-rdma",
+    "date": "2026-11-28",
+    "dateDisplay": "November 28, 2026",
+    "title": "Two-Mac TP2 Inference on M6: Architecture, Optimizations and Results vs the Single-Node GPU+ANE Hybrid",
+    "tags": ["M6", "Multi-Mac RDMA", "ANE + GPU", "Qwen3.8-27B"],
+    "excerpt": "Splits Qwen3.8-27B (Forge C1) with 2-way tensor parallelism across two Apple M6 Mac minis over a single Thunderbolt 4 RDMA cable (~20 µs per 80 KiB exchange) while pipelining GPU attention and ANE feed-forward layers inside each node. Compared to a single Mac, two Macs achieve 2.0–2.3× faster prefill (807–1,166 tok/s) and 1.8–2.2× faster decode (77–82 tok/s, peaking at 117.6 tok/s on HumanEval 1) while using 13–16 GiB per Mac at 96K context.",
+    "highlights": [
+      "2.0–2.3× prefill speedup",
+      "77–82 tok/s decode (117.6 peak)",
+      "~20 µs TB4 RDMA sync"
+    ],
+    "links": {
+      "hf": "https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma",
+      "github": "https://github.com/Anemll/anemll-forge/blob/RDMA-tp2/docs/papers/tp2-two-mac/paper.md",
+      "x": "https://x.com/anemll/article/2126745173648629797",
+      "models": [
+        {
+          "label": "Qwen3.8-27B TP2-C1",
+          "url": "https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-TP2-C1"
+        }
+      ],
+      "demos": [
+        {
+          "label": "Prefill Visualizer",
+          "url": "/tp2-prefill/"
+        },
+        {
+          "label": "Decode Visualizer",
+          "url": "/tp2-decode/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tree-speculative-decoding-apple-m6",
+    "date": "2026-11-23",
+    "dateDisplay": "November 23, 2026",
+    "title": "Tree Speculative Decoding on a Split ANE + GPU Target: Qwen3.8-27B on Apple M6",
+    "tags": ["M6", "Speculative Decoding", "ANE + GPU", "Qwen3.8-27B"],
+    "excerpt": "Constructs a dynamic 7-node speculative verification tree from a DFlash2 block drafter inside a fixed 8-row ANE+GPU verify budget for Qwen3.8-27B (48 Gated DeltaNet + 16 full-attention layers), introducing a DeltaNet short-convolution fix (corrx0) and child-by-child sampled rejection. Delivers +8.5% to +10.2% pooled client tok/s over chain8 on sampled benchmarks and +1.9% to +6.5% on greedy 2K–64K rungs, with 100% equivalence across 152 paired replies.",
+    "highlights": [
+      "+8.5% to +10.2% sampled tok/s",
+      "Fixed 8-row verify budget",
+      "152/152 paired reply match"
+    ],
+    "links": {
+      "hf": "https://huggingface.co/blog/anemll/tree-speculative-decoding-apple-m6",
+      "github": "https://github.com/Anemll/anemll-forge/blob/40d36376b49ccc1be6d65567ed2512f5125ff611/research/v8_prefill/TREE_VERIFY.md",
+      "x": "https://x.com/anemll/status/2124739793057955856",
+      "models": [
+        {
+          "label": "Qwen3.8-27B V8-96K",
+          "url": "https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-V8-96K"
+        }
+      ],
+      "demos": []
+    }
+  },
+  {
+    "id": "hybrid-ane-gpu-m6",
+    "date": "2026-11-18",
+    "dateDisplay": "November 18, 2026",
+    "title": "One model, two accelerators: faster prefill and decode on the M6 with the Neural Engine and the GPU together",
+    "tags": ["M6", "ANE + GPU", "Qwen3.8-27B"],
+    "excerpt": "Documents the evolution of Forge V8, V8.1, and V8.2 — executing a single 27B model concurrently across the Apple M6 GPU and Neural Engine over unified memory — and benchmarks V8.2 against Splash 1.7.0 from 2K to 96K context. Adds FP8 P·V with a 16 KB on-chip Q·K scratchpad for up to 12% faster long-context prefill and a GPU keep-alive that reduces median 66K split-decode cycle latency by 11% (150 ms to 133 ms).",
+    "highlights": [
+      "+12% long-context prefill",
+      "11% lower 66K decode latency",
+      "2K–96K vs Splash 1.7.0"
+    ],
+    "links": {
+      "hf": "https://huggingface.co/blog/anemll/hybrid-ane-gpu-m6",
+      "github": "https://github.com/Anemll/anemll-forge/tree/v8-gpu-ane-prefill/research/v8_prefill",
+      "x": "https://x.com/anemll/status/2123655433135251923",
+      "models": [
+        {
+          "label": "Qwen3.8-27B V8-96K",
+          "url": "https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-V8-96K"
+        }
+      ],
+      "demos": []
+    }
+  },
+  {
+    "id": "three-bit-mlp-vector-quantization-on-ane",
+    "date": "2026-10-14",
+    "dateDisplay": "October 14, 2026",
+    "title": "Three-bit MLP vector quantization on the Apple Neural Engine",
+    "tags": ["M6", "Quantization", "ANE", "Qwen3.8-27B"],
+    "excerpt": "Adapts Qwen3.8-27B to the Apple Neural Engine in ANEMLL Forge 0.2 by quantizing every MLP matrix into 3-bit vector lookup tables of learned weight pairs with per-output-channel scales, fixed Hadamard rotations, GPTQ, and 600 steps of KL-divergence QAT. Drops KL-512 vs BF16 from 0.1838 to 0.0518 (91.9% top-1 agreement), compresses packed weights to 9.74 GiB, and averages 37.5 tok/s on M6 with DFlash2 and FP8 softmax intermediates.",
+    "highlights": [
+      "9.74 GiB packed weights",
+      "0.0518 KL-512 vs BF16",
+      "37.5 tok/s avg on M6"
+    ],
+    "links": {
+      "hf": "https://huggingface.co/blog/anemll/three-bit-mlp-vector-quantization-on-ane",
+      "github": "https://github.com/Anemll/anemll-forge/tree/a13b4c7cb6ea548e05dfb900a671a96ac5107e4d",
+      "x": "https://x.com/anemll/status/2129017427333951604",
+      "models": [
+        {
+          "label": "Qwen3.8-27B Forge",
+          "url": "https://huggingface.co/anemll/anemll-forge-qwen3.8-27B"
+        },
+        {
+          "label": "CoreAI Export",
+          "url": "https://huggingface.co/anemll/anemll-quantized-qwen3.8-27b-for-CoreAI"
+        }
+      ],
+      "demos": []
+    }
+  },
+  {
+    "id": "anemll-style-rms-ane",
+    "date": "2025-09-16",
+    "dateDisplay": "September 16, 2025",
+    "title": "\"Anemll-style\" Root-Mean-Square (RMS) Normalization on the Apple Neural Engine: A Simple Hack",
+    "tags": ["ANE", "Foundations"],
+    "excerpt": "Addresses the Apple Neural Engine's lack of a native RMSNorm hardware operator by concatenating each input tensor with its negation ([x, -x]) to guarantee zero mean, allowing the ANE's built-in hardware-accelerated LayerNorm to compute exact RMSNorm directly on-accelerator without falling back to CPU or GPU.",
+    "highlights": [
+      "Native ANE LayerNorm trick",
+      "Zero CPU/GPU fallback",
+      "Exact RMSNorm math"
+    ],
+    "links": {
+      "hf": "https://huggingface.co/blog/anemll/anemll-style-rms-ane",
+      "github": "https://github.com/Anemll/Anemll",
+      "x": "https://x.com/anemll/status/1942432672007192928",
+      "models": [],
+      "demos": []
+    }
+  }
+]

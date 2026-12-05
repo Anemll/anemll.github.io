@@ -4,8 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANEMLL — On-Device AI for Apple Silicon</title>
+    <meta name="description" content="ANEMLL (pronounced like animal) is an open-source library, conversion pipeline, and research hub for running LLMs on the Apple Neural Engine and Apple Silicon.">
+    <meta name="theme-color" content="#06060f">
+    <link rel="canonical" href="https://www.anemll.com/">
+    <link rel="icon" type="image/png" href="AneMLL-robot.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ANEMLL">
+    <meta property="og:title" content="ANEMLL — On-Device AI for Apple Silicon">
+    <meta property="og:description" content="Run LLMs on the Apple Neural Engine. Open-source library, research papers, and conversion pipeline from Hugging Face to on-device inference.">
+    <meta property="og:url" content="https://www.anemll.com/">
+    <meta property="og:image" content="https://www.anemll.com/AneMLL-robot.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@anemll">
+    <meta name="twitter:title" content="ANEMLL — On-Device AI for Apple Silicon">
+    <meta name="twitter:description" content="Run LLMs on the Apple Neural Engine. Open-source library, research papers, and conversion pipeline for Apple Silicon.">
+    <meta name="twitter:image" content="https://www.anemll.com/AneMLL-robot.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -88,6 +104,18 @@
         .nav-links a:hover {
             color: var(--text);
             background: var(--surface-2);
+        }
+        .nav-toggle {
+            display: none;
+            background: var(--surface-2);
+            border: 1px solid var(--border-bright);
+            color: var(--text);
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
 
         /* ─── HERO ─── */
@@ -658,7 +686,21 @@
             .hero h1 { font-size: 2.2rem; }
             .repo-grid { grid-template-columns: 1fr; }
             .trending-card { padding: 24px; }
-            .nav-links { display: none; }
+            .nav-toggle { display: inline-flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(6,6,15,0.97);
+                border-bottom: 1px solid var(--border-bright);
+                padding: 12px 24px 16px;
+                gap: 6px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 10px 14px; }
         }
 
         /* ─── ANIMATIONS ─── */
@@ -676,18 +718,22 @@
 </head>
 <body>
 
-<nav>
+<nav aria-label="Primary navigation">
     <div class="container">
         <a href="/" class="nav-brand">
-            <img src="AneMLL-robot.png" alt="ANEMLL">
+            <img src="AneMLL-robot.png" alt="ANEMLL" width="32" height="32">
             ANEMLL
         </a>
-        <div class="nav-links">
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="nav-links">
             <a href="#flagship">ANEMLL</a>
+            <a href="/papers/">Papers</a>
             <a href="#trending">Trending</a>
             <a href="#flash-moe">Flash-MoE</a>
             <a href="#projects">Projects</a>
-            <a href="https://github.com/Anemll" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://github.com/Anemll" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
         </div>
     </div>
 </nav>
@@ -1021,17 +1067,17 @@
         <p class="section-label">Connect</p>
         <h2 class="section-title">Get Involved</h2>
         <div class="connect-grid">
-            <a href="https://github.com/Anemll" class="connect-link" target="_blank">
+            <a href="/papers/" class="connect-link">
+                <i class="fas fa-book-open"></i> Papers
+            </a>
+            <a href="https://github.com/Anemll" class="connect-link" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-github"></i> GitHub
             </a>
-            <a href="https://huggingface.co/anemll" class="connect-link" target="_blank">
+            <a href="https://huggingface.co/anemll" class="connect-link" target="_blank" rel="noopener noreferrer">
                 <i class="fas fa-robot"></i> HuggingFace
             </a>
-            <a href="https://x.com/anemll" class="connect-link" target="_blank">
+            <a href="https://x.com/anemll" class="connect-link" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-x-twitter"></i> X / Twitter
-            </a>
-            <a href="https://anemll.com" class="connect-link" target="_blank">
-                <i class="fas fa-globe"></i> anemll.com
             </a>
         </div>
     </div>
@@ -1044,36 +1090,73 @@
 </footer>
 
 <script>
-// Dynamic GitHub stats — updates star counts from the GitHub API
+// Mobile nav toggle
 (function() {
-    const repos = [
-        { name: 'Anemll/Anemll',               selectors: ['#stars-anemll'] },
-        { name: 'Anemll/flash-moe',             selectors: ['#stars-flash-moe'] },
-        { name: 'Anemll/anemll-flash-llama.cpp', selectors: ['#stars-flash-llama', '#stars-flash-llama-2'] },
-        { name: 'Anemll/Flash-iOS',             selectors: ['#stars-flash-ios'] },
-        { name: 'Anemll/anemll-flash-mlx',      selectors: ['#stars-flash-mlx'] },
-        { name: 'Anemll/mlx-rdma',              selectors: ['#stars-mlx-rdma'] },
-        { name: 'Anemll/anemll-bench',          selectors: ['#stars-anemll-bench'] },
-        { name: 'Anemll/anemll-profile',        selectors: ['#stars-anemll-profile'] },
-        { name: 'Anemll/anemllclaw',            selectors: ['#stars-anemllclaw'] },
-        { name: 'Anemll/anemll_macOS_agent',    selectors: ['#stars-macos-agent'] },
-        { name: 'Anemll/anemll-thunderbolt-BFP', selectors: ['#stars-thunderbolt'] },
-    ];
+    var toggle = document.querySelector('.nav-toggle');
+    var navLinks = document.getElementById('nav-links');
+    if (toggle && navLinks) {
+        toggle.addEventListener('click', function() {
+            var isOpen = navLinks.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+})();
 
-    repos.forEach(function(repo) {
-        fetch('https://api.github.com/repos/' + repo.name)
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-                if (data.stargazers_count !== undefined) {
-                    var count = data.stargazers_count.toLocaleString();
-                    repo.selectors.forEach(function(sel) {
-                        var el = document.querySelector(sel);
-                        if (el) el.textContent = count;
-                    });
+// Dynamic GitHub stats — single batched request with 10-min sessionStorage cache
+(function() {
+    var selectorMap = {
+        'Anemll':                 ['#stars-anemll'],
+        'flash-moe':              ['#stars-flash-moe'],
+        'anemll-flash-llama.cpp': ['#stars-flash-llama', '#stars-flash-llama-2'],
+        'Flash-iOS':              ['#stars-flash-ios'],
+        'anemll-flash-mlx':       ['#stars-flash-mlx'],
+        'mlx-rdma':               ['#stars-mlx-rdma'],
+        'anemll-bench':           ['#stars-anemll-bench'],
+        'anemll-profile':         ['#stars-anemll-profile'],
+        'anemllclaw':             ['#stars-anemllclaw'],
+        'anemll_macOS_agent':     ['#stars-macos-agent'],
+        'anemll-thunderbolt-BFP': ['#stars-thunderbolt']
+    };
+
+    function applyStars(starMap) {
+        Object.keys(selectorMap).forEach(function(repoName) {
+            if (starMap[repoName] !== undefined) {
+                var formatted = starMap[repoName].toLocaleString();
+                selectorMap[repoName].forEach(function(sel) {
+                    var el = document.querySelector(sel);
+                    if (el) el.textContent = formatted;
+                });
+            }
+        });
+    }
+
+    try {
+        var cached = sessionStorage.getItem('anemll_gh_stars_v1');
+        if (cached) {
+            var parsed = JSON.parse(cached);
+            if (Date.now() - parsed.ts < 600000) {
+                applyStars(parsed.stars);
+                return;
+            }
+        }
+    } catch (e) {}
+
+    fetch('https://api.github.com/users/Anemll/repos?per_page=100')
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(repos) {
+            if (!Array.isArray(repos)) return;
+            var starMap = {};
+            repos.forEach(function(r) {
+                if (r && r.name && typeof r.stargazers_count === 'number') {
+                    starMap[r.name] = r.stargazers_count;
                 }
-            })
-            .catch(function() {}); // silent fail — static fallbacks remain
-    });
+            });
+            applyStars(starMap);
+            try {
+                sessionStorage.setItem('anemll_gh_stars_v1', JSON.stringify({ ts: Date.now(), stars: starMap }));
+            } catch (e) {}
+        })
+        .catch(function() {}); // silent fail — static fallbacks remain
 })();
 </script>
 

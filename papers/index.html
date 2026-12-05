@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papers &amp; Technical Reports — ANEMLL</title>
+    <meta name="description" content="Research papers, technical reports, and engineering deep-dives from the ANEMLL open-source project on running LLMs on the Apple Neural Engine, hybrid ANE+GPU execution, quantization, speculative decoding, and multi-Mac RDMA.">
+    <meta name="theme-color" content="#06060f">
+    <link rel="canonical" href="https://www.anemll.com/papers/">
+    <link rel="icon" type="image/png" href="../AneMLL-robot.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ANEMLL">
+    <meta property="og:title" content="Papers &amp; Technical Reports — ANEMLL">
+    <meta property="og:description" content="Engineering deep-dives on Apple Neural Engine LLM inference, 3-bit/ternary vector quantization, hybrid ANE+GPU execution, tree speculative decoding, and two-Mac Thunderbolt RDMA.">
+    <meta property="og:url" content="https://www.anemll.com/papers/">
+    <meta property="og:image" content="https://www.anemll.com/AneMLL-robot.png">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@anemll">
+    <meta name="twitter:title" content="Papers &amp; Technical Reports — ANEMLL">
+    <meta name="twitter:description" content="Research papers and technical reports from ANEMLL on Apple Neural Engine &amp; Apple Silicon LLM inference.">
+    <meta name="twitter:image" content="https://www.anemll.com/AneMLL-robot.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "ANEMLL Papers & Technical Reports",
+      "url": "https://www.anemll.com/papers/",
+      "description": "Research papers and technical write-ups by ANEMLL on running LLMs on the Apple Neural Engine and Apple Silicon.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "ANEMLL",
+        "url": "https://www.anemll.com/",
+        "sameAs": [
+          "https://github.com/Anemll",
+          "https://huggingface.co/anemll",
+          "https://x.com/anemll"
+        ]
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "numberOfItems": 6,
+        "itemListElement": [
+          {
+            "@type": "ScholarlyArticle",
+            "position": 1,
+            "headline": "Ternary-to-VQ: Running Bonsai 2.5 27B on the Apple Neural Engine (M6)",
+            "datePublished": "2026-12-03",
+            "url": "https://huggingface.co/blog/anemll/ternary-to-vq-bonsai-2-5-27b-m6",
+            "author": { "@type": "Organization", "name": "ANEMLL" }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 2,
+            "headline": "Two-Mac TP2 Inference on M6: Architecture, Optimizations and Results vs the Single-Node GPU+ANE Hybrid",
+            "datePublished": "2026-11-28",
+            "url": "https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma",
+            "author": { "@type": "Organization", "name": "ANEMLL" }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 3,
+            "headline": "Tree Speculative Decoding on a Split ANE + GPU Target: Qwen3.8-27B on Apple M6",
+            "datePublished": "2026-11-23",
+            "url": "https://huggingface.co/blog/anemll/tree-speculative-decoding-apple-m6",
+            "author": { "@type": "Organization", "name": "ANEMLL" }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 4,
+            "headline": "One model, two accelerators: faster prefill and decode on the M6 with the Neural Engine and the GPU together",
+            "datePublished": "2026-11-18",
+            "url": "https://huggingface.co/blog/anemll/hybrid-ane-gpu-m6",
+            "author": { "@type": "Organization", "name": "ANEMLL" }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 5,
+            "headline": "Three-bit MLP vector quantization on the Apple Neural Engine",
+            "datePublished": "2026-10-14",
+            "url": "https://huggingface.co/blog/anemll/three-bit-mlp-vector-quantization-on-ane",
+            "author": { "@type": "Organization", "name": "ANEMLL" }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 6,
+            "headline": "\"Anemll-style\" Root-Mean-Square (RMS) Normalization on the Apple Neural Engine: A Simple Hack",
+            "datePublished": "2025-09-16",
+            "url": "https://huggingface.co/blog/anemll/anemll-style-rms-ane",
+            "author": { "@type": "Organization", "name": "ANEMLL" }
+          }
+        ]
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #06060f;
+            --surface: #0d0d1a;
+            --surface-2: #14142b;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-bright: rgba(255, 255, 255, 0.13);
+            --text: #e4e4ef;
+            --text-dim: #9494b2;
+            --accent: #6366f1;
+            --accent-light: #a5b4fc;
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --hot: #f97316;
+            --hot-glow: rgba(249, 115, 22, 0.18);
+            --green: #22c55e;
+            --hf: #ffd21e;
+            --hf-bg: rgba(255, 210, 30, 0.10);
+            --hf-border: rgba(255, 210, 30, 0.28);
+            --cyan: #38bdf8;
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            background: rgba(6, 6, 15, 0.82);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+        }
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+        .nav-brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+        .nav-links a.active {
+            border: 1px solid var(--border-bright);
+        }
+        .nav-toggle {
+            display: none;
+            background: var(--surface-2);
+            border: 1px solid var(--border-bright);
+            color: var(--text);
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* ─── HERO ─── */
+        .page-hero {
+            padding: 68px 0 36px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 680px;
+            height: 460px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .page-hero .container { position: relative; z-index: 1; }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-light);
+            margin-bottom: 10px;
+        }
+        .page-hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-hero .lead {
+            color: var(--text-dim);
+            font-size: 1.02rem;
+            max-width: 720px;
+            margin-bottom: 24px;
+        }
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            background: var(--surface);
+            border: 1px solid var(--border-bright);
+            padding: 6px 13px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        a.meta-pill:hover {
+            color: var(--text);
+            border-color: var(--accent);
+            background: var(--surface-2);
+        }
+        .meta-pill strong { color: var(--text); font-weight: 600; }
+
+        /* ─── FILTER BAR ─── */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px 0 26px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 28px;
+        }
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-btn {
+            background: var(--surface);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: var(--border-bright);
+            background: var(--surface-2);
+        }
+        .filter-btn[aria-pressed="true"] {
+            color: #ffffff;
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+        .result-count {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* ─── PAPER CARDS ─── */
+        .papers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 48px;
+        }
+        .paper-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), #a78bfa, transparent);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .paper-card.is-latest {
+            border-color: var(--border-bright);
+        }
+        .paper-card.is-latest::before {
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #a78bfa, #818cf8);
+            opacity: 1;
+        }
+        .paper-card:hover {
+            border-color: var(--border-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+        }
+        .paper-card:hover::before { opacity: 1; }
+        .paper-card.hidden { display: none; }
+
+        .paper-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .paper-date-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+        .latest-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--green);
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.28);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .paper-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tag-chip {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            padding: 3px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tag-chip:hover {
+            color: var(--text);
+            border-color: var(--border-bright);
+        }
+
+        .paper-title {
+            font-size: 1.38rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.32;
+            margin-bottom: 12px;
+        }
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .paper-title a:hover { color: var(--accent-light); }
+
+        .paper-excerpt {
+            color: var(--text-dim);
+            font-size: 0.93rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            max-width: 920px;
+        }
+
+        .paper-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .highlight-pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text);
+            background: rgba(99, 102, 241, 0.09);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            padding: 4px 11px;
+            border-radius: 7px;
+        }
+
+        .paper-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1px solid var(--border-bright);
+        }
+        .link-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .link-hf {
+            background: var(--hf-bg);
+            color: var(--hf);
+            border-color: var(--hf-border);
+        }
+        .link-hf:hover {
+            background: rgba(255, 210, 30, 0.18);
+            transform: translateY(-1px);
+        }
+        .link-gh {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+        .link-gh:hover {
+            background: #1d1d3b;
+            border-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+        .link-x {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+        }
+        .link-x:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.26);
+            transform: translateY(-1px);
+        }
+        .link-extra {
+            background: transparent;
+            color: var(--cyan);
+            border-color: rgba(56, 189, 248, 0.24);
+            font-weight: 500;
+            padding: 7px 12px;
+            font-size: 0.78rem;
+        }
+        .link-extra:hover {
+            background: rgba(56, 189, 248, 0.10);
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-1px);
+        }
+        .link-demo {
+            background: rgba(34, 197, 94, 0.08);
+            color: #4ade80;
+            border-color: rgba(34, 197, 94, 0.26);
+            font-weight: 500;
+            padding: 7px 12px;
+            font-size: 0.78rem;
+        }
+        .link-demo:hover {
+            background: rgba(34, 197, 94, 0.16);
+            border-color: rgba(34, 197, 94, 0.48);
+            transform: translateY(-1px);
+        }
+        .links-secondary {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            text-align: center;
+            padding: 36px 0;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .page-hero { padding: 48px 0 28px; }
+            .page-hero h1 { font-size: 1.95rem; }
+            .paper-card { padding: 22px 20px; }
+            .paper-title { font-size: 1.15rem; }
+            .links-secondary { margin-left: 0; width: 100%; }
+            .nav-toggle { display: inline-flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                background: rgba(6, 6, 15, 0.97);
+                border-bottom: 1px solid var(--border-bright);
+                padding: 12px 24px 16px;
+                gap: 6px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 10px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav aria-label="Primary navigation">
+    <div class="container">
+        <a href="/" class="nav-brand">
+            <img src="../AneMLL-robot.png" alt="ANEMLL logo" width="32" height="32">
+            ANEMLL
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="/">Home</a>
+            <a href="/papers/" class="active" aria-current="page">Papers</a>
+            <a href="https://huggingface.co/anemll/activity/articles" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            <a href="https://github.com/Anemll" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://x.com/anemll" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <header class="page-hero">
+        <div class="container">
+            <p class="section-label">Research &amp; Engineering Notes</p>
+            <h1>Papers &amp; Technical Reports</h1>
+            <p class="lead">
+                Deep-dives, hardware benchmarks, and reproducible engineering notes from the ANEMLL open-source project — covering Apple Neural Engine quantization, hybrid ANE + GPU execution, speculative decoding, and multi-Mac Thunderbolt RDMA.
+            </p>
+            <div class="hero-meta">
+                <span class="meta-pill"><strong>6</strong> publications · newest first</span>
+                <a class="meta-pill" href="https://huggingface.co/anemll/activity/articles" target="_blank" rel="noopener noreferrer">All articles on Hugging Face &#8599;</a>
+                <a class="meta-pill" href="https://github.com/Anemll/anemll-forge" target="_blank" rel="noopener noreferrer">anemll-forge on GitHub &#8599;</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filter-bar" role="region" aria-label="Filter papers by topic">
+            <div class="filter-pills">
+                <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" type="button" data-filter="M6" aria-pressed="false">M6</button>
+                <button class="filter-btn" type="button" data-filter="Quantization" aria-pressed="false">Quantization</button>
+                <button class="filter-btn" type="button" data-filter="ANE + GPU" aria-pressed="false">ANE + GPU</button>
+                <button class="filter-btn" type="button" data-filter="Speculative Decoding" aria-pressed="false">Speculative Decoding</button>
+                <button class="filter-btn" type="button" data-filter="Multi-Mac RDMA" aria-pressed="false">Multi-Mac RDMA</button>
+                <button class="filter-btn" type="button" data-filter="Foundations" aria-pressed="false">Foundations</button>
+            </div>
+            <span class="result-count" id="result-count">Showing 6 of 6 papers</span>
+        </div>
+
+        <section class="papers-list" id="papers-list" aria-label="Published papers">
+
+            <!-- 1. Dec 3, 2026 -->
+            <article class="paper-card is-latest" id="ternary-to-vq-bonsai-2-5-27b-m6" data-tags="M6,Quantization,ANE,Bonsai 2.5">
+                <div class="paper-top">
+                    <div class="paper-date-group">
+                        <time datetime="2026-12-03">December 3, 2026</time>
+                        <span class="latest-badge">Latest</span>
+                    </div>
+                    <div class="paper-tags">
+                        <span class="tag-chip" data-tag="M6">M6</span>
+                        <span class="tag-chip" data-tag="Quantization">Quantization</span>
+                        <span class="tag-chip" data-tag="ANE">ANE</span>
+                        <span class="tag-chip" data-tag="Bonsai 2.5">Bonsai 2.5</span>
+                    </div>
+                </div>
+                <h2 class="paper-title">
+                    <a href="https://huggingface.co/blog/anemll/ternary-to-vq-bonsai-2-5-27b-m6" target="_blank" rel="noopener noreferrer">
+                        Ternary-to-VQ: Running Bonsai 2.5 27B on the Apple Neural Engine (M6)
+                    </a>
+                </h2>
+                <p class="paper-excerpt">
+                    Repacks PrismML's group-scaled ternary Bonsai 2.5 27B checkpoint into a shared 16-entry paired-codebook vector quantization format with per-output scales so projections execute natively on the Apple Neural Engine. Refined via activation-weighted LoftQ and QAT, the 401 packed matrices occupy 6.37 GiB and reach 203.4 tok/s cold prefill and 30.2 tok/s decode at 64K context on a single 32 GB M6 Mac mini (44–47 tok/s code, 45–65 tok/s JSON at 8K).
+                </p>
+                <div class="paper-highlights">
+                    <span class="highlight-pill">6.37 GiB packed weights</span>
+                    <span class="highlight-pill">203.4 tok/s prefill (64K)</span>
+                    <span class="highlight-pill">30.2 tok/s decode (64K)</span>
+                </div>
+                <div class="paper-links">
+                    <a class="link-btn link-hf" href="https://huggingface.co/blog/anemll/ternary-to-vq-bonsai-2-5-27b-m6" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Hugging Face
+                    </a>
+                    <a class="link-btn link-x" href="https://x.com/anemll/status/2128196465331933534" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X Thread
+                    </a>
+                    <a class="link-btn link-gh" href="https://github.com/Anemll/anemll-forge/tree/bonsai-2.5" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                    <div class="links-secondary">
+                        <a class="link-btn link-extra" href="https://huggingface.co/anemll/anemll-forge-bonsai-2.5-27B-64K" target="_blank" rel="noopener noreferrer">Weights 64K &#8599;</a>
+                        <a class="link-btn link-extra" href="https://huggingface.co/anemll/anemll-forge-bonsai-2.5-27B-96K" target="_blank" rel="noopener noreferrer">Weights 96K &#8599;</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Nov 28, 2026 -->
+            <article class="paper-card" id="two-mac-m6-tp2-thunderbolt-rdma" data-tags="M6,Multi-Mac RDMA,ANE + GPU,Qwen3.8-27B">
+                <div class="paper-top">
+                    <div class="paper-date-group">
+                        <time datetime="2026-11-28">November 28, 2026</time>
+                    </div>
+                    <div class="paper-tags">
+                        <span class="tag-chip" data-tag="M6">M6</span>
+                        <span class="tag-chip" data-tag="Multi-Mac RDMA">Multi-Mac RDMA</span>
+                        <span class="tag-chip" data-tag="ANE + GPU">ANE + GPU</span>
+                        <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
+                    </div>
+                </div>
+                <h2 class="paper-title">
+                    <a href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" target="_blank" rel="noopener noreferrer">
+                        Two-Mac TP2 Inference on M6: Architecture, Optimizations and Results vs the Single-Node GPU+ANE Hybrid
+                    </a>
+                </h2>
+                <p class="paper-excerpt">
+                    Splits Qwen3.8-27B (Forge C1) with 2-way tensor parallelism across two Apple M6 Mac minis over a single Thunderbolt 4 RDMA cable (~20 &mu;s per 80 KiB exchange) while pipelining GPU attention and ANE feed-forward layers inside each node. Compared to a single Mac, two Macs achieve 2.0–2.3&times; faster prefill (807–1,166 tok/s) and 1.8–2.2&times; faster decode (77–82 tok/s, peaking at 117.6 tok/s on HumanEval 1) while using 13–16 GiB per Mac at 96K context.
+                </p>
+                <div class="paper-highlights">
+                    <span class="highlight-pill">2.0–2.3&times; prefill speedup</span>
+                    <span class="highlight-pill">77–82 tok/s decode (117.6 peak)</span>
+                    <span class="highlight-pill">~20 &mu;s TB4 RDMA sync</span>
+                </div>
+                <div class="paper-links">
+                    <a class="link-btn link-hf" href="https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Hugging Face
+                    </a>
+                    <a class="link-btn link-x" href="https://x.com/anemll/article/2126745173648629797" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X Article
+                    </a>
+                    <a class="link-btn link-gh" href="https://github.com/Anemll/anemll-forge/blob/RDMA-tp2/docs/papers/tp2-two-mac/paper.md" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                    <div class="links-secondary">
+                        <a class="link-btn link-demo" href="/tp2-prefill/">Prefill Demo &#8594;</a>
+                        <a class="link-btn link-demo" href="/tp2-decode/">Decode Demo &#8594;</a>
+                        <a class="link-btn link-extra" href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-TP2-C1" target="_blank" rel="noopener noreferrer">Weights &#8599;</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. Nov 23, 2026 -->
+            <article class="paper-card" id="tree-speculative-decoding-apple-m6" data-tags="M6,Speculative Decoding,ANE + GPU,Qwen3.8-27B">
+                <div class="paper-top">
+                    <div class="paper-date-group">
+                        <time datetime="2026-11-23">November 23, 2026</time>
+                    </div>
+                    <div class="paper-tags">
+                        <span class="tag-chip" data-tag="M6">M6</span>
+                        <span class="tag-chip" data-tag="Speculative Decoding">Speculative Decoding</span>
+                        <span class="tag-chip" data-tag="ANE + GPU">ANE + GPU</span>
+                        <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
+                    </div>
+                </div>
+                <h2 class="paper-title">
+                    <a href="https://huggingface.co/blog/anemll/tree-speculative-decoding-apple-m6" target="_blank" rel="noopener noreferrer">
+                        Tree Speculative Decoding on a Split ANE + GPU Target: Qwen3.8-27B on Apple M6
+                    </a>
+                </h2>
+                <p class="paper-excerpt">
+                    Constructs a dynamic 7-node speculative verification tree from a DFlash2 block drafter inside a fixed 8-row ANE+GPU verify budget for Qwen3.8-27B (48 Gated DeltaNet + 16 full-attention layers), introducing a DeltaNet short-convolution fix (corrx0) and child-by-child sampled rejection. Delivers +8.5% to +10.2% pooled client tok/s over chain8 on sampled benchmarks and +1.9% to +6.5% on greedy 2K–64K rungs, with 100% equivalence across 152 paired replies.
+                </p>
+                <div class="paper-highlights">
+                    <span class="highlight-pill">+8.5% to +10.2% sampled tok/s</span>
+                    <span class="highlight-pill">Fixed 8-row verify budget</span>
+                    <span class="highlight-pill">152/152 paired reply match</span>
+                </div>
+                <div class="paper-links">
+                    <a class="link-btn link-hf" href="https://huggingface.co/blog/anemll/tree-speculative-decoding-apple-m6" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Hugging Face
+                    </a>
+                    <a class="link-btn link-x" href="https://x.com/anemll/status/2124739793057955856" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X Thread
+                    </a>
+                    <a class="link-btn link-gh" href="https://github.com/Anemll/anemll-forge/blob/40d36376b49ccc1be6d65567ed2512f5125ff611/research/v8_prefill/TREE_VERIFY.md" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                    <div class="links-secondary">
+                        <a class="link-btn link-extra" href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-V8-96K" target="_blank" rel="noopener noreferrer">Weights V8-96K &#8599;</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Nov 18, 2026 -->
+            <article class="paper-card" id="hybrid-ane-gpu-m6" data-tags="M6,ANE + GPU,Qwen3.8-27B">
+                <div class="paper-top">
+                    <div class="paper-date-group">
+                        <time datetime="2026-11-18">November 18, 2026</time>
+                    </div>
+                    <div class="paper-tags">
+                        <span class="tag-chip" data-tag="M6">M6</span>
+                        <span class="tag-chip" data-tag="ANE + GPU">ANE + GPU</span>
+                        <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
+                    </div>
+                </div>
+                <h2 class="paper-title">
+                    <a href="https://huggingface.co/blog/anemll/hybrid-ane-gpu-m6" target="_blank" rel="noopener noreferrer">
+                        One model, two accelerators: faster prefill and decode on the M6 with the Neural Engine and the GPU together
+                    </a>
+                </h2>
+                <p class="paper-excerpt">
+                    Documents the evolution of Forge V8, V8.1, and V8.2 — executing a single 27B model concurrently across the Apple M6 GPU and Neural Engine over unified memory — and benchmarks V8.2 against Splash 1.7.0 from 2K to 96K context. Adds FP8 P&middot;V with a 16 KB on-chip Q&middot;K scratchpad for up to 12% faster long-context prefill and a GPU keep-alive that reduces median 66K split-decode cycle latency by 11% (150 ms to 133 ms).
+                </p>
+                <div class="paper-highlights">
+                    <span class="highlight-pill">+12% long-context prefill</span>
+                    <span class="highlight-pill">11% lower 66K decode latency</span>
+                    <span class="highlight-pill">2K–96K vs Splash 1.7.0</span>
+                </div>
+                <div class="paper-links">
+                    <a class="link-btn link-hf" href="https://huggingface.co/blog/anemll/hybrid-ane-gpu-m6" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Hugging Face
+                    </a>
+                    <a class="link-btn link-x" href="https://x.com/anemll/status/2123655433135251923" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X Thread
+                    </a>
+                    <a class="link-btn link-gh" href="https://github.com/Anemll/anemll-forge/tree/v8-gpu-ane-prefill/research/v8_prefill" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                    <div class="links-secondary">
+                        <a class="link-btn link-extra" href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-V8-96K" target="_blank" rel="noopener noreferrer">Weights V8-96K &#8599;</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. Oct 14, 2026 -->
+            <article class="paper-card" id="three-bit-mlp-vector-quantization-on-ane" data-tags="M6,Quantization,ANE,Qwen3.8-27B">
+                <div class="paper-top">
+                    <div class="paper-date-group">
+                        <time datetime="2026-10-14">October 14, 2026</time>
+                    </div>
+                    <div class="paper-tags">
+                        <span class="tag-chip" data-tag="M6">M6</span>
+                        <span class="tag-chip" data-tag="Quantization">Quantization</span>
+                        <span class="tag-chip" data-tag="ANE">ANE</span>
+                        <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
+                    </div>
+                </div>
+                <h2 class="paper-title">
+                    <a href="https://huggingface.co/blog/anemll/three-bit-mlp-vector-quantization-on-ane" target="_blank" rel="noopener noreferrer">
+                        Three-bit MLP vector quantization on the Apple Neural Engine
+                    </a>
+                </h2>
+                <p class="paper-excerpt">
+                    Adapts Qwen3.8-27B to the Apple Neural Engine in ANEMLL Forge 0.2 by quantizing every MLP matrix into 3-bit vector lookup tables of learned weight pairs with per-output-channel scales, fixed Hadamard rotations, GPTQ, and 600 steps of KL-divergence QAT. Drops KL-512 vs BF16 from 0.1838 to 0.0518 (91.9% top-1 agreement), compresses packed weights to 9.74 GiB, and averages 37.5 tok/s on M6 with DFlash2 and FP8 softmax intermediates.
+                </p>
+                <div class="paper-highlights">
+                    <span class="highlight-pill">9.74 GiB packed weights</span>
+                    <span class="highlight-pill">0.0518 KL-512 vs BF16</span>
+                    <span class="highlight-pill">37.5 tok/s avg on M6</span>
+                </div>
+                <div class="paper-links">
+                    <a class="link-btn link-hf" href="https://huggingface.co/blog/anemll/three-bit-mlp-vector-quantization-on-ane" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Hugging Face
+                    </a>
+                    <a class="link-btn link-x" href="https://x.com/anemll/status/2129017427333951604" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X Article
+                    </a>
+                    <a class="link-btn link-gh" href="https://github.com/Anemll/anemll-forge/tree/a13b4c7cb6ea548e05dfb900a671a96ac5107e4d" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                    <div class="links-secondary">
+                        <a class="link-btn link-extra" href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B" target="_blank" rel="noopener noreferrer">Model Bundle &#8599;</a>
+                        <a class="link-btn link-extra" href="https://huggingface.co/anemll/anemll-quantized-qwen3.8-27b-for-CoreAI" target="_blank" rel="noopener noreferrer">CoreAI Export &#8599;</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Sep 16, 2025 -->
+            <article class="paper-card" id="anemll-style-rms-ane" data-tags="ANE,Foundations">
+                <div class="paper-top">
+                    <div class="paper-date-group">
+                        <time datetime="2025-09-16">September 16, 2025</time>
+                    </div>
+                    <div class="paper-tags">
+                        <span class="tag-chip" data-tag="ANE">ANE</span>
+                        <span class="tag-chip" data-tag="Foundations">Foundations</span>
+                    </div>
+                </div>
+                <h2 class="paper-title">
+                    <a href="https://huggingface.co/blog/anemll/anemll-style-rms-ane" target="_blank" rel="noopener noreferrer">
+                        &ldquo;Anemll-style&rdquo; Root-Mean-Square (RMS) Normalization on the Apple Neural Engine: A Simple Hack
+                    </a>
+                </h2>
+                <p class="paper-excerpt">
+                    Addresses the Apple Neural Engine's lack of a native RMSNorm hardware operator by concatenating each input tensor with its negation ([x, -x]) to guarantee zero mean, allowing the ANE's built-in hardware-accelerated LayerNorm to compute exact RMSNorm directly on-accelerator without falling back to CPU or GPU.
+                </p>
+                <div class="paper-highlights">
+                    <span class="highlight-pill">Native ANE LayerNorm trick</span>
+                    <span class="highlight-pill">Zero CPU/GPU fallback</span>
+                    <span class="highlight-pill">Exact RMSNorm math</span>
+                </div>
+                <div class="paper-links">
+                    <a class="link-btn link-hf" href="https://huggingface.co/blog/anemll/anemll-style-rms-ane" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Hugging Face
+                    </a>
+                    <a class="link-btn link-x" href="https://x.com/anemll/status/1942432672007192928" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X Post
+                    </a>
+                    <a class="link-btn link-gh" href="https://github.com/Anemll/Anemll" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </article>
+
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 ANEMLL &mdash; Open Source Project &middot; <a href="/">Home</a> &middot; <a href="https://huggingface.co/anemll/activity/articles" target="_blank" rel="noopener noreferrer">Hugging Face</a> &middot; <a href="https://github.com/Anemll" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://x.com/anemll" target="_blank" rel="noopener noreferrer">X</a></p>
+    </div>
+</footer>
+
+<script>
+(function () {
+    // Mobile nav toggle
+    var toggle = document.querySelector('.nav-toggle');
+    var navLinks = document.getElementById('nav-links');
+    if (toggle && navLinks) {
+        toggle.addEventListener('click', function () {
+            var isOpen = navLinks.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+
+    // Topic filter pills
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.paper-card'));
+    var countEl = document.getElementById('result-count');
+    var total = cards.length;
+
+    function applyFilter(tag) {
+        var visible = 0;
+        cards.forEach(function (card) {
+            var tags = (card.getAttribute('data-tags') || '').split(',');
+            var show = tag === 'all' || tags.indexOf(tag) !== -1;
+            card.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+        buttons.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === tag));
+        });
+        if (countEl) {
+            countEl.textContent = 'Showing ' + visible + ' of ' + total + ' paper' + (total === 1 ? '' : 's');
+        }
+    }
+
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            applyFilter(btn.getAttribute('data-filter'));
+        });
+    });
+
+    // Clicking a tag chip inside a card activates the matching filter if present
+    document.querySelectorAll('.tag-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            var tag = chip.getAttribute('data-tag');
+            var hasBtn = buttons.some(function (b) { return b.getAttribute('data-filter') === tag; });
+            if (hasBtn) applyFilter(tag);
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
