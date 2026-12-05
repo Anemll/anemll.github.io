@@ -849,6 +849,70 @@
             </div>
         </div>
 
+        <!-- Flagship Research Card: anemll-forge -->
+        <div class="flagship animate delay-2" style="margin-top: 24px;">
+            <div class="flagship-top">
+                <div class="info">
+                    <h3>
+                        <a href="https://github.com/Anemll/anemll-forge" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;">anemll-forge</a>
+                        <span class="version-badge">M6 Research</span>
+                    </h3>
+                    <p>
+                        Research runtime and quantization pipeline for large dense LLMs on <strong style="color:var(--text)">Apple Silicon (M5/M6)</strong>.
+                        Combines 3-bit and ternary-to-VQ paired-codebook LUT quantization, Core AI + Swift inference,
+                        concurrent ANE + GPU pipelining, DFlash2 tree speculative decoding, and two-Mac Thunderbolt 4 RDMA tensor parallelism (TP2).
+                    </p>
+
+                    <div class="model-chips">
+                        <span class="model-chip">Bonsai 2.5 27B (64K / 96K)</span>
+                        <span class="model-chip">Qwen3.8-27B (V8 96K)</span>
+                        <span class="model-chip">Qwen3.8-27B (TP2-C1 RDMA)</span>
+                        <span class="model-chip">DFlash2 Drafter</span>
+                        <span class="model-chip">3-bit &amp; Ternary VQ</span>
+                    </div>
+                </div>
+                <div class="flagship-stats">
+                    <div class="flagship-stat-pill"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-anemll-forge-top">73</span> stars</div>
+                    <div class="flagship-stat-pill"><i class="fas fa-book-open" style="color:var(--accent)"></i> <span class="num">5</span> papers</div>
+                    <div class="flagship-stat-pill"><i class="fas fa-microchip" style="color:var(--green)"></i> <span class="num">M5 / M6</span></div>
+                </div>
+            </div>
+
+            <div class="flagship-features">
+                <div class="flagship-feature">
+                    <h5><i class="fas fa-compress"></i> Paired-Codebook VQ</h5>
+                    <p>3-bit MLP and ternary-to-VQ quantization with Hadamard rotations, activation-weighted LoftQ, GPTQ, and KL QAT — fitting 27B models in 6.37–9.74 GiB.</p>
+                </div>
+                <div class="flagship-feature">
+                    <h5><i class="fas fa-layer-group"></i> Hybrid ANE + GPU</h5>
+                    <p>Runs one 27B model concurrently across the Neural Engine and GPU over unified memory with FP8 P&middot;V and on-chip Q&middot;K scratchpads.</p>
+                </div>
+                <div class="flagship-feature">
+                    <h5><i class="fas fa-code-branch"></i> Tree Speculation</h5>
+                    <p>Dynamic 7-node DFlash2 verification trees inside a fixed 8-row ANE+GPU verify budget for +8.5% to +10.2% sampled throughput.</p>
+                </div>
+                <div class="flagship-feature">
+                    <h5><i class="fas fa-network-wired"></i> Two-Mac TB4 RDMA</h5>
+                    <p>TP2 tensor parallelism over a single Thunderbolt 4 cable (~20 &mu;s sync) delivering 2.0–2.3&times; prefill and up to 117.6 tok/s decode.</p>
+                </div>
+            </div>
+
+            <div class="flagship-actions">
+                <a href="https://github.com/Anemll/anemll-forge" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="/papers/" class="btn btn-secondary">
+                    <i class="fas fa-book-open"></i> Technical Papers
+                </a>
+                <a href="/tp2-decode/" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i> TP2 Demo
+                </a>
+                <a href="https://huggingface.co/anemll" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-robot"></i> Weights on HuggingFace
+                </a>
+            </div>
+        </div>
+
         <!-- Companion Tool -->
         <div class="companions animate delay-3" style="grid-template-columns: 1fr;">
             <div class="companion-card" style="display:flex;gap:20px;align-items:flex-start;">
@@ -1222,7 +1286,7 @@
 (function() {
     var selectorMap = {
         'Anemll':                 ['#stars-anemll'],
-        'anemll-forge':           ['#stars-anemll-forge'],
+        'anemll-forge':           ['#stars-anemll-forge-top', '#stars-anemll-forge'],
         'flash-moe':              ['#stars-flash-moe'],
         'anemll-flash-llama.cpp': ['#stars-flash-llama', '#stars-flash-llama-2'],
         'Flash-iOS':              ['#stars-flash-ios'],
