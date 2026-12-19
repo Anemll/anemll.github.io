@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Anemll Forge</title>
+  <meta name="description" content="How Anemll Forge accesses and processes Gmail, stores local data and lets you disconnect your account and remove saved information.">
+  <link rel="canonical" href="https://www.anemll.com/forge/privacy/">
+  <link rel="stylesheet" href="/forge/forge.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://www.anemll.com/"><svg width="27" height="26" viewBox="0 0 30 28" fill="none" aria-hidden="true"><path d="M2 25 14 3h2l12 22M11 25l5-9 5 9" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>Anemll</a>
+    <nav aria-label="Anemll Forge">
+        <a href="https://www.anemll.com/forge/">Overview</a>
+        <a href="https://www.anemll.com/forge/privacy/" aria-current="page">Privacy Policy</a>
+        <a href="https://www.anemll.com/forge/terms/">Beta Terms</a>
+    </nav>
+  </header>
+  <main class="document">
+    <p class="eyebrow">Anemll Forge · December 19, 2026</p>
+    <h1>Privacy Policy</h1>
+    <p class="lead">Anemll Forge runs its language model on your iPhone or Mac. Gmail is optional. When you connect it, your device contacts Google directly to read email. Anemll does not operate a mailbox proxy or keep a server copy of your inbox.</p>
+    <h2>What Forge reads from Google</h2>
+    <p>Google’s <strong>gmail.readonly</strong> permission lets Forge view your mailbox, including messages and settings. This permission covers the whole mailbox even if you ask about a single thread. The connector cannot send, change or delete your mail.</p>
+    <p>Forge reads your account email address and mailbox counts to identify and check the connection. The Test button also checks for unread messages. For searches, summaries and the email reader, the agent can retrieve message and thread identifiers, sender and recipient addresses, subjects, dates, labels, snippets, bodies and links. Google receives search queries and requests for the messages you access.</p>
+    <p>While connected, the agent can use the connector in a conversation or a scheduled task. A recurring task can read new mail without a fresh sign-in each time. If you allow notifications, task previews can show email details on your lock screen.</p>
+    <h2>How information is used and shared</h2>
+    <p>Forge uses Google data to provide the mail features above. Your device processes the text to answer questions, summarize threads or prepare a digest. Anemll does not sell Google user data, use it for advertising or train AI models on it. The connector does not give Anemll staff access to your inbox.</p>
+    <p>Opening an HTML email can load remote images and tell the sender’s server that a message was opened. Following a link contacts its destination. When web tools are enabled, the agent can send search terms or URLs drawn from the conversation to search providers and websites. These requests can include details from mail. Turn off <strong>Allow Web Search &amp; Fetch</strong> when working with private content and avoid opening unfamiliar links.</p>
+    <p>Our use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+    <h2>What stays on your device</h2>
+    <p>Forge connects to Google over HTTPS using OAuth. Google handles your password. Forge stores access and refresh tokens and the connected email address in the device Keychain so you can reconnect. Custom client settings, if supplied, are saved in app preferences.</p>
+    <p>Conversation history, links, notes, generated files and scheduled task results can contain mail excerpts or summaries. Starting a new chat archives the previous session. Forge prunes older session folders as new ones are created, keeping up to 20. Shared notes and task output files can remain until you remove them. Your storage location, backup settings and file-sharing choices affect who else can access these copies.</p>
+    <h2>Disconnect and delete data</h2>
+    <ol>
+      <li>In Forge settings, disable or delete recurring tasks. In <strong>Gmail Connector</strong>, select the circled × beside <strong>Test</strong>. Forge removes the saved token bundle and requests revocation from Google.</li>
+      <li>To confirm or revoke access independently, open <a href="https://myaccount.google.com/connections">Google Account connections</a> and remove Anemll Forge. Disconnecting leaves your original mail in Gmail.</li>
+      <li>Remove saved copies separately. Delete relevant session folders, task output and history files, and shared notes from the Forge <strong>agent</strong> folder where accessible. If you use private app storage, remove the app’s local data to clear those files. Check any custom storage folders, exported files, notifications and backups.</li>
+    </ol>
+    <h2>Other features and feedback</h2>
+    <p>Forge can process text, photos, camera images and files you choose for local analysis. Downloads contact model hosts. Optional server mode lets connected clients exchange prompts and responses with your device. Use it only on a network you trust. When you export or share content, the destination you choose receives it.</p>
+    <p>Apple collects beta usage and crash information and shares it and any feedback you submit with Anemll to help improve Forge. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>. Remove private messages and account details from screenshots and reports.</p>
+    <h2>Contact Anemll</h2>
+    <p>For privacy questions, help removing local files or requests to delete information you sent to support, email <a href="mailto:realanemll@gmail.com">realanemll@gmail.com</a>. Please do not send mailbox contents, tokens or passwords.</p>
+  </main>
+  <footer>
+    <span>Anemll Forge &middot; iOS and macOS</span>
+    <a href="mailto:realanemll@gmail.com">Contact Anemll</a>
+  </footer>
+</body>
+</html>
