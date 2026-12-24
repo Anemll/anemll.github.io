@@ -1,66 +1,210 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anemll Forge — On-device AI for iPhone and Mac</title>
-  <meta name="description" content="Explore Anemll Forge for iOS and macOS. Chat locally, analyze images, and optionally connect Gmail to find messages and summarize threads.">
-  <link rel="canonical" href="https://www.anemll.com/forge/">
-  <link rel="stylesheet" href="/forge/forge.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Try ANEMLL Forge on TestFlight — iPhone, iPad and Mac</title>
+    <meta name="description" content="Set up ANEMLL Forge v0.2.5, run Qwen4-35B-A3B on your device, build a travel quiz offline and share feedback.">
+    <meta name="theme-color" content="#080a18">
+    <link rel="canonical" href="https://www.anemll.com/forge/">
+    <link rel="icon" type="image/png" href="icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ANEMLL Forge — Local AI for iPhone and Mac">
+    <meta property="og:description" content="Join the research beta on TestFlight. Try Qwen4 offline and make a travel quiz from three Spanish phrases.">
+    <meta property="og:image" content="https://www.anemll.com/forge/preview.jpg">
+    <meta property="og:image:alt" content="ANEMLL Forge and its interactive example of a Spanish travel quiz.">
+    <meta property="og:url" content="https://www.anemll.com/forge/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@anemll">
+    <link rel="stylesheet" href="guide.css">
+    <script src="quiz.js" defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; }
+        body {
+            background: #070917; color: #f4f6ff; font: 1rem/1.65 -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        main > section, .container, nav, footer { max-width: 1000px; margin: auto; padding-inline: 26px; }
+        body > header { border-bottom: 1px solid #ffffff1c; background: #070917f5; position: sticky; top: 0; z-index: 5; }
+        nav, footer { display: flex; gap: 24px; align-items: center; padding-block: 15px; }
+        nav a, footer a { text-decoration: none; color: #b7c4dd; font-size: .91rem; }
+        nav a:hover, footer a:hover { color: white; }
+        nav .brand { font-weight: 700; color: white; font-size: 1.1rem; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+        .brand img { border-radius: 8px; }
+        section p, li { color: #c1cbe2; }
+        section { display: grid; grid-template-columns: 30% 1fr; gap: 26px; padding-block: 42px; border-top: 1px solid #ffffff23; }
+        h2 { font-size: 1.52rem; line-height: 1.25; letter-spacing: -.035em; }
+        h2 span { display: block; font-size: .8rem; color: var(--ice); letter-spacing: .05em; margin-bottom: 9px; }
+        strong { color: white; font-weight: 600; }
+        ol { padding-left: 1.3em; }
+        li { padding-left: 6px; }
+        li::marker { color: var(--ice); font-weight: bold; }
+        section p+p, li+li { margin-top: 12px; }
+        .example { background: #121a37; border: 1px solid #ffffff20; border-radius: 16px; padding: 20px; margin: 18px 0; }
+        .example p { white-space: pre-line; }
+        .example [hidden] { display: none; }
+        .example button { margin-top: 16px; padding-block: 10px; }
+        .example [role=status] { display: block; font-size: .875rem; color: var(--ice); }
+        .example [role=status]:not(:empty) { margin-top: 10px; }
+        .guide .forge-actions a { text-decoration: none; }
+        footer { padding-block: 26px 42px; border-top: 1px solid #ffffff23; flex-wrap: wrap; gap: 12px 22px; }
+
+        @media (max-width: 720px) {
+            main > section, .container, nav, footer { padding-inline: 20px; }
+            nav { gap: 16px; }
+            nav a { font-size: .83rem; }
+            section { display: block; padding-block: 32px; }
+            h2 { margin-bottom: 16px; }
+            footer a:last-child { margin-left: 0; }
+        }
+        @media (max-width: 780px) { nav .policy { display: none; } }
+        @media (max-width: 500px) {
+            nav .brand { font-size: .95rem; gap: 6px; }
+            nav a[href="#setup"] { display: none; }
+        }
+        @media (max-width: 390px) { nav a[href="#prompt"] { display: none; } }
+        #gmail ol { margin: 12px 0; }
+        #gmail h3 { margin-top: 20px; font-size: 1.05rem; }
+    </style>
 </head>
-<body>
-  <header>
-    <a class="brand" href="https://www.anemll.com/"><svg width="27" height="26" viewBox="0 0 30 28" fill="none" aria-hidden="true"><path d="M2 25 14 3h2l12 22M11 25l5-9 5 9" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>Anemll</a>
-    <nav aria-label="Anemll Forge">
-        <a href="https://www.anemll.com/forge/" aria-current="page">Overview</a>
-        <a href="https://www.anemll.com/forge/privacy/">Privacy Policy</a>
-        <a href="https://www.anemll.com/forge/terms/">Beta Terms</a>
+<body class="guide">
+<header>
+    <nav aria-label="Navigation">
+        <a class="brand" href="/"><img src="/AneMLL-robot.png" width="32" height="32" alt=""> ANEMLL</a>
+        <a href="#setup">Setup</a>
+        <a href="#prompt">Quiz prompt</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#gmail">Gmail</a>
+        <a class="policy" href="/forge/privacy/">Privacy Policy</a>
+        <a class="policy" href="/forge/terms/">Beta Terms</a>
     </nav>
-  </header>
-  <main>
-    <div class="hero">
-      <div>
-        <p class="eyebrow">TestFlight beta · iOS and macOS</p>
-        <h1>Anemll Forge</h1>
-        <p class="lead">Chat with a language model that runs on your iPhone or Mac. Ask about a photo, work with files, or have the agent turn an email thread into a short list of decisions.</p>
-        <p>You can use Forge without a Google account. The optional Gmail connector needs an internet connection and your permission.</p>
-        <a class="cta" href="#gmail">How to connect Gmail ↓</a>
-      </div>
-      <svg class="art" viewBox="0 0 360 310" aria-hidden="true" fill="none">
-        <defs>
-          <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#423f78"/><stop offset="1" stop-color="#14172f"/></linearGradient>
-          <linearGradient id="edge"><stop stop-color="#c3b9ff"/><stop offset="1" stop-color="#8be5d3"/></linearGradient>
-        </defs>
-        <g stroke="#595487" stroke-dasharray="2 7"><circle cx="180" cy="155" r="149"/><circle cx="180" cy="155" r="127"/></g>
-        <g transform="translate(0 54)" stroke="#6565ab" stroke-width="1.5" fill="#191939"><path d="m180 51 148 84-148 83L32 135z"/><path d="m180 27 148 84-148 83L32 111z"/></g>
-        <path d="m180 48 148 84-148 83L32 132z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
-        <g transform="translate(180 132) scale(1 .56) rotate(-45)" stroke="url(#edge)" stroke-linejoin="round" stroke-width="6">
-          <rect x="-69" y="-69" width="138" height="138" rx="20"/>
-          <path d="M-41 36 0-39l41 75m-54 0L0 12l13 24" stroke-width="11"/>
-        </g>
-        <g fill="#8be5d3"><circle cx="32" cy="132" r="4"/><circle cx="328" cy="132" r="4"/><circle cx="180" cy="272" r="4"/></g>
-      </svg>
+</header>
+<main>
+    <div class="forge-intro">
+        <div class="container">
+            <div>
+                <p class="forge-eyebrow">ANEMLL Forge <span>v0.2.5 &middot; Research beta</span></p>
+                <h1>Local AI for<br><span>iPhone and Mac.</span></h1>
+                <p class="forge-copy">Run Qwen4-35B-A3B on your device. Turn notes into a quiz, ask about photos with the optional Vision Adapter or chat offline after setup.</p>
+                <div class="forge-actions">
+                    <a class="forge-link forge-primary" href="https://testflight.apple.com/join/ThyEupev">Join TestFlight <span aria-hidden="true">↗</span></a>
+                    <a class="forge-link" href="#setup">Setup guide <span aria-hidden="true">→</span></a>
+                </div>
+                <p class="forge-note">Allow about 32 GB free on iPhone. <a href="#setup">Check compatibility</a></p>
+            </div>
+            <figure class="forge-sample" id="quiz">
+                <div class="quiz-frame">
+                    <div class="quiz" data-quiz role="group" aria-label="Spanish travel quiz example">
+                        <img src="rail.svg" width="660" height="360" alt="">
+                        <div class="quiz-content">
+                            <div aria-live="polite" aria-atomic="true">
+                                <div class="quiz-info"><span data-label>Spanish</span><span data-count>1 / 3</span></div>
+                                <h2 lang="es" data-word>el andén</h2>
+                                <p data-message>Choose the English translation</p>
+                            </div>
+                            <div data-actions><noscript>Enable JavaScript to play, or use the prompt below.</noscript></div>
+                        </div>
+                    </div>
+                </div>
+                <figcaption>Browser example &nbsp;·&nbsp; <a href="#prompt">Get the prompt</a></figcaption>
+            </figure>
+        </div>
     </div>
-    <div class="steps" id="gmail">
-      <section>
-        <h2>What Gmail access allows</h2>
-        <p>Forge requests <strong>read-only access to your entire mailbox</strong> so the agent can search for messages, read threads and summarize them on your device. You can also schedule a recurring inbox check. The connector cannot send, edit or delete email.</p>
-        <p>Saved chats and task results can contain email details. Web tools, links and embedded images can contact external services. Read the <a href="https://www.anemll.com/forge/privacy/">Privacy Policy</a> before connecting.</p>
-      </section>
-      <section>
-        <h2>Connect in the beta</h2>
-        <ol>
-          <li>Open <strong>Settings</strong> in Anemll Forge and find <strong>Gmail Connector</strong>.</li>
-          <li>Choose <strong>Sign In with Google</strong>. Check the account and requested permission before deciding whether to allow access.</li>
-          <li>After sign-in, choose <strong>Test</strong> to check the connection. In Agent Mode, try “Summarize my latest unread emails.”</li>
-        </ol>
-        <p>Google may show an unverified app warning or limit beta access. If sign-in fails, <a href="mailto:realanemll@gmail.com">contact Anemll</a> with the error code and app version. Leave out messages, passwords and sign-in codes.</p>
-      </section>
-    </div>
-  </main>
-  <footer>
-    <span>Anemll Forge &middot; iOS and macOS</span>
+
+    <section id="setup">
+        <h2><span>01</span>Before you install</h2>
+        <div>
+            <p><strong>iPhone</strong> &nbsp; The v0.2.5 invitation lists iPhone 15 Pro Max, 17 Pro, 17 Pro Max, 18 Pro, 18 Pro Max and Duo on iOS 27 or later. Allow about <strong>32 GB of free storage</strong> for the 27–28.4 GB download and working files.</p>
+            <p><strong>iPad</strong> &nbsp; Open the <a href="https://testflight.apple.com/join/ThyEupev">invitation</a> on your iPad to check eligibility before downloading. Support in the source project can differ from TestFlight availability.</p>
+            <p><strong>Mac</strong> &nbsp; Use an Apple Silicon Mac with macOS 27 or later. You can install the beta directly through TestFlight.</p>
+            <p>Check the <a href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B#readme">device and setup notes</a> for your hardware before downloading.</p>
+        </div>
+    </section>
+    <section>
+        <h2><span>02</span>Load the model</h2>
+        <div>
+            <ol>
+                <li>Install Apple’s TestFlight app. Open the <a href="https://testflight.apple.com/join/ThyEupev">Forge invitation</a> on your device, accept it and install ANEMLL Forge.</li>
+                <li>Connect to Wi-Fi. In Forge, choose <strong>Download Weights</strong>. Keep Forge open after the download while it prepares the model.</li>
+                <li>Start a chat. Try asking for three Spanish phrases for a train trip. To test offline use, disconnect once the model is ready. Web search needs a connection.</li>
+            </ol>
+            <p style="margin-top:16px">To ask about a photo, open <strong>Weights</strong> and download the optional <strong>Vision Adapter</strong> first (about 450 MB).</p>
+        </div>
+    </section>
+    <section id="prompt">
+        <h2><span>03</span>Make a travel quiz</h2>
+        <div>
+            <p>Turn on <strong>Agent Mode</strong> and <strong>Coding &amp; HTML Tools</strong>. Paste this request into a new chat.</p>
+            <div class="example">
+                <p id="quiz-request">Build a phone-friendly Spanish quiz as one offline HTML file. Use no external libraries. Show one Spanish phrase at a time with three large English answer buttons. Give feedback after each answer and show my score at the end. Use only these pairs.
+
+el andén = the platform
+el billete = the ticket
+la salida = the exit</p>
+                <button type="button" class="forge-link" hidden>Copy prompt</button>
+                <span role="status"></span>
+            </div>
+            <p>Tap <strong>Run HTML</strong>, answer the questions and ask Forge to change one thing.</p>
+            <div class="example">
+                <p>Add a “Retry missed” button that asks only the questions I got wrong. Hide the button if my score is perfect.</p>
+                <button type="button" class="forge-link" hidden>Copy follow-up</button>
+                <span role="status"></span>
+            </div>
+            <p>Run the revised quiz and deliberately miss one answer. Does the retry button bring back just that question?</p>
+            <p>The <a href="#quiz">sample quiz</a> is a browser example. Your device generates its own version, so the design and behavior may differ.</p>
+        </div>
+    </section>
+    <section id="feedback">
+        <h2><span>04</span>How did it go?</h2>
+        <div>
+            <p>What did you try, where did you get stuck and what would you use again? If setup failed, tell us which step stopped you.</p>
+            <p>Open <strong>TestFlight</strong>, select <strong>AnemllForge</strong> and choose <strong>Send Beta Feedback</strong>. Include your device, OS version and what you expected to happen.</p>
+            <p>You can also <a href="https://github.com/Anemll/anemll-forge/issues/new">report a reproducible issue on GitHub</a>. Issues are public. Remove personal details from prompts, screenshots and logs before sharing.</p>
+        </div>
+    </section>
+    <section id="gmail">
+        <h2>Optional Gmail connector</h2>
+        <div>
+            <p>You can use Forge without a Google account. The optional Gmail connector needs an internet connection and your permission.</p>
+            <h3>What Gmail access allows</h3>
+            <p>Forge requests <strong>read-only access to your entire mailbox</strong> so the agent can search for messages, read threads and summarize them on your device. You can also schedule a recurring inbox check. The connector cannot send, edit or delete email.</p>
+            <p>Saved chats and task results can contain email details. Web tools, links and embedded images can contact external services. Read the <a href="/forge/privacy/">Privacy Policy</a> before connecting.</p>
+            <h3>Connect in the beta</h3>
+            <ol>
+              <li>Open <strong>Settings</strong> in Anemll Forge and find <strong>Gmail Connector</strong>.</li>
+              <li>Choose <strong>Sign In with Google</strong>. Check the account and requested permission before deciding whether to allow access.</li>
+              <li>After sign-in, choose <strong>Test</strong> to check the connection. In Agent Mode, try “Summarize my latest unread emails.”</li>
+            </ol>
+            <p>Google may show an unverified app warning or limit beta access. If sign-in fails, <a href="mailto:realanemll@gmail.com">contact Anemll</a> with the error code and app version. Leave out messages, passwords and sign-in codes.</p>
+        </div>
+    </section>
+</main>
+<footer>
+    <a href="/">ANEMLL home</a>
+    <a href="/forge/privacy/">Privacy Policy</a>
+    <a href="/forge/terms/">Beta Terms</a>
     <a href="mailto:realanemll@gmail.com">Contact Anemll</a>
-  </footer>
+    <a href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B">Source code ↗</a>
+    <a href="https://github.com/Anemll/anemll-forge/blob/qwen4-35B/docs/RELEASE_NOTES_v0.2.5.md">Release notes ↗</a>
+    <a href="https://github.com/Anemll/anemll-forge/blob/qwen4-35B/research/qwen4/V025_OPTIMIZATIONS.md">Optimization guide ↗</a>
+</footer>
+<script>
+    for (const box of document.querySelectorAll('.example')) {
+        const button = box.querySelector('button');
+        const prompt = box.querySelector('p');
+        const status = box.querySelector('[role=status]');
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(prompt.textContent);
+                status.textContent = 'Copied. Paste it into Forge.';
+            } catch {
+                const selection = window.getSelection();
+                selection.selectAllChildren(prompt);
+                status.textContent = 'Text selected. Use Copy, then paste it into Forge.';
+            }
+        });
+    }
+</script>
 </body>
 </html>

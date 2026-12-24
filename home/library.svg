@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 142" fill="none">
+  <defs>
+    <linearGradient id="side"><stop stop-color="#5842a5"/><stop offset=".05" stop-color="#dbbaff"/><stop offset=".12" stop-color="#674fa6"/><stop offset=".47" stop-color="#423983"/><stop offset=".5" stop-color="#cdb7ff"/><stop offset=".55" stop-color="#8575d5"/><stop offset=".91" stop-color="#5543a2"/><stop offset=".98" stop-color="#d7c3ff"/><stop offset="1" stop-color="#392976"/></linearGradient>
+    <linearGradient id="surface" x2=".8" y2=".65"><stop stop-color="#7154df"/><stop offset=".45" stop-color="#302567"/><stop offset=".84" stop-color="#211b49"/><stop offset="1" stop-color="#6850ab"/></linearGradient>
+    <linearGradient id="edge" x2=".75" y2=".6"><stop stop-color="#f4e9ff"/><stop offset=".55" stop-color="#896aff"/><stop offset="1" stop-color="#ece5ff"/></linearGradient>
+    <linearGradient id="die" x2=".7" y2="1"><stop stop-color="#c9adff"/><stop offset=".38" stop-color="#7952e9"/><stop offset="1" stop-color="#4033c5"/></linearGradient>
+    <path id="base" d="M43 53 Q37 50 43 47 L114 12 Q120 9 126 12 L197 47 Q203 50 197 53 L126 88 Q120 91 114 88Z"/>
+    <g id="plate">
+      <path d="M40 50h160v10q0 2-4 4l-70 35q-6 3-12 0L44 64q-4-2-4-4Z" fill="url(#side)"/>
+      <use xlink:href="#base" fill="url(#surface)" stroke="url(#edge)" stroke-width="1.6"/>
+    </g>
+    <path id="circuit" d="m-16 -59v-11l-14-13v-16m23 40v-28l4-4v-24M4-59v-16l14-13v-14M14-59v-10l25-24v-19m-66 53v-5l-16-16m67 21v-4l23-22"/>
+    <g id="pins" stroke="#ecdfff" stroke-width="2">
+      <path d="M0 0v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9"/>
+    </g>
+  </defs>
+  <g transform="translate(120 81) scale(1 .49) rotate(45)" stroke="#9082ff" opacity=".6">
+    <use xlink:href="#circuit"/><use xlink:href="#circuit" transform="rotate(90)"/><use xlink:href="#circuit" transform="rotate(180)"/><use xlink:href="#circuit" transform="rotate(270)"/>
+  </g>
+  <use xlink:href="#plate" y="29"/>
+  <use xlink:href="#base" y="22" fill="#7444fc" stroke="#bd9eff" stroke-width="2"/>
+  <use xlink:href="#pins" transform="translate(53 79)"/><use xlink:href="#pins" transform="translate(187 79) scale(-1 1)"/>
+  <use xlink:href="#plate" y="13"/>
+  <use xlink:href="#base" transform="translate(120 63) scale(.86) translate(-120 -50)" stroke="#baa7ff" stroke-width="1.25"/>
+  <g transform="translate(120 43) scale(.68) translate(-120 -50)">
+    <use xlink:href="#plate"/>
+    <use xlink:href="#base" fill="url(#die)" stroke="#eddaff" stroke-width="2"/>
+  </g>
+  <text transform="translate(120 45) matrix(1 -.49 1 .49 0 0)" text-anchor="middle" dominant-baseline="central" fill="white" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="21" letter-spacing="-.7">ANE</text>
+  <g fill="#e4d2ff"><circle cx="16" cy="61" r="2"/><circle cx="61" cy="121" r="2"/><circle cx="211" cy="48" r="2"/><circle cx="195" cy="107" r="2"/></g>
+</svg>

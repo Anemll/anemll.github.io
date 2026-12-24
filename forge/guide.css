@@ -1,0 +1,159 @@
+/* ANEMLL Forge landing page and sample quiz. */
+:root { --ice: #88e7ff; --soft: #b5c0d8; }
+html { scroll-padding-top: 84px; }
+:focus-visible { outline: 3px solid #91e9ff; outline-offset: 4px; }
+.forge-intro {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    background: radial-gradient(ellipse 40% 65% at 74% 53%, #24449c88, transparent),
+                radial-gradient(ellipse 65% 85% at 87% 20%, #372c8080, transparent),
+                linear-gradient(135deg, #080a18, #0a1024 58%, #0d1231);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid #b7cfff21;
+}
+.forge-intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url(waves.svg) right center / auto 100% no-repeat;
+    mask-image: linear-gradient(90deg, transparent 25%, #000 68%);
+    z-index: -1;
+    pointer-events: none;
+}
+.forge-intro .container {
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    align-items: center;
+    gap: 26px;
+    padding-block: 59px 48px;
+}
+.forge-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.075rem;
+    font-weight: 650;
+    letter-spacing: -.015em;
+    color: #e1edff;
+}
+.forge-eyebrow span {
+    color: var(--ice);
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    border-left: 1px solid #96aed759;
+    padding-left: 12px;
+}
+.forge-intro h1 {
+    font-size: clamp(2.9rem, 5.45vw, 4.65rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.052em;
+    color: #f6f8ff;
+    margin: 22px 0;
+}
+.forge-intro h1 span {
+    color: var(--ice);
+    background: linear-gradient(105deg, #79eaff, #9cb8ff 65%, #cab6ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.forge-copy { color: #c2cbe1; font-size: 1.11rem; line-height: 1.65; max-width: 45ch; text-wrap: pretty; }
+.forge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 15px; }
+.forge-link {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    padding: 13px 21px;
+    font: inherit;
+    font-size: .945rem;
+    font-weight: 650;
+    text-decoration: none;
+    background: #c7dcff10;
+    border: 1px solid #c7dcff3d;
+    color: #f6f9ff;
+    cursor: pointer;
+    line-height: 1.45;
+    transition: background-color .15s;
+}
+.forge-link:hover { background: #c7dcff24; }
+.forge-primary { background: #95e6ff; border-color: transparent; color: #07162e; }
+.forge-primary:hover { background: #c0efff; }
+.forge-note { color: #a8b5cf; font-size: .835rem; }
+.forge-note a, .guide p a, .guide li a { color: var(--ice); text-underline-offset: .2em; }
+.forge-sample { margin: 0; justify-self: center; width: min(288px, 100%); text-align: center; }
+.forge-sample figcaption { color: #c1ceef; font-size: .80rem; margin: 18px -10px 0; }
+.forge-sample figcaption a { color: var(--ice); text-underline-offset: .22em; }
+.quiz-frame {
+    border-radius: 46px;
+    padding: 2px;
+    background: linear-gradient(130deg, #676889, #e0e5fd 14%, #383b69 32%, #a6b4d9 65%, #272d4c 82%, #a6acbe);
+    box-shadow: 0 25px 50px #01051490, 0 5px 70px #539bff36;
+}
+.quiz {
+    position: relative;
+    background: #0a1130;
+    border: 6px solid #05060b;
+    border-radius: 44px;
+    overflow: hidden;
+    color: white;
+}
+.quiz::before {
+    position: absolute; content: ''; width: 81px; height: 21px; left: 50%; top: 9px;
+    transform: translateX(-50%); border-radius: 99px; background: #05060b;
+}
+.quiz img { width: 100%; height: auto; display: block; }
+.quiz-content { padding: 0 20px 15px; min-height: 320px; display: flex; flex-direction: column; }
+.quiz-content::after {
+    content: ''; background: #eeeefe; height: 4px; width: 85px; margin: auto auto -6px; border-radius: 4px;
+}
+.quiz-info {
+    display: flex; align-items: center; justify-content: space-between; margin-top: 8px;
+    font-size: .68rem; color: #93dfff; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+}
+.quiz-info::after { content: ''; height: 1px; flex: 1; margin: 0 14px; background: #b5d4ff40; }
+.quiz-info [data-count] { order: 1; }
+.quiz h2 { font-size: 1.95rem; font-weight: 650; letter-spacing: -.045em; line-height: 1.2; margin: 14px 0 4px; }
+.quiz [data-message] { color: #c7d5f3; font-size: .795rem; margin: 0 0 15px; line-height: 1.5; }
+.quiz [data-actions] { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.quiz button {
+    appearance: none; font: inherit; font-size: .89rem; font-weight: 500;
+    border: 1px solid #a5bcff4a; border-radius: 12px; background: #1c2851; color: white;
+    min-height: 44px; padding: 6px; cursor: pointer;
+}
+.quiz button:enabled:hover { background: #314783; border-color: #91eaff; }
+.quiz button:disabled { cursor: default; opacity: .62; }
+.quiz button.correct { color: #abffe3; border-color: #6dffd8; background: #09544d; opacity: 1; }
+.quiz button.wrong { color: #ffd7dd; border-color: #fd98ac; background: #692548; opacity: 1; }
+.quiz button.quiz-next { background: transparent; border-color: transparent; color: #8eeaff; min-height: 36px; padding: 0; }
+.quiz:has(.quiz-next) button:disabled { min-height: 34px; }
+.quiz:has(.quiz-next) [data-actions] { gap: 5px; }
+.quiz button:focus-visible { outline-offset: 1px; outline-width: 2px; }
+@media (max-width: 920px) {
+    .forge-intro .container { grid-template-columns: 1fr 295px; }
+    .forge-link { font-size: .89rem; padding-inline: 15px; }
+}
+@media (max-width: 720px) {
+    .forge-intro .container { grid-template-columns: 100%; gap: 36px; padding-block: 42px 32px; }
+    .forge-intro::before { background-size: auto 65%; background-position: 70% bottom; mask-image: linear-gradient(transparent 30%, black 55%); }
+    .forge-intro h1 { font-size: clamp(2.25rem, 10.8vw, 3.45rem); margin-block: 17px; }
+    .forge-copy { font-size: 1rem; }
+    .forge-note { font-size: .8rem; }
+    .forge-eyebrow { font-size: .96rem; }
+    .forge-actions { margin: 21px 0 14px; gap: 9px; }
+    .forge-link { padding: 12px 14px; }
+    .forge-intro .forge-link { flex: auto; }
+}
+@media (max-width: 372px) {
+    .forge-link { font-size: .82rem; padding-inline: 9px; gap: 5px; }
+    .forge-eyebrow { gap: 8px; font-size: .88rem; }
+    .forge-eyebrow span { font-size: .7rem; padding-left: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

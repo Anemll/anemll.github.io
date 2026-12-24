@@ -4,21 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANEMLL — On-Device AI for Apple Silicon</title>
-    <meta name="description" content="ANEMLL (pronounced like animal) is an open-source library, conversion pipeline, and research hub for running LLMs on the Apple Neural Engine and Apple Silicon.">
+    <meta name="description" content="Explore the ANEMLL library for the Apple Neural Engine, try local AI apps on TestFlight and read our Apple Silicon research.">
     <meta name="theme-color" content="#06060f">
     <link rel="canonical" href="https://www.anemll.com/">
     <link rel="icon" type="image/png" href="AneMLL-robot.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ANEMLL">
     <meta property="og:title" content="ANEMLL — On-Device AI for Apple Silicon">
-    <meta property="og:description" content="Run LLMs on the Apple Neural Engine. Open-source library, research papers, and conversion pipeline from Hugging Face to on-device inference.">
+    <meta property="og:description" content="Explore the ANEMLL library for the Apple Neural Engine, try local AI apps on TestFlight and read our Apple Silicon research.">
     <meta property="og:url" content="https://www.anemll.com/">
-    <meta property="og:image" content="https://www.anemll.com/AneMLL-robot.png">
+    <meta property="og:image:alt" content="ANEMLL Library, ANEMLL Forge and research on Apple Silicon.">
+    <meta property="og:image" content="https://www.anemll.com/home/preview.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@anemll">
     <meta name="twitter:title" content="ANEMLL — On-Device AI for Apple Silicon">
-    <meta name="twitter:description" content="Run LLMs on the Apple Neural Engine. Open-source library, research papers, and conversion pipeline for Apple Silicon.">
-    <meta name="twitter:image" content="https://www.anemll.com/AneMLL-robot.png">
+    <meta name="twitter:description" content="Explore the ANEMLL library for the Apple Neural Engine, try local AI apps on TestFlight and read our Apple Silicon research.">
+    <meta name="twitter:image" content="https://www.anemll.com/home/preview.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,62 +119,6 @@
             cursor: pointer;
         }
 
-        /* ─── HERO ─── */
-        .hero {
-            text-align: center;
-            padding: 80px 0 60px;
-            position: relative;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .hero > * { position: relative; z-index: 1; }
-        .hero-logo {
-            width: 88px;
-            height: 88px;
-            border-radius: 22px;
-            margin-bottom: 24px;
-            border: 2px solid var(--border-bright);
-            box-shadow: 0 0 60px var(--accent-glow);
-        }
-        .hero h1 {
-            font-size: 3.2rem;
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero .tagline {
-            font-size: 1.2rem;
-            color: var(--text-dim);
-            max-width: 600px;
-            margin: 0 auto 8px;
-            font-weight: 400;
-        }
-        .hero .pronunciation {
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            opacity: 0.6;
-            margin-bottom: 28px;
-        }
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
         .btn {
             display: inline-flex;
             align-items: center;
@@ -718,9 +663,8 @@
         }
 
         /* ─── RESPONSIVE ─── */
-        @media (max-width: 768px) {
-            .hero { padding: 50px 0 40px; }
-            .hero h1 { font-size: 2.2rem; }
+        @media (max-width: 990px) {
+            .app-card { padding: 20px; }
             .repo-grid { grid-template-columns: 1fr; }
             .trending-card { padding: 24px; }
             .nav-toggle { display: inline-flex; }
@@ -751,23 +695,73 @@
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
         .delay-3 { animation-delay: 0.3s; }
+        .library { padding: 52px 0 32px; }
+        .library .section-title { margin-bottom: 0; }
+        .library .flagship { margin-top: 24px; }
+        .app-card .app-info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+        .app-grid .app-card { align-items: stretch; }
+        .app-card .app-info p { flex: 1; color: #aeb7d0; }
+        .app-card .app-info .app-platforms { color: #aeb7d0; }
+        .app-card .testflight-btn { min-height: 40px; }
+        .flagship .flagship-top .info { min-width: min(280px,100%); }
+        .section-label, .paper-mini-date { color: #a6acff; }
+        .rdma { margin-bottom: 20px; }
+        .rdma::before { background: linear-gradient(90deg,#66e4c4,#78acff); }
+        .rdma:hover { border-color: #64ebc755; }
+        .rdma .trending-badge { color: #80ead2; background: #16443e55; }
+        .rdma p { color: #b5bfd3; max-width: 77ch; }
+        .rdma dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-bottom: 26px; }
+        .rdma dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+        .rdma dt { color: #b5bfd3; font-size: .82rem; }
+        .rdma dd { color: #8cead4; font-size: 1.8rem; letter-spacing: -.035em; font-weight: 650; }
+        .rdma dd small { font-size: .9rem; letter-spacing: 0; }
+        .rdma .stat { color: #b0ddff; text-underline-offset: 4px; }
+        .rdma .stat:hover { color: #fff; }
+        .nav-links a { padding-inline: 11px; color: #bbc0d4; }
+        @media (max-width: 768px) {
+            .app-grid, .companions, .flagship-features { grid-template-columns: minmax(0, 1fr); }
+            .flagship, .companion-card { padding: 20px; }
+            .flagship-actions .btn { justify-content: center; flex: 1 1 100%; }
+            .flagship .model-chip { max-width: 100%; overflow-wrap: anywhere; }
+            .companion-card > div { min-width: 0; overflow-wrap: anywhere; }
+            .companion-card { flex-wrap: wrap; }
+            .copy-hint { display:none; }
+            .rdma dl { grid-template-columns: 1fr 1fr; }
+            .rdma dd { font-size: 1.5rem; }
+            .stats-row { gap: 14px; }
+        }
+        @media (max-width: 450px) {
+            .container { padding-inline: 18px; }
+            .app-card { gap: 14px; padding: 16px; }
+            .app-icon { width: 42px; height: 42px; }
+            .rdma { padding: 18px; }
+            .rdma dl { gap: 14px 9px; }
+            .rdma dd small { font-size: .7rem; }
+            .rdma dt { font-size: .76rem; }
+            .ecosystem-header { flex-wrap: wrap; }
+            .repo-grid { grid-template-columns: minmax(0, 1fr); }
+            .repo-card, .ecosystem { padding: 16px; overflow-wrap: anywhere; }
+        }
     </style>
+    <link rel="stylesheet" href="/home/overview.css">
 </head>
 <body>
 
 <nav aria-label="Primary navigation">
     <div class="container">
         <a href="/" class="nav-brand">
-            <img src="AneMLL-robot.png" alt="ANEMLL" width="32" height="32">
+            <img src="AneMLL-robot.png" alt="" width="32" height="32">
             ANEMLL
         </a>
         <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-            <i class="fas fa-bars"></i>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M2 4h16M2 10h16M2 16h16"/></svg>
         </button>
         <div class="nav-links" id="nav-links">
-            <a href="#flagship">ANEMLL</a>
+            <a href="/" aria-current="page">Home</a>
+            <a href="#flagship">Library</a>
+            <a href="#apps">Apps</a>
             <a href="/papers/">Papers</a>
-            <a href="#trending">Trending</a>
+            <a href="#two-mac">Research</a>
             <a href="#flash-moe">Flash-MoE</a>
             <a href="#projects">Projects</a>
             <a href="https://github.com/Anemll" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
@@ -775,25 +769,63 @@
     </div>
 </nav>
 
-<!-- ─── HERO ─── -->
-<div class="hero" id="flagship">
-    <img src="AneMLL-robot.png" alt="ANEMLL" class="hero-logo animate">
-    <h1 class="animate delay-1">ANEMLL</h1>
-    <p class="tagline animate delay-1">Run LLMs on the Apple Neural Engine.<br>Open source Library and Pipeline from HuggingFace to on-device inference.</p>
-    <p class="pronunciation animate delay-2">(pronounced like "animal")</p>
-
+<header class="overview">
     <div class="container">
+        <h1>On-device AI for <span>Apple Silicon</span></h1>
+        <p class="lead">Open-source tools, apps and research for running language models locally.</p>
+        <div class="destinations">
+            <article class="destination">
+                <a class="entry" href="#flagship">
+                    <img src="/home/library.svg" width="204" height="120" alt="">
+                    <h2>ANEMLL Library</h2>
+                    <p>Convert Hugging Face models to Core ML and run them on the Apple Neural Engine.</p>
+                </a>
+                <div class="links">
+                    <a href="#flagship">Library overview ↓</a>
+                    <a href="https://github.com/Anemll/Anemll">GitHub ↗</a>
+                </div>
+            </article>
+            <article class="destination" id="forge">
+                <a class="entry" href="/forge/">
+                    <img src="/home/forge.svg" width="204" height="120" alt="">
+                    <h2>ANEMLL Forge</h2>
+                    <p>Chat offline with Qwen4 and build small HTML apps on your iPhone or Mac.</p>
+                </a>
+                <div class="links">
+                    <a href="/forge/">Explore Forge →</a>
+                    <a href="https://testflight.apple.com/join/ThyEupev">TestFlight ↗</a>
+                </div>
+            </article>
+            <article class="destination">
+                <a class="entry" href="/papers/">
+                    <img src="/home/research.svg" width="204" height="120" alt="">
+                    <h2>Research &amp; demos</h2>
+                    <p>See how two M6 Macs run one model over Thunderbolt 4 RDMA.</p>
+                </a>
+                <div class="links">
+                    <a href="/papers/">Read papers →</a>
+                    <a href="#two-mac">M6 results ↓</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</header>
+
+<div id="flagship" class="library">
+    <div class="container">
+        <p class="section-label">Open source</p>
+        <h2 class="section-title">Developer tools</h2>
         <!-- Flagship Repo Card -->
         <div class="flagship animate delay-2">
             <div class="flagship-top">
                 <div class="info">
                     <h3>
-                        <a href="https://github.com/Anemll/Anemll" target="_blank" style="color:var(--text);text-decoration:none;">Anemll</a>
+                        <a href="https://github.com/Anemll/Anemll" target="_blank" style="color:var(--text);text-decoration:none;">ANEMLL</a>
                         <span class="version-badge">v0.3.5 Beta</span>
                     </h3>
                     <p>
-                        The flagship library for porting Large Language Models to the <strong style="color:var(--text)">Apple Neural Engine (ANE)</strong>.
-                        Convert models directly from HuggingFace to CoreML, optimized for ANE tensor processing.
+                        ANEMLL (pronounced “animal”) brings large language models to the <strong style="color:var(--text)">Apple Neural Engine (ANE)</strong>.
+                        Convert models directly from Hugging Face to Core ML, optimized for ANE tensor processing.
                         Includes Swift and Python inference, iOS/macOS/visionOS sample apps, and a full conversion pipeline —
                         all targeting low-power, on-device, fully private AI.
                     </p>
@@ -844,7 +876,7 @@
                     <i class="fas fa-robot"></i> Models on HuggingFace
                 </a>
                 <a href="https://testflight.apple.com/join/jrQq1D1C" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-paper-plane"></i> TestFlight Beta
+                    <i class="fas fa-paper-plane"></i> Chat on TestFlight
                 </a>
             </div>
         </div>
@@ -855,15 +887,15 @@
                 <div class="info">
                     <h3>
                         <a href="https://github.com/Anemll/anemll-forge" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;">anemll-forge</a>
-                        <span class="version-badge">M6 Research</span>
+                        <span class="version-badge">Inference research</span>
                     </h3>
                     <p>
-                        Research runtime and quantization pipeline for large dense LLMs on <strong style="color:var(--text)">Apple Silicon (M5/M6)</strong>.
-                        Combines 3-bit and ternary-to-VQ paired-codebook LUT quantization, Core AI + Swift inference,
-                        concurrent ANE + GPU pipelining, DFlash2 tree speculative decoding, and two-Mac Thunderbolt 4 RDMA tensor parallelism (TP2).
+                        The engine behind <a style="color:var(--ice)" href="/forge/">ANEMLL Forge</a> runs Qwen4-35B-A3B locally on iPhone, iPad and Mac.
+                        The <a style="color:var(--ice)" href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B">qwen4-35B branch</a> includes the apps and an OpenAI-compatible server.
+                        Separate experiments explore quantization, speculative decoding and two-Mac inference.
                     </p>
-
                     <div class="model-chips">
+                        <span class="model-chip">Qwen4-35B-A3B</span>
                         <span class="model-chip">Bonsai 2.5 27B (64K / 96K)</span>
                         <span class="model-chip">Qwen3.8-27B (V8 96K)</span>
                         <span class="model-chip">Qwen3.8-27B (TP2-C1 RDMA)</span>
@@ -874,7 +906,7 @@
                 <div class="flagship-stats">
                     <div class="flagship-stat-pill"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-anemll-forge-top">73</span> stars</div>
                     <div class="flagship-stat-pill"><i class="fas fa-book-open" style="color:var(--accent)"></i> <span class="num">5</span> papers</div>
-                    <div class="flagship-stat-pill"><i class="fas fa-microchip" style="color:var(--green)"></i> <span class="num">M5 / M6</span></div>
+                    <a class="flagship-stat-pill" style="color:var(--ice)" href="https://github.com/Anemll/anemll-forge/blob/qwen4-35B/docs/RELEASE_NOTES_v0.2.5.md">v0.2.5 release notes</a>
                 </div>
             </div>
 
@@ -905,7 +937,10 @@
                     <i class="fas fa-book-open"></i> Technical Papers
                 </a>
                 <a href="/tp2-decode/" class="btn btn-secondary">
-                    <i class="fas fa-play-circle"></i> TP2 Demo
+                    <i class="fas fa-play-circle"></i> Decode demo
+                </a>
+                <a href="/tp2-prefill/" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i> Prefill demo
                 </a>
                 <a href="https://huggingface.co/anemll" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-robot"></i> Weights on HuggingFace
@@ -919,7 +954,7 @@
                 <div class="companion-icon" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);margin-bottom:0;">
                     <i class="fas fa-magnifying-glass-chart" style="color:#fff"></i>
                 </div>
-                <div style="flex:1;">
+                <div style="flex:1 1 210px;">
                     <div class="companion-label">Companion Tool</div>
                     <h4><a href="https://github.com/Anemll/anemll-profile" target="_blank">anemll-profile</a></h4>
                     <p class="companion-desc">
@@ -946,7 +981,7 @@
                 <div class="companion-icon" style="background:linear-gradient(135deg,#3b82f6,#6366f1);margin-bottom:0;">
                     <i class="fas fa-chart-bar" style="color:#fff"></i>
                 </div>
-                <div style="flex:1;">
+                <div style="flex:1 1 210px;">
                     <div class="companion-label" style="color:var(--green);background:rgba(34,197,94,0.12);">ANE Hardware</div>
                     <h4><a href="https://github.com/Anemll/anemll-bench" target="_blank">anemll-bench</a></h4>
                     <p class="companion-desc">
@@ -1018,40 +1053,46 @@
 <!-- ─── TESTFLIGHT APPS ─── -->
 <section id="apps">
     <div class="container">
-        <p class="section-label">On the App Store (Beta)</p>
+        <p class="section-label">Public betas</p>
         <h2 class="section-title">TestFlight Apps</h2>
 
         <div class="app-grid">
+            <div class="app-card" id="forge-beta">
+                <img class="app-icon" src="/forge/icon.png" alt="" width="56" height="56" loading="lazy">
+                <div class="app-info">
+                    <h4>ANEMLL Forge</h4>
+                    <div class="app-platforms">iPhone &middot; iPad &middot; Mac &middot; v0.2.5</div>
+                    <p>Run Qwen4 locally, work with images and build small HTML tools. <a href="/forge/" style="color:var(--ice)">Check setup requirements</a> or <a href="/forge/#feedback" style="color:var(--ice)">send feedback</a>.</p>
+                    <a href="https://testflight.apple.com/join/ThyEupev" class="testflight-btn">
+                        Join TestFlight <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
             <div class="app-card">
                 <div class="app-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">
-                    <i class="fas fa-comments" style="color:#fff"></i>
+                    <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <path d="M21.5 11a9.5 8.5 0 0 1-9.5 8.5c-1.4 0-2.9-.3-4.1-.9L2.5 21l1.7-5.1A9.5 8.5 0 1 1 21.5 11Z"/><path d="M8 9h8m-8 4h5"/>
+                    </svg>
                 </div>
                 <div class="app-info">
                     <h4>ANEMLL Chat</h4>
                     <div class="app-platforms">iOS &middot; macOS &middot; visionOS</div>
-                    <p>On-device LLM chat powered by Apple Neural Engine. Voice input, AirDrop model sharing, Markdown rendering, thinking mode. Runs models locally with full privacy. Full source included in the <a href="https://github.com/Anemll/Anemll/tree/main/ANEMLLChat" target="_blank" style="color:var(--accent)">Anemll project</a>.</p>
-                    <a href="https://testflight.apple.com/join/jrQq1D1C" class="testflight-btn" target="_blank">
-                        <i class="fas fa-paper-plane"></i> Join TestFlight
+                    <p>Chat on the Neural Engine with voice input, Markdown and AirDrop model sharing. <a href="https://github.com/Anemll/Anemll/tree/main/ANEMLLChat" style="color:var(--ice)">View source</a>.</p>
+                    <a href="https://testflight.apple.com/join/jrQq1D1C" class="testflight-btn">
+                        Join TestFlight <span aria-hidden="true">↗</span>
                     </a>
                 </div>
             </div>
 
             <div class="app-card">
-                <div class="app-icon" style="background:linear-gradient(135deg,#f97316,#f59e0b);overflow:hidden;padding:0;">
-                    <img src="https://raw.githubusercontent.com/Anemll/anemllclaw/main/apps/anemll/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png" alt="ANEMLL Claw" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
-                </div>
+                <img class="app-icon" src="/anemll-claw.png" alt="" width="56" height="56" loading="lazy">
                 <div class="app-info">
                     <h4>ANEMLL Claw</h4>
                     <div class="app-platforms">iOS &middot; macOS &middot; tvOS</div>
-                    <p>AI-powered coding assistant for iOS. Intelligent codebase navigation, code generation, and development tools — all on your iPhone.</p>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <a href="https://testflight.apple.com/join/GnNUcY51" class="testflight-btn" target="_blank">
-                            <i class="fas fa-paper-plane"></i> Join TestFlight
-                        </a>
-                        <a href="https://github.com/Anemll/anemllclaw" class="testflight-btn" target="_blank" style="color:var(--text-dim);background:var(--surface-2);border-color:var(--border);">
-                            <i class="fab fa-github"></i> Source
-                        </a>
-                    </div>
+                    <p>Explore a codebase and generate code from your iPhone. <a href="https://github.com/Anemll/anemllclaw" style="color:var(--ice)">View source</a>.</p>
+                    <a href="https://testflight.apple.com/join/GnNUcY51" class="testflight-btn">
+                        Join TestFlight <span aria-hidden="true">↗</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1064,30 +1105,24 @@
         <p class="section-label">Trending Now</p>
         <h2 class="section-title">Active Projects</h2>
 
-        <div class="trending-card animate" style="margin-bottom: 20px;">
-            <div class="trending-badge" style="color:var(--green);background:rgba(34,197,94,0.12);"><i class="fas fa-bolt"></i> Active Research — M6 ANE &middot; Hybrid GPU+ANE &middot; TB4 RDMA</div>
-            <h3><a href="https://github.com/Anemll/anemll-forge" target="_blank" rel="noopener noreferrer">anemll-forge</a></h3>
-            <p>Research runtime and quantization pipeline for large dense LLMs on Apple Silicon (M5/M6). Combines 3-bit &amp; ternary-to-VQ paired-codebook quantization, Core AI + Swift execution, hybrid ANE + GPU pipelining, DFlash2 tree speculative decoding, and two-Mac Thunderbolt 4 RDMA tensor parallelism (TP2).</p>
-
-            <div class="model-chips" style="margin:16px 0;">
-                <span class="model-chip" style="border-color:var(--green);color:var(--green);">Bonsai 2.5 27B (64K / 96K)</span>
-                <span class="model-chip" style="border-color:var(--green);color:var(--green);">Qwen3.8-27B (V8 96K)</span>
-                <span class="model-chip" style="border-color:var(--green);color:var(--green);">Qwen3.8-27B (TP2-C1 RDMA)</span>
-                <span class="model-chip" style="border-color:var(--accent);color:var(--accent);">DFlash2 Tree Speculation</span>
-                <span class="model-chip" style="border-color:var(--accent);color:var(--accent);">3-bit &amp; Ternary VQ</span>
-            </div>
-
+        <article class="trending-card rdma" id="two-mac">
+            <div class="trending-badge">ANEMLL Forge research &middot; Thunderbolt 4 RDMA</div>
+            <h3>Four coding agents on two M6 Mac minis</h3>
+            <p>Two Macs with 32 GB and 24 GB of memory split Qwen3.8-27B over one cable. With continuous batching, the server averaged 46.5 tokens per second per agent over 40 seconds. Throughput is the total across four agents. Power is measured at the wall for both Macs.</p>
+            <dl>
+                <div><dt>Average decode</dt><dd>186.1 <small>tok/s</small></dd></div>
+                <div><dt>Peak decode</dt><dd>225.1 <small>tok/s</small></dd></div>
+                <div><dt>Average wall power</dt><dd>93.5 <small>W</small></dd></div>
+                <div><dt>Idle with model loaded</dt><dd>7.0 <small>W</small></dd></div>
+            </dl>
             <div class="stats-row">
-                <span class="stat"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-anemll-forge">73</span> stars</span>
-                <span class="stat"><i class="fas fa-code-branch"></i> Python &middot; Swift &middot; Metal</span>
-                <a href="/papers/" class="stat" style="color:var(--accent);text-decoration:none;margin-left:auto;">
-                    <i class="fas fa-book-open"></i> Read papers
-                </a>
-                <a href="/tp2-decode/" class="stat" style="color:var(--green);text-decoration:none;">
-                    <i class="fas fa-play-circle"></i> TP2 demo
-                </a>
+                <a class="stat" href="https://github.com/Anemll/anemll-forge/blob/7b630d523eb65981b5b6a37f2ffcdef70d496924/README.md#L63-L78">Benchmark data ↗</a>
+                <a class="stat" href="/papers/#two-mac-m6-tp2-thunderbolt-rdma">TP2 paper</a>
+                <a href="/tp2-prefill/" class="stat">Prefill demo</a>
+                <a href="/tp2-decode/" class="stat">Decode demo</a>
+                <a class="stat" href="https://github.com/Anemll/anemll-forge/tree/continous-batching">Source ↗</a>
             </div>
-        </div>
+        </article>
 
         <div class="trending-card animate">
             <div class="trending-badge"><i class="fas fa-fire"></i> Hot — 1,303 views &middot; 727 clones / 14 days</div>
@@ -1279,6 +1314,12 @@
             var isOpen = navLinks.classList.toggle('open');
             toggle.setAttribute('aria-expanded', String(isOpen));
         });
+        navLinks.addEventListener('click', function(event) {
+            if (event.target.closest('a')) {
+                navLinks.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
     }
 })();
 
@@ -1286,7 +1327,7 @@
 (function() {
     var selectorMap = {
         'Anemll':                 ['#stars-anemll'],
-        'anemll-forge':           ['#stars-anemll-forge-top', '#stars-anemll-forge'],
+        'anemll-forge':           ['#stars-anemll-forge-top'],
         'flash-moe':              ['#stars-flash-moe'],
         'anemll-flash-llama.cpp': ['#stars-flash-llama', '#stars-flash-llama-2'],
         'Flash-iOS':              ['#stars-flash-ios'],

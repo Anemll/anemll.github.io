@@ -1,0 +1,24 @@
+<svg viewBox="0 0 1440 640" xmlns="http://www.w3.org/2000/svg" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="glow">
+      <stop stop-color="#1b52cb" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#7a6dff"/>
+      <stop offset=".72" stop-color="#177afc"/>
+      <stop offset="1" stop-color="#77eeff"/>
+    </linearGradient>
+    <g id="waves" stroke="url(#glow)">
+      <path id="wave" d="M0 383C492 668 598 101 914 348S1280 282 1510 90"/>
+      <use xlink:href="#wave" transform="translate(0 6)"/>
+      <use xlink:href="#wave" transform="translate(0 12)"/>
+      <use xlink:href="#wave" transform="translate(0 18)"/>
+    </g>
+    <g id="flow">
+      <use xlink:href="#waves"/><use xlink:href="#waves" transform="translate(0 24)"/>
+      <use xlink:href="#waves" transform="translate(0 48)"/><use xlink:href="#waves" transform="translate(0 72)"/>
+    </g>
+  </defs>
+  <use xlink:href="#flow" opacity=".32" transform="rotate(-4 1080 320)"/>
+  <use xlink:href="#flow" opacity=".21" transform="translate(0 690) scale(1 -1) rotate(3 1080 320)"/>
+  <use xlink:href="#flow" opacity=".14" transform="translate(0 134) scale(1 .65) rotate(-17 1080 310)"/>
+  <use xlink:href="#flow" opacity=".1" transform="translate(0 74) scale(1 .75) rotate(17 1080 310)"/>
+</svg>
