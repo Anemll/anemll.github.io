@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00.100 --> 00:03.390
+How far can we push the Apple Neural Engine?
+
+00:03.640 --> 00:07.130
+With ANEMLL Forge, we ran a
+27-billion-parameter model
+
+00:07.130 --> 00:09.330
+on it, start to finish.
+
+00:09.620 --> 00:11.840
+Bring in the GPU for attention,
+
+00:11.920 --> 00:14.570
+and prompts run about twice as fast.
+
+00:14.920 --> 00:17.080
+Link two Macs over Thunderbolt,
+
+00:17.160 --> 00:19.630
+and each one runs half of every layer.
+
+00:19.960 --> 00:21.470
+With continuous batching,
+
+00:21.540 --> 00:24.580
+those two Macs serve four
+coding agents at once.
+
+00:24.840 --> 00:28.660
+Bonsai packs the weights
+into just over six gigs.
+
+00:28.910 --> 00:32.550
+Super Adapter tunes Qwen
+for coding agents.
+
+00:32.840 --> 00:34.040
+And Jeff?
+
+00:34.100 --> 00:37.830
+It picks the next move in Snake
+in a single pass.
+
+00:38.370 --> 00:40.800
+Try Forge on your iPhone or Mac.
+
+00:40.910 --> 00:42.500
+You can even chat offline.
+
+00:42.670 --> 00:46.620
+[Instrumental music]
+
+00:46.960 --> 00:51.210
+Explore code, videos and papers
+on our new research page.
