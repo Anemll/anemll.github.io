@@ -1,0 +1,42 @@
+/* Gists shared on X */
+#gists{border-top:1px solid var(--border-bright);padding:34px 0 50px;color:#f5f7ff}
+#gists h2{font-size:clamp(1.75rem,3vw,2.15rem);letter-spacing:-.04em;line-height:1.2}
+.gist-intro{margin:7px 0 23px;color:#bac8de;font-size:1rem;text-wrap:pretty}
+.gist-intro a{color:var(--ice)}
+.gist-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gist-group{border:1px solid rgb(var(--gist-accent)/.19);border-radius:18px;background:linear-gradient(158deg,rgb(var(--gist-accent)/.065),transparent 38%),#0c1221;padding:0 24px;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.gist-group h3{display:flex;align-items:center;gap:10px;font-size:1.13rem;color:rgb(var(--gist-accent));font-weight:610;letter-spacing:-.015em;padding:20px 0 17px}
+.gist-group h3 svg{width:23px;height:23px}
+.gist-group ul{display:grid;grid-row:span 3;grid-template-rows:subgrid;list-style:none;margin:0;padding:0}
+.gist-group li{padding:17px 0 10px;border-top:1px solid var(--border-bright);display:flex;flex-direction:column}
+.gist-group h4{font-size:1.1rem;letter-spacing:-.018em;margin:0 0 5px;line-height:1.35;font-weight:620}
+.gist-group p{font-size:.955rem;line-height:1.52;color:#b9c9e3;text-wrap:pretty;margin-bottom:6px}
+.gist-group code{font:.91em ui-monospace,"SF Mono",Menlo,monospace;color:#e3dcff}
+.gist-links,.gist-links a{display:flex;align-items:center}
+.gist-links{margin-top:auto;gap:21px;flex-wrap:wrap}
+.gist-links a{gap:6px;min-height:40px;font-size:.9rem;font-weight:550;color:rgb(var(--gist-accent))}
+.gist-links a+a{color:#c3d1e9;font-weight:480;gap:4px}
+.gist-links a+a svg{width:14px;height:14px}
+#gists a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+ .gist-groups{grid-template-columns:1fr;gap:18px}
+ #gists{padding:24px 0 32px}
+ .gist-group{padding:0 clamp(15px,4vw,23px)}
+ .gist-intro{margin-bottom:18px;font-size:.96rem}
+ .gist-group h3{font-size:1.035rem;gap:9px;padding:17px 0 15px}
+ .gist-group h3 svg{width:20px;height:20px}
+ .gist-group h4{font-size:1.05rem}
+ .gist-group li{padding:15px 0 8px}
+ .gist-links a{min-height:44px}
+}
+
+#gists a{text-decoration:none}
+#gists svg{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.gist-links a:first-child svg{width:17px;height:17px}
+@media (min-width:991px) and (max-width:1100px){
+ .nav-links{gap:4px}
+ .nav-links a{padding-inline:8px;white-space:nowrap}
+}
+@media(max-width:990px){
+ .nav-links.open{max-height:calc(100dvh - 68px);overflow-y:auto}
+}

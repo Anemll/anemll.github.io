@@ -744,6 +744,7 @@
         }
     </style>
     <link rel="stylesheet" href="/home/overview.css?v=compact5">
+    <link rel="stylesheet" href="/home/gists.css?v=1">
 </head>
 <body>
 
@@ -764,6 +765,7 @@
             <a href="/forge/research/">Forge Research</a>
             <a href="#flash-moe">Flash-MoE</a>
             <a href="#projects">Projects</a>
+            <a href="#gists">Gists</a>
             <a href="https://github.com/Anemll" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
         </div>
     </div>
@@ -1244,6 +1246,79 @@
             </div>
         </div>
     </div>
+</section>
+
+<!-- Gists shared on X -->
+<section id="gists" aria-labelledby="gists-heading">
+  <div class="container">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="gist-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.11-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.58.24 2.75.12 3.04a4.43 4.43 0 0 1 1.18 3.09c0 4.41-2.69 5.39-5.25 5.67.42.36.78 1.06.78 2.14v3.14c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+ <symbol id="gist-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="gist-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx=".7"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    </defs></svg>
+    <h2 id="gists-heading">Gists</h2>
+    <p class="gist-intro">Benchmarks and code examples shared by <a href="https://x.com/anemll">@anemll</a> on X.</p>
+    <div class="gist-groups">
+      <div class="gist-group" style="--gist-accent:111 222 255">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#gist-chip"/></svg>Neural Engine benchmarks</h3>
+        <ul>
+          <li>
+            <h4>INT8 vs. FP16 on M5</h4>
+            <p>Compare 8-bit weights and activations with FP16. In this M5 test, the Neural Engine ran 1.88× as many operations per second with INT8.</p>
+            <div class="gist-links">
+              <a href="https://gist.github.com/Anemll/49e219448ad350ef67ff4bfdcb9ebd8c" aria-label="Open gist for INT8 vs. FP16 on M5"><svg aria-hidden="true"><use href="#gist-github"/></svg>Open gist</a>
+              <a href="https://x.com/anemll/status/2030679375260368961" aria-label="View post on X for INT8 vs. FP16 on M5">View on X <svg aria-hidden="true"><use href="#gist-out"/></svg></a>
+            </div>
+          </li>
+          <li>
+            <h4>The 1 MiB slowdown</h4>
+            <p>Change the size of an FP16 layer to see where the Neural Engine slows down. Compare your Mac with results from the M1 Max, M4 Pro and M5.</p>
+            <div class="gist-links">
+              <a href="https://gist.github.com/Anemll/39f657dc48b402747bdd96458edd415f" aria-label="Open gist for The 1 MiB slowdown"><svg aria-hidden="true"><use href="#gist-github"/></svg>Open gist</a>
+              <a href="https://x.com/anemll/status/2098454204478366132" aria-label="View post on X for The 1 MiB slowdown">View on X <svg aria-hidden="true"><use href="#gist-out"/></svg></a>
+            </div>
+          </li>
+          <li>
+            <h4>Splitting an INT8 layer on M5</h4>
+            <p>Test one large projection against two, four or eight smaller ones. On M5, splitting this step made it 2.1–2.5× faster.</p>
+            <div class="gist-links">
+              <a href="https://gist.github.com/Anemll/04bd4d8a8b06f86802c99c139d0c14b6" aria-label="Open gist for Splitting an INT8 layer on M5"><svg aria-hidden="true"><use href="#gist-github"/></svg>Open gist</a>
+              <a href="https://x.com/anemll/status/2098958248917553464" aria-label="View post on X for Splitting an INT8 layer on M5">View on X <svg aria-hidden="true"><use href="#gist-out"/></svg></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="gist-group" style="--gist-accent:192 170 255">
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Pi and Swift examples</h3>
+        <ul>
+          <li>
+            <h4>Live token speed in Pi</h4>
+            <p>Pi’s footer shows the time to the first token and how many tokens arrive each second. Add server metrics to see prompt processing speed.</p>
+            <div class="gist-links">
+              <a href="https://gist.github.com/Anemll/f95a14877862f289e19b12586850eded" aria-label="Open gist for Live token speed in Pi"><svg aria-hidden="true"><use href="#gist-github"/></svg>Open gist</a>
+              <a href="https://x.com/anemll/status/2099040612117008705" aria-label="View post on X for Live token speed in Pi">View on X <svg aria-hidden="true"><use href="#gist-out"/></svg></a>
+            </div>
+          </li>
+          <li>
+            <h4>Apple Foundation Models in Pi</h4>
+            <p>Connect the Pi coding agent to Apple’s models with <code>fm serve</code>. Choose the on-device model or Private Cloud Compute.</p>
+            <div class="gist-links">
+              <a href="https://gist.github.com/Anemll/1638d5b32cca5ca53a9e736f4eb8b702" aria-label="Open gist for Apple Foundation Models in Pi"><svg aria-hidden="true"><use href="#gist-github"/></svg>Open gist</a>
+              <a href="https://x.com/anemll/status/2064476717423718492" aria-label="View post on X for Apple Foundation Models in Pi">View on X <svg aria-hidden="true"><use href="#gist-out"/></svg></a>
+            </div>
+          </li>
+          <li>
+            <h4>Time a reply in Swift</h4>
+            <p>Send a prompt to Apple’s on-device model and time the reply. The Swift example estimates tokens per second from the length of the answer.</p>
+            <div class="gist-links">
+              <a href="https://gist.github.com/Anemll/fdd00aa2d89e51418aad5f89e462d489" aria-label="Open gist for Time a reply in Swift"><svg aria-hidden="true"><use href="#gist-github"/></svg>Open gist</a>
+              <a href="https://x.com/anemll/status/1932234646248669445" aria-label="View post on X for Time a reply in Swift">View on X <svg aria-hidden="true"><use href="#gist-out"/></svg></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ─── CONNECT ─── -->
