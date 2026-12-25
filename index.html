@@ -743,7 +743,7 @@
             .repo-card, .ecosystem { padding: 16px; overflow-wrap: anywhere; }
         }
     </style>
-    <link rel="stylesheet" href="/home/overview.css">
+    <link rel="stylesheet" href="/home/overview.css?v=compact5">
 </head>
 <body>
 
@@ -761,7 +761,7 @@
             <a href="#flagship">Library</a>
             <a href="#apps">Apps</a>
             <a href="/papers/">Papers</a>
-            <a href="#two-mac">Research</a>
+            <a href="/forge/research/">Forge Research</a>
             <a href="#flash-moe">Flash-MoE</a>
             <a href="#projects">Projects</a>
             <a href="https://github.com/Anemll" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
@@ -776,51 +776,87 @@
         <div class="destinations">
             <article class="destination">
                 <a class="entry" href="#flagship">
-                    <img src="/home/library.svg" width="204" height="120" alt="">
+                    <img src="/home/library.svg" width="142" height="84" alt="">
                     <h2>ANEMLL Library</h2>
-                    <p>Convert Hugging Face models to Core ML and run them on the Apple Neural Engine.</p>
+                    <p>Convert models to Core ML and run them on the Apple Neural Engine.</p>
                 </a>
                 <div class="links">
-                    <a href="#flagship">Library overview ↓</a>
+                    <a href="#flagship">Overview ↓</a>
                     <a href="https://github.com/Anemll/Anemll">GitHub ↗</a>
                 </div>
             </article>
             <article class="destination" id="forge">
                 <a class="entry" href="/forge/">
-                    <img src="/home/forge.svg" width="204" height="120" alt="">
-                    <h2>ANEMLL Forge</h2>
-                    <p>Chat offline with Qwen4 and build small HTML apps on your iPhone or Mac.</p>
+                    <img src="/home/forge.svg" width="142" height="84" alt="">
+                    <h2>ANEMLL Forge App</h2>
+                    <p>Chat offline and build HTML apps with Qwen4 on your iPhone or Mac.</p>
                 </a>
                 <div class="links">
-                    <a href="/forge/">Explore Forge →</a>
-                    <a href="https://testflight.apple.com/join/ThyEupev">TestFlight ↗</a>
+                    <a href="/forge/">App guide →</a>
+                    <a href="https://testflight.apple.com/join/ThyEupev">Join TestFlight ↗</a>
                 </div>
             </article>
             <article class="destination">
                 <a class="entry" href="/papers/">
-                    <img src="/home/research.svg" width="204" height="120" alt="">
-                    <h2>Research &amp; demos</h2>
-                    <p>See how two M6 Macs run one model over Thunderbolt 4 RDMA.</p>
+                    <img src="/home/papers.svg" width="142" height="84" alt="">
+                    <h2>Research &amp; Papers</h2>
+                    <p>See how we run large models on the Neural Engine and across two Macs.</p>
                 </a>
                 <div class="links">
                     <a href="/papers/">Read papers →</a>
-                    <a href="#two-mac">M6 results ↓</a>
+                    <a href="/forge/research/">Forge research →</a>
                 </div>
             </article>
         </div>
     </div>
 </header>
 
-<div id="flagship" class="library">
+<div id="developer-tools" class="library">
     <div class="container">
         <p class="section-label">Open source</p>
         <h2 class="section-title">Developer tools</h2>
+        <article class="forge-feature" id="forge-projects" aria-labelledby="forge-title">
+            <div class="forge-intro" id="forge-branches">
+                <h3 id="forge-title">ANEMLL <span>Forge</span></h3>
+                <p>How far can the <strong>Apple Neural Engine</strong> go? Forge runs large language models locally, on the Neural Engine alone or with help from the GPU. Chat offline on an iPhone or run four coding agents across two Macs.</p>
+                <a class="forge-explore" href="/forge/research/">Explore Forge research
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </a>
+            </div>
+            <div class="forge-art" role="navigation" aria-label="Forge projects">
+                <a href="/forge/research/#ane" style="--tint:128 223 255">
+                    <img src="/forge/research/ane.svg" alt="" width="132" height="80">
+                    <span>ANE only</span>
+                </a>
+                <a href="/forge/research/#hybrid" style="--tint:199 170 255">
+                    <img src="/forge/research/hybrid.svg" alt="" width="132" height="80">
+                    <span>ANE + GPU</span>
+                </a>
+                <a href="/forge/research/#tp2" style="--tint:129 241 217">
+                    <img src="/home/research.svg" alt="" width="132" height="80">
+                    <span>Two Macs</span>
+                </a>
+                <a href="/forge/research/#batching" style="--tint:157 198 255">
+                    <img src="/forge/research/batching.svg" alt="" width="132" height="80">
+                    <span>Batching</span>
+                </a>
+                <a href="/forge/research/#bonsai" style="--tint:255 191 113">
+                    <img src="/forge/research/bonsai.svg" alt="" width="132" height="80">
+                    <span>Bonsai</span>
+                </a>
+                <a href="/forge/research/#app" style="--tint:136 223 255">
+                    <img src="/home/forge.svg" alt="" width="132" height="80">
+                    <span>App &amp; server</span>
+                </a>
+            </div>
+        </article>
+
         <!-- Flagship Repo Card -->
-        <div class="flagship animate delay-2">
+        <div id="flagship" class="flagship animate delay-2">
             <div class="flagship-top">
                 <div class="info">
                     <h3>
-                        <a href="https://github.com/Anemll/Anemll" target="_blank" style="color:var(--text);text-decoration:none;">ANEMLL</a>
+                        <a href="https://github.com/Anemll/Anemll" target="_blank" style="color:var(--text);text-decoration:none;">ANEMLL Library</a>
                         <span class="version-badge">v0.3.5 Beta</span>
                     </h3>
                     <p>
@@ -877,73 +913,6 @@
                 </a>
                 <a href="https://testflight.apple.com/join/jrQq1D1C" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-paper-plane"></i> Chat on TestFlight
-                </a>
-            </div>
-        </div>
-
-        <!-- Flagship Research Card: anemll-forge -->
-        <div class="flagship animate delay-2" style="margin-top: 24px;">
-            <div class="flagship-top">
-                <div class="info">
-                    <h3>
-                        <a href="https://github.com/Anemll/anemll-forge" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;">anemll-forge</a>
-                        <span class="version-badge">Inference research</span>
-                    </h3>
-                    <p>
-                        The engine behind <a style="color:var(--ice)" href="/forge/">ANEMLL Forge</a> runs Qwen4-35B-A3B locally on iPhone, iPad and Mac.
-                        The <a style="color:var(--ice)" href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B">qwen4-35B branch</a> includes the apps and an OpenAI-compatible server.
-                        Separate experiments explore quantization, speculative decoding and two-Mac inference.
-                    </p>
-                    <div class="model-chips">
-                        <span class="model-chip">Qwen4-35B-A3B</span>
-                        <span class="model-chip">Bonsai 2.5 27B (64K / 96K)</span>
-                        <span class="model-chip">Qwen3.8-27B (V8 96K)</span>
-                        <span class="model-chip">Qwen3.8-27B (TP2-C1 RDMA)</span>
-                        <span class="model-chip">DFlash2 Drafter</span>
-                        <span class="model-chip">3-bit &amp; Ternary VQ</span>
-                    </div>
-                </div>
-                <div class="flagship-stats">
-                    <div class="flagship-stat-pill"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-anemll-forge-top">73</span> stars</div>
-                    <div class="flagship-stat-pill"><i class="fas fa-book-open" style="color:var(--accent)"></i> <span class="num">5</span> papers</div>
-                    <a class="flagship-stat-pill" style="color:var(--ice)" href="https://github.com/Anemll/anemll-forge/blob/qwen4-35B/docs/RELEASE_NOTES_v0.2.5.md">v0.2.5 release notes</a>
-                </div>
-            </div>
-
-            <div class="flagship-features">
-                <div class="flagship-feature">
-                    <h5><i class="fas fa-compress"></i> Paired-Codebook VQ</h5>
-                    <p>3-bit MLP and ternary-to-VQ quantization with Hadamard rotations, activation-weighted LoftQ, GPTQ, and KL QAT — fitting 27B models in 6.37–9.74 GiB.</p>
-                </div>
-                <div class="flagship-feature">
-                    <h5><i class="fas fa-layer-group"></i> Hybrid ANE + GPU</h5>
-                    <p>Runs one 27B model concurrently across the Neural Engine and GPU over unified memory with FP8 P&middot;V and on-chip Q&middot;K scratchpads.</p>
-                </div>
-                <div class="flagship-feature">
-                    <h5><i class="fas fa-code-branch"></i> Tree Speculation</h5>
-                    <p>Dynamic 7-node DFlash2 verification trees inside a fixed 8-row ANE+GPU verify budget for +8.5% to +10.2% sampled throughput.</p>
-                </div>
-                <div class="flagship-feature">
-                    <h5><i class="fas fa-network-wired"></i> Two-Mac TB4 RDMA</h5>
-                    <p>TP2 tensor parallelism over a single Thunderbolt 4 cable (~20 &mu;s sync) delivering 2.0–2.3&times; prefill and up to 117.6 tok/s decode.</p>
-                </div>
-            </div>
-
-            <div class="flagship-actions">
-                <a href="https://github.com/Anemll/anemll-forge" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="/papers/" class="btn btn-secondary">
-                    <i class="fas fa-book-open"></i> Technical Papers
-                </a>
-                <a href="/tp2-decode/" class="btn btn-secondary">
-                    <i class="fas fa-play-circle"></i> Decode demo
-                </a>
-                <a href="/tp2-prefill/" class="btn btn-secondary">
-                    <i class="fas fa-play-circle"></i> Prefill demo
-                </a>
-                <a href="https://huggingface.co/anemll" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-robot"></i> Weights on HuggingFace
                 </a>
             </div>
         </div>
@@ -1118,6 +1087,7 @@
             <div class="stats-row">
                 <a class="stat" href="https://github.com/Anemll/anemll-forge/blob/7b630d523eb65981b5b6a37f2ffcdef70d496924/README.md#L63-L78">Benchmark data ↗</a>
                 <a class="stat" href="/papers/#two-mac-m6-tp2-thunderbolt-rdma">TP2 paper</a>
+                <a class="stat" href="/forge/research/#tp2">TP2 project →</a>
                 <a href="/tp2-prefill/" class="stat">Prefill demo</a>
                 <a href="/tp2-decode/" class="stat">Decode demo</a>
                 <a class="stat" href="https://github.com/Anemll/anemll-forge/tree/continous-batching">Source ↗</a>
@@ -1327,7 +1297,7 @@
 (function() {
     var selectorMap = {
         'Anemll':                 ['#stars-anemll'],
-        'anemll-forge':           ['#stars-anemll-forge-top'],
+
         'flash-moe':              ['#stars-flash-moe'],
         'anemll-flash-llama.cpp': ['#stars-flash-llama', '#stars-flash-llama-2'],
         'Flash-iOS':              ['#stars-flash-ios'],
