@@ -1,5 +1,30 @@
 [
   {
+    "id": "why-iphone-llms-need-the-neural-engine",
+    "date": "2026-12-16",
+    "dateDisplay": "December 16, 2026",
+    "title": "Why iPhone LLMs need the Neural Engine",
+    "tags": ["iPhone", "A20 Pro", "ANE + GPU", "Qwen4-35B-A3B"],
+    "excerpt": "On an A20 Pro iPhone, ANEMLL Forge v0.2.1 started a coding task on the GPU and moved Qwen4’s shared experts to the Neural Engine as the answer grew. In three minutes, the adaptive run generated 4,260 tokens versus 2,760 with the shared experts kept on the GPU. We ran each setup once. The adaptive run started cold, while the comparison followed a 60-second cooldown.",
+    "highlights": [
+      "3-minute coding test",
+      "4,260 vs. 2,760 tokens",
+      "54% more output"
+    ],
+    "links": {
+      "hf": "https://huggingface.co/blog/anemll/why-iphone-llms-need-the-neural-engine",
+      "github": "https://github.com/Anemll/anemll-forge/tree/qwen4-35B",
+      "x": "https://x.com/anemll/status/2133321101254209691",
+      "models": [],
+      "demos": [
+        {
+          "label": "Try Forge",
+          "url": "/forge/"
+        }
+      ]
+    }
+  },
+  {
     "id": "ternary-to-vq-bonsai-2-5-27b-m6",
     "date": "2026-12-03",
     "dateDisplay": "December 3, 2026",

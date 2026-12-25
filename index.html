@@ -979,13 +979,24 @@
                 <h2 class="section-title">Latest Papers</h2>
             </div>
             <a href="/papers/" class="btn btn-secondary">
-                <i class="fas fa-book-open"></i> View All 6 Papers &rarr;
+                <i class="fas fa-book-open"></i> View All 7 Papers &rarr;
             </a>
         </div>
 
         <div class="repo-grid">
             <div class="repo-card animate">
-                <div class="paper-mini-date">Dec 3, 2026 &middot; Latest</div>
+                <div class="paper-mini-date">Dec 16, 2026 &middot; Latest</div>
+                <h4><a href="/papers/#why-iphone-llms-need-the-neural-engine">Why iPhone LLMs need the Neural Engine</a></h4>
+                <p>In a three-minute coding test on an A20 Pro iPhone, Forge generated 54% more tokens when it moved Qwen4’s shared experts from the GPU to the Neural Engine mid-answer.</p>
+                <div class="paper-mini-links">
+                    <a href="https://huggingface.co/blog/anemll/why-iphone-llms-need-the-neural-engine" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> HF</a>
+                    <a href="https://x.com/anemll/status/2133321101254209691" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> X</a>
+                    <a href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <div class="repo-card animate delay-1">
+                <div class="paper-mini-date">Dec 3, 2026</div>
                 <h4><a href="/papers/#ternary-to-vq-bonsai-2-5-27b-m6">Ternary-to-VQ: Running Bonsai 2.5 27B on the Apple Neural Engine (M6)</a></h4>
                 <p>Repacks ternary Bonsai 2.5 27B into 16-entry paired-codebook VQ (6.37 GiB) — reaching 203.4 tok/s cold prefill and 30.2 tok/s decode at 64K on a single 32 GB M6 Mac mini.</p>
                 <div class="paper-mini-links">
@@ -995,7 +1006,7 @@
                 </div>
             </div>
 
-            <div class="repo-card animate delay-1">
+            <div class="repo-card animate delay-2">
                 <div class="paper-mini-date">Nov 28, 2026</div>
                 <h4><a href="/papers/#two-mac-m6-tp2-thunderbolt-rdma">Two-Mac TP2 Inference on M6 via Thunderbolt 4 RDMA</a></h4>
                 <p>Splits Qwen3.8-27B across two M6 Mac minis (~20 &mu;s RDMA sync) with GPU+ANE pipelining — 2.0–2.3&times; faster prefill and 77–82 tok/s decode (117.6 peak).</p>
@@ -1004,17 +1015,6 @@
                     <a href="https://x.com/anemll/article/2126745173648629797" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> X</a>
                     <a href="https://github.com/Anemll/anemll-forge/blob/RDMA-tp2/docs/papers/tp2-two-mac/paper.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
                     <a href="/tp2-decode/" style="margin-left:auto;color:var(--green);">Demo &rarr;</a>
-                </div>
-            </div>
-
-            <div class="repo-card animate delay-2">
-                <div class="paper-mini-date">Nov 23, 2026</div>
-                <h4><a href="/papers/#tree-speculative-decoding-apple-m6">Tree Speculative Decoding on a Split ANE + GPU Target</a></h4>
-                <p>Dynamic 7-node DFlash2 verification tree inside an 8-row ANE+GPU verify budget for Qwen3.8-27B — +8.5% to +10.2% sampled tok/s over chain8.</p>
-                <div class="paper-mini-links">
-                    <a href="https://huggingface.co/blog/anemll/tree-speculative-decoding-apple-m6" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> HF</a>
-                    <a href="https://x.com/anemll/status/2124739793057955856" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> X</a>
-                    <a href="https://github.com/Anemll/anemll-forge/blob/40d36376b49ccc1be6d65567ed2512f5125ff611/research/v8_prefill/TREE_VERIFY.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
                 </div>
             </div>
         </div>

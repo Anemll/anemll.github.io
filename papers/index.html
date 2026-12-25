@@ -48,11 +48,19 @@
       "mainEntity": {
         "@type": "ItemList",
         "itemListOrder": "https://schema.org/ItemListOrderDescending",
-        "numberOfItems": 6,
+        "numberOfItems": 7,
         "itemListElement": [
           {
-            "@type": "ScholarlyArticle",
+            "@type": "TechArticle",
             "position": 1,
+            "headline": "Why iPhone LLMs need the Neural Engine",
+            "datePublished": "2026-12-16",
+            "url": "https://huggingface.co/blog/anemll/why-iphone-llms-need-the-neural-engine",
+            "author": { "@type": "Organization", "name": "ANEMLL" }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 2,
             "headline": "Ternary-to-VQ: Running Bonsai 2.5 27B on the Apple Neural Engine (M6)",
             "datePublished": "2026-12-03",
             "url": "https://huggingface.co/blog/anemll/ternary-to-vq-bonsai-2-5-27b-m6",
@@ -60,7 +68,7 @@
           },
           {
             "@type": "ScholarlyArticle",
-            "position": 2,
+            "position": 3,
             "headline": "Two-Mac TP2 Inference on M6: Architecture, Optimizations and Results vs the Single-Node GPU+ANE Hybrid",
             "datePublished": "2026-11-28",
             "url": "https://huggingface.co/blog/anemll/two-mac-m6-tp2-thunderbolt-rdma",
@@ -68,7 +76,7 @@
           },
           {
             "@type": "ScholarlyArticle",
-            "position": 3,
+            "position": 4,
             "headline": "Tree Speculative Decoding on a Split ANE + GPU Target: Qwen3.8-27B on Apple M6",
             "datePublished": "2026-11-23",
             "url": "https://huggingface.co/blog/anemll/tree-speculative-decoding-apple-m6",
@@ -76,7 +84,7 @@
           },
           {
             "@type": "ScholarlyArticle",
-            "position": 4,
+            "position": 5,
             "headline": "One model, two accelerators: faster prefill and decode on the M6 with the Neural Engine and the GPU together",
             "datePublished": "2026-11-18",
             "url": "https://huggingface.co/blog/anemll/hybrid-ane-gpu-m6",
@@ -84,7 +92,7 @@
           },
           {
             "@type": "ScholarlyArticle",
-            "position": 5,
+            "position": 6,
             "headline": "Three-bit MLP vector quantization on the Apple Neural Engine",
             "datePublished": "2026-10-14",
             "url": "https://huggingface.co/blog/anemll/three-bit-mlp-vector-quantization-on-ane",
@@ -92,7 +100,7 @@
           },
           {
             "@type": "ScholarlyArticle",
-            "position": 6,
+            "position": 7,
             "headline": "\"Anemll-style\" Root-Mean-Square (RMS) Normalization on the Apple Neural Engine: A Simple Hack",
             "datePublished": "2025-09-16",
             "url": "https://huggingface.co/blog/anemll/anemll-style-rms-ane",
@@ -284,6 +292,7 @@
 
         /* ─── FILTER BAR ─── */
         .filter-bar {
+            scroll-margin-top: 80px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -334,6 +343,7 @@
             padding-bottom: 48px;
         }
         .paper-card {
+            scroll-margin-top: 80px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
@@ -409,10 +419,10 @@
             border: 1px solid var(--border);
             padding: 3px 10px;
             border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
+            font-family: inherit;
         }
-        .tag-chip:hover {
+        button.tag-chip { cursor: pointer; }
+        button.tag-chip:hover {
             color: var(--text);
             border-color: var(--border-bright);
         }
@@ -598,6 +608,7 @@
         </button>
         <div class="nav-links" id="nav-links">
             <a href="/">Home</a>
+            <a href="/forge/research/">Forge Research</a>
             <a href="/papers/" class="active" aria-current="page">Papers</a>
             <a href="https://huggingface.co/anemll/activity/articles" target="_blank" rel="noopener noreferrer">Hugging Face</a>
             <a href="https://github.com/Anemll" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -615,7 +626,7 @@
                 Deep-dives, hardware benchmarks, and reproducible engineering notes from the ANEMLL open-source project — covering Apple Neural Engine quantization, hybrid ANE + GPU execution, speculative decoding, and multi-Mac Thunderbolt RDMA.
             </p>
             <div class="hero-meta">
-                <span class="meta-pill"><strong>6</strong> publications · newest first</span>
+                <span class="meta-pill"><strong>7</strong> publications · newest first</span>
                 <a class="meta-pill" href="https://huggingface.co/anemll/activity/articles" target="_blank" rel="noopener noreferrer">All articles on Hugging Face &#8599;</a>
                 <a class="meta-pill" href="https://github.com/Anemll/anemll-forge" target="_blank" rel="noopener noreferrer">anemll-forge on GitHub &#8599;</a>
             </div>
@@ -626,6 +637,7 @@
         <div class="filter-bar" role="region" aria-label="Filter papers by topic">
             <div class="filter-pills">
                 <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" type="button" data-filter="iPhone" aria-pressed="false">iPhone</button>
                 <button class="filter-btn" type="button" data-filter="M6" aria-pressed="false">M6</button>
                 <button class="filter-btn" type="button" data-filter="Quantization" aria-pressed="false">Quantization</button>
                 <button class="filter-btn" type="button" data-filter="ANE + GPU" aria-pressed="false">ANE + GPU</button>
@@ -633,21 +645,66 @@
                 <button class="filter-btn" type="button" data-filter="Multi-Mac RDMA" aria-pressed="false">Multi-Mac RDMA</button>
                 <button class="filter-btn" type="button" data-filter="Foundations" aria-pressed="false">Foundations</button>
             </div>
-            <span class="result-count" id="result-count">Showing 6 of 6 papers</span>
+            <span class="result-count" id="result-count" role="status">Showing 7 of 7 papers</span>
         </div>
 
         <section class="papers-list" id="papers-list" aria-label="Published papers">
 
-            <!-- 1. Dec 3, 2026 -->
-            <article class="paper-card is-latest" id="ternary-to-vq-bonsai-2-5-27b-m6" data-tags="M6,Quantization,ANE,Bonsai 2.5">
+            <!-- 1. Dec 16, 2026 -->
+            <article class="paper-card is-latest" id="why-iphone-llms-need-the-neural-engine" data-tags="iPhone,A20 Pro,ANE + GPU,Qwen4-35B-A3B">
                 <div class="paper-top">
                     <div class="paper-date-group">
-                        <time datetime="2026-12-03">December 3, 2026</time>
+                        <time datetime="2026-12-16">December 16, 2026</time>
                         <span class="latest-badge">Latest</span>
                     </div>
                     <div class="paper-tags">
-                        <span class="tag-chip" data-tag="M6">M6</span>
-                        <span class="tag-chip" data-tag="Quantization">Quantization</span>
+                        <button type="button" class="tag-chip" data-tag="iPhone" aria-label="Filter by iPhone">iPhone</button>
+                        <span class="tag-chip" data-tag="A20 Pro">A20 Pro</span>
+                        <button type="button" class="tag-chip" data-tag="ANE + GPU" aria-label="Filter by ANE + GPU">ANE + GPU</button>
+                        <span class="tag-chip" data-tag="Qwen4-35B-A3B">Qwen4-35B-A3B</span>
+                    </div>
+                </div>
+                <h2 class="paper-title">
+                    <a href="https://huggingface.co/blog/anemll/why-iphone-llms-need-the-neural-engine" target="_blank" rel="noopener noreferrer">
+                        Why iPhone LLMs need the Neural Engine
+                    </a>
+                </h2>
+                <p class="paper-excerpt">
+                    On an A20 Pro iPhone, ANEMLL Forge v0.2.1 started a coding task on the GPU and moved Qwen4’s shared experts to the Neural Engine as the answer grew. In three minutes, the adaptive run generated 4,260 tokens versus 2,760 with the shared experts kept on the GPU. We ran each setup once. The adaptive run started cold, while the comparison followed a 60-second cooldown.
+                </p>
+                <div class="paper-highlights">
+                    <span class="highlight-pill">3-minute coding test</span>
+                    <span class="highlight-pill">4,260 vs. 2,760 tokens</span>
+                    <span class="highlight-pill">54% more output</span>
+                </div>
+                <div class="paper-links">
+                    <a class="link-btn link-hf" href="https://huggingface.co/blog/anemll/why-iphone-llms-need-the-neural-engine" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Hugging Face
+                    </a>
+                    <a class="link-btn link-x" href="https://x.com/anemll/status/2133321101254209691" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X Post
+                    </a>
+                    <a class="link-btn link-gh" href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                    <div class="links-secondary">
+                        <a class="link-btn link-demo" href="/forge/">Try Forge &#8594;</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Dec 3, 2026 -->
+            <article class="paper-card" id="ternary-to-vq-bonsai-2-5-27b-m6" data-tags="M6,Quantization,ANE,Bonsai 2.5">
+                <div class="paper-top">
+                    <div class="paper-date-group">
+                        <time datetime="2026-12-03">December 3, 2026</time>
+                    </div>
+                    <div class="paper-tags">
+                        <button type="button" class="tag-chip" data-tag="M6" aria-label="Filter by M6">M6</button>
+                        <button type="button" class="tag-chip" data-tag="Quantization" aria-label="Filter by Quantization">Quantization</button>
                         <span class="tag-chip" data-tag="ANE">ANE</span>
                         <span class="tag-chip" data-tag="Bonsai 2.5">Bonsai 2.5</span>
                     </div>
@@ -685,16 +742,16 @@
                 </div>
             </article>
 
-            <!-- 2. Nov 28, 2026 -->
+            <!-- 3. Nov 28, 2026 -->
             <article class="paper-card" id="two-mac-m6-tp2-thunderbolt-rdma" data-tags="M6,Multi-Mac RDMA,ANE + GPU,Qwen3.8-27B">
                 <div class="paper-top">
                     <div class="paper-date-group">
                         <time datetime="2026-11-28">November 28, 2026</time>
                     </div>
                     <div class="paper-tags">
-                        <span class="tag-chip" data-tag="M6">M6</span>
-                        <span class="tag-chip" data-tag="Multi-Mac RDMA">Multi-Mac RDMA</span>
-                        <span class="tag-chip" data-tag="ANE + GPU">ANE + GPU</span>
+                        <button type="button" class="tag-chip" data-tag="M6" aria-label="Filter by M6">M6</button>
+                        <button type="button" class="tag-chip" data-tag="Multi-Mac RDMA" aria-label="Filter by Multi-Mac RDMA">Multi-Mac RDMA</button>
+                        <button type="button" class="tag-chip" data-tag="ANE + GPU" aria-label="Filter by ANE + GPU">ANE + GPU</button>
                         <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
                     </div>
                 </div>
@@ -733,16 +790,16 @@
                 </div>
             </article>
 
-            <!-- 3. Nov 23, 2026 -->
+            <!-- 4. Nov 23, 2026 -->
             <article class="paper-card" id="tree-speculative-decoding-apple-m6" data-tags="M6,Speculative Decoding,ANE + GPU,Qwen3.8-27B">
                 <div class="paper-top">
                     <div class="paper-date-group">
                         <time datetime="2026-11-23">November 23, 2026</time>
                     </div>
                     <div class="paper-tags">
-                        <span class="tag-chip" data-tag="M6">M6</span>
-                        <span class="tag-chip" data-tag="Speculative Decoding">Speculative Decoding</span>
-                        <span class="tag-chip" data-tag="ANE + GPU">ANE + GPU</span>
+                        <button type="button" class="tag-chip" data-tag="M6" aria-label="Filter by M6">M6</button>
+                        <button type="button" class="tag-chip" data-tag="Speculative Decoding" aria-label="Filter by Speculative Decoding">Speculative Decoding</button>
+                        <button type="button" class="tag-chip" data-tag="ANE + GPU" aria-label="Filter by ANE + GPU">ANE + GPU</button>
                         <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
                     </div>
                 </div>
@@ -778,15 +835,15 @@
                 </div>
             </article>
 
-            <!-- 4. Nov 18, 2026 -->
+            <!-- 5. Nov 18, 2026 -->
             <article class="paper-card" id="hybrid-ane-gpu-m6" data-tags="M6,ANE + GPU,Qwen3.8-27B">
                 <div class="paper-top">
                     <div class="paper-date-group">
                         <time datetime="2026-11-18">November 18, 2026</time>
                     </div>
                     <div class="paper-tags">
-                        <span class="tag-chip" data-tag="M6">M6</span>
-                        <span class="tag-chip" data-tag="ANE + GPU">ANE + GPU</span>
+                        <button type="button" class="tag-chip" data-tag="M6" aria-label="Filter by M6">M6</button>
+                        <button type="button" class="tag-chip" data-tag="ANE + GPU" aria-label="Filter by ANE + GPU">ANE + GPU</button>
                         <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
                     </div>
                 </div>
@@ -822,15 +879,15 @@
                 </div>
             </article>
 
-            <!-- 5. Oct 14, 2026 -->
+            <!-- 6. Oct 14, 2026 -->
             <article class="paper-card" id="three-bit-mlp-vector-quantization-on-ane" data-tags="M6,Quantization,ANE,Qwen3.8-27B">
                 <div class="paper-top">
                     <div class="paper-date-group">
                         <time datetime="2026-10-14">October 14, 2026</time>
                     </div>
                     <div class="paper-tags">
-                        <span class="tag-chip" data-tag="M6">M6</span>
-                        <span class="tag-chip" data-tag="Quantization">Quantization</span>
+                        <button type="button" class="tag-chip" data-tag="M6" aria-label="Filter by M6">M6</button>
+                        <button type="button" class="tag-chip" data-tag="Quantization" aria-label="Filter by Quantization">Quantization</button>
                         <span class="tag-chip" data-tag="ANE">ANE</span>
                         <span class="tag-chip" data-tag="Qwen3.8-27B">Qwen3.8-27B</span>
                     </div>
@@ -868,7 +925,7 @@
                 </div>
             </article>
 
-            <!-- 6. Sep 16, 2025 -->
+            <!-- 7. Sep 16, 2025 -->
             <article class="paper-card" id="anemll-style-rms-ane" data-tags="ANE,Foundations">
                 <div class="paper-top">
                     <div class="paper-date-group">
@@ -876,7 +933,7 @@
                     </div>
                     <div class="paper-tags">
                         <span class="tag-chip" data-tag="ANE">ANE</span>
-                        <span class="tag-chip" data-tag="Foundations">Foundations</span>
+                        <button type="button" class="tag-chip" data-tag="Foundations" aria-label="Filter by Foundations">Foundations</button>
                     </div>
                 </div>
                 <h2 class="paper-title">
@@ -958,12 +1015,14 @@
         });
     });
 
-    // Clicking a tag chip inside a card activates the matching filter if present
-    document.querySelectorAll('.tag-chip').forEach(function (chip) {
+    // Only tags with a matching topic are interactive.
+    document.querySelectorAll('button.tag-chip').forEach(function (chip) {
         chip.addEventListener('click', function () {
             var tag = chip.getAttribute('data-tag');
-            var hasBtn = buttons.some(function (b) { return b.getAttribute('data-filter') === tag; });
-            if (hasBtn) applyFilter(tag);
+            applyFilter(tag);
+            var active = document.querySelector('.filter-btn[aria-pressed="true"]');
+            if (active) active.focus({preventScroll: true});
+            document.querySelector('.filter-bar').scrollIntoView({block: 'start'});
         });
     });
 })();
