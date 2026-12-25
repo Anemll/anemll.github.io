@@ -1,0 +1,39 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="440" height="266" viewBox="0 0 440 266" fill="none">
+<defs><g id="agent">
+<rect x="0" y="0" width="92" height="42" rx="8" fill="#102544" stroke="#8abaff"/>
+<path d="M14 14l8 7-8 7m13-1h11" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="76" cy="21" r="4" fill="#62eac0"/>
+</g><linearGradient id="a"><stop stop-color="#5efadd"/><stop offset="1" stop-color="#7c99ff"/></linearGradient>
+<path id="lines" d="M104 41h14q18 0 27 29l13 38q8 25 35 25h50M104 225h14q18 0 27-29l13-38q8-25 35-25h50M104 102h18c25 0 35 31 70 31M104 164h18c25 0 35-31 70-31"/>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<use href="#lines" stroke="#429eff" stroke-width="5" filter="url(#glow)"/>
+<use href="#lines" stroke="url(#a)" stroke-width="1.8"/><use href="#lines" stroke="white" stroke-width="3" stroke-dasharray="6 110"><animate attributeName="stroke-dashoffset" from="116" to="0" dur="2s" repeatCount="indefinite"/></use>
+<use href="#agent" x="12" y="20"/><use href="#agent" x="12" y="81"/><use href="#agent" x="12" y="143"/><use href="#agent" x="12" y="204"/>
+<g transform="translate(208 66) scale(.94)">  <defs>
+    <linearGradient id="shell" x2=".85" y2=".68"><stop stop-color="#c5fff2"/><stop offset=".48" stop-color="#9cd2d9"/><stop offset="1" stop-color="#6186a8"/></linearGradient>
+    <linearGradient id="face"><stop stop-color="#305a7b"/><stop offset=".04" stop-color="#94c5d2"/><stop offset=".15" stop-color="#6086ad"/><stop offset=".4" stop-color="#415e80"/><stop offset=".5" stop-color="#87abc3"/><stop offset=".58" stop-color="#304363"/><stop offset=".94" stop-color="#18314d"/><stop offset="1" stop-color="#335f75"/></linearGradient>
+    <g id="mini">
+      <path d="M-51 0v26q0 4 6 7L-9 50q9 4 18 0l36-17q6-3 6-7V0Z" fill="#101932"/>
+      <path d="M-51 0v22q0 4 6 7L-9 46q9 4 18 0l36-17q6-3 6-7V0Z" fill="url(#face)" stroke="#91d8df" stroke-width=".6"/>
+      <path d="M-45-6q-12 6 0 12l36 17q9 4 18 0L45 6q12-6 0-12L9-23q-9-4-18 0Z" fill="url(#shell)" stroke="#cafff8" stroke-width="1.2"/>
+      <g transform="matrix(1 .47 0 1 -42 14)">
+        <rect width="8" height="4" rx="2" fill="#101936"/>
+        <rect x="12" width="8" height="4" rx="2" fill="#101936"/>
+        <circle cx="29" cy="2" r="2.3" fill="#192c42"/>
+      </g>
+      <circle cx="36" cy="21" r="1.6" fill="#9fffe6"/>
+    </g>
+    <path id="cable" d="M181 75c59 26 18 73-52 41l-9-4Q93 98 73 108l-12 6"/>
+    <filter id="miniGlow" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="3.3"/></filter>
+  </defs>
+  <use xlink:href="#mini" x="159" y="34"/>
+  <path d="m26 110 41 21q12 6 24 0l37-18M107 32l45-22q7-3 15 0l48 22" stroke="#47eed5" stroke-width="1.3" opacity=".5"/>
+  <use xlink:href="#mini" x="78" y="71"/>
+  <use xlink:href="#cable" stroke="#31fed6" stroke-width="8" filter="url(#miniGlow)"/>
+  <use xlink:href="#cable" stroke="#073941" stroke-width="6"/>
+  <use xlink:href="#cable" stroke="#3cebc4" stroke-width="4"/>
+  <use xlink:href="#cable" stroke="#cafff2" stroke-width="1.5"/>
+  <g fill="#c4ffef"><circle cx="204" cy="94" r="3.4"/><circle cx="154" cy="124" r="3.4"/><circle cx="91" cy="104" r="3.4"/></g>
+  <path d="M88 18H74l-8 15h9L69 48l19-21h-9Z" fill="#8efee1"/>
+</g></svg>
