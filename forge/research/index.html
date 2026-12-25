@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ANEMLL">
   <meta property="og:title" content="Forge Research · Large language models on the Apple Neural Engine">
-  <meta property="og:description" content="Compare six Forge projects for iPhone and Mac. Find benchmarks, GitHub branches, model weights and demos.">
+  <meta property="og:description" content="Explore eight Forge projects for iPhone and Mac. Find benchmarks, GitHub branches, model weights and demos.">
   <meta property="og:url" content="https://www.anemll.com/forge/research/">
   <meta property="og:image" content="https://www.anemll.com/home/preview.jpg">
   <meta property="og:image:alt" content="ANEMLL Library, ANEMLL Forge and research on Apple Silicon.">
@@ -17,7 +17,7 @@
   <title>Forge Research · ANEMLL</title>
   <meta name="description" content="Run large language models on the Apple Neural Engine. Compare Neural Engine, hybrid GPU and two-Mac inference and find each branch, paper, demo and model.">
   <link rel="icon" href="/AneMLL-robot.png">
-  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="research.css?v=8projects">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -30,6 +30,9 @@
  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
  <symbol id="pair" viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="6" rx="1.3"/><rect x="14" y="14" width="8" height="6" rx="1.3"/><path d="M14 7h4v4m-8 6H6v-4"/></symbol>
  <symbol id="tree" viewBox="0 0 24 24"><path d="M12 20V9m0 7-4-4m4 1 4-4M6 20h12m-1 2H7M4.5 12A3.5 3.5 0 0 1 5 5a4.3 4.3 0 0 1 7-2 4.3 4.3 0 0 1 7 2 3.5 3.5 0 1 1 .5 7"/></symbol>
+ <symbol id="fusion" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 6 9 5 9-5M3 17l9 5 9-5M12 12v6"/></symbol>
+ <symbol id="option" viewBox="0 0 24 24"><path d="M4 3v6q0 3 3 3h10q3 0 3 3v6M4 21v-6q0-3 3-3h10q3 0 3-3V3M1 6l3-3 3 3m10 0 3-3 3 3"/></symbol>
+ <symbol id="queue" viewBox="0 0 24 24"><path d="M3 5h13M3 12h18M3 19h10M20 5h1m-4 14h4"/></symbol>
  <symbol id="phone" viewBox="0 0 24 24"><rect x="5.5" y="1.7" width="13" height="20.6" rx="2.6"/><path d="M10 5h4m-3 14h2"/></symbol>
  <symbol id="book" viewBox="0 0 24 24"><path d="M12 5Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 1v15"/></symbol>
  <symbol id="box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12l9-5M3 7l9 5m-4-7.8 9 5"/></symbol>
@@ -56,30 +59,39 @@
     <a href="#ane" style="--tint:111 222 255"><svg aria-hidden="true"><use href="#chip"/></svg>ANE only</a>
     <a href="#hybrid" style="--tint:190 163 255"><svg aria-hidden="true"><use href="#layers"/></svg>Hybrid</a>
     <a href="#tp2" style="--tint:114 241 207"><svg aria-hidden="true"><use href="#pair"/></svg>Two Macs</a>
-    <a href="#batching" style="--tint:125 192 255"><svg aria-hidden="true"><use href="#layers"/></svg>Batching</a>
+    <a href="#batching" style="--tint:125 192 255"><svg aria-hidden="true"><use href="#queue"/></svg>Batching</a>
     <a href="#bonsai" style="--tint:255 196 126"><svg aria-hidden="true"><use href="#tree"/></svg>Bonsai</a>
+    <a href="#super-adapter" style="--tint:255 166 219"><svg aria-hidden="true"><use href="#fusion"/></svg>Super Adapter</a>
+    <a href="#jeff" style="--tint:163 245 173"><svg aria-hidden="true"><use href="#option"/></svg>Jeff</a>
     <a href="#app" style="--tint:125 217 255"><svg aria-hidden="true"><use href="#phone"/></svg>App &amp; server</a>
     <a href="#branches">All branches <svg aria-hidden="true"><use href="#down"/></svg></a>
   </nav>
   <article class="story" id="ane" style="--tint:111 222 255">
     <div class="text">
-      <p class="eyeline"><span>01</span> Qwen3.8-27B  ·  One M6 Mac</p>
+      <p class="eyeline"><span>01</span> Qwen3.8-27B  ·  One Mac</p>
       <h2>Run entirely on the Neural Engine</h2>
-      <p class="description">Keep the GPU free for other work. Forge C1 runs the full model on the Apple Neural Engine (ANE), including the smaller model that predicts the next few tokens.</p>
-      <div class="metric"><b>60.7 <small>tokens/s</small></b><span>Short code reply at 8K context on a 32 GB M6 Mac.</span></div>
-      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/main" aria-label="Open main branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>main</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/papers/#three-bit-mlp-vector-quantization-on-ane"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-96K-C1"><svg aria-hidden="true"><use href="#box"/></svg>C1 weights</a></div>
+      <p class="description">Keep the GPU free for other work. The Apple Neural Engine (ANE) runs both Qwen and its smaller draft model. Choose the original weights for general use or Forge C1 for coding agents.</p>
+      <div class="metric"><b>60.7 <small>tokens/s</small></b><span>Forge C1 generating a short code reply at 8K context on a 32 GB M6 Mac.</span></div>
+      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/main" aria-label="Open main branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>main</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/papers/#three-bit-mlp-vector-quantization-on-ane"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="#models"><svg aria-hidden="true"><use href="#box"/></svg>Choose a model ↓</a></div>
     </div>
-    <div class="picture"><img alt="" src="ane.svg" width="440" height="266"></div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2104816307103293802" aria-label="Watch on X · 27B on M6"><img alt="" src="ane.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2104816307103293802"><svg aria-hidden="true"><use href="#play"/></svg><span>Watch on X</span></a><span>27B on M6</span></div></div>
+    <div class="model-picker" id="models">
+      <h3>Qwen3.8-27B for one Mac</h3>
+      <div class="variants">
+       <div><b>Without Super Adapter</b><p>Original Forge weights</p><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B"><svg aria-hidden="true"><use href="#box"/></svg><span>64K · M5 or M6</span></a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-192K"><svg aria-hidden="true"><use href="#box"/></svg><span>192K · M6</span></a></div>
+       <div><b>With Super Adapter</b><p>Built into Forge C1</p><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-96K-C1"><svg aria-hidden="true"><use href="#box"/></svg><span>96K · M6</span></a><a href="#super-adapter"><svg aria-hidden="true"><use href="#down"/></svg><span>How C1 works</span></a></div>
+      </div>
+    </div>
   </article>
   <article class="story" id="hybrid" style="--tint:190 163 255">
     <div class="text">
       <p class="eyeline"><span>02</span> Qwen3.8-27B  ·  One M6 Mac</p>
-      <h2>Read long prompts faster</h2>
-      <p class="description">The Neural Engine runs the feed-forward layers while the GPU handles attention and mixes tokens. Together they process prompts about twice as fast as the Neural Engine alone.</p>
+      <h2>Faster prefill with hybrid inference</h2>
+      <p class="description">The Neural Engine runs the feed-forward layers while the GPU handles attention. Together they read your prompt about twice as fast as the Neural Engine alone.</p>
       <div class="metric"><b>590–660 <small>tokens/s</small></b><span>Prompt processing at 2K–16K context, up from about 300 tokens/s on the ANE alone.</span></div>
-      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/v8-gpu-ane-prefill" aria-label="Open v8-gpu-ane-prefill branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>v8-gpu-ane-prefill</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/papers/#hybrid-ane-gpu-m6"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-V8-96K"><svg aria-hidden="true"><use href="#box"/></svg>V8 weights</a><a href="/papers/#tree-speculative-decoding-apple-m6"><svg aria-hidden="true"><use href="#file"/></svg>Tree decoding</a></div>
+      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/v8-gpu-ane-prefill" aria-label="Hybrid ANE + GPU on GitHub" title="GitHub branch · v8-gpu-ane-prefill"><svg aria-hidden="true"><use href="#github"/></svg><span>Hybrid ANE + GPU</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/papers/#hybrid-ane-gpu-m6"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-V8-96K"><svg aria-hidden="true"><use href="#box"/></svg>V8 weights</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-96K-C1"><svg aria-hidden="true"><use href="#box"/></svg><span>C1 weights</span></a><a href="/papers/#tree-speculative-decoding-apple-m6"><svg aria-hidden="true"><use href="#file"/></svg>Tree decoding</a></div>
     </div>
-    <div class="picture"><img alt="" src="hybrid.svg" width="440" height="266"></div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2124739793057955856" aria-label="Watch on X · Tree decoding"><img alt="" src="hybrid.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2124739793057955856"><svg aria-hidden="true"><use href="#play"/></svg><span>Watch on X</span></a><span>Tree decoding</span></div></div>
   </article>
   <article class="story" id="tp2" style="--tint:114 241 207">
     <div class="text">
@@ -87,7 +99,7 @@
       <h2>Split one model across two Macs</h2>
       <p class="description">Each Mac runs half of every layer on its Neural Engine and GPU. A Thunderbolt 4 cable carries the intermediate results between them using RDMA.</p>
       <div class="metric"><b>1,027 <small>tokens/s</small></b><span>32K prompt processing with Forge C1, up from 513 tokens/s on one hybrid Mac.</span></div>
-      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/RDMA-tp2" aria-label="Open RDMA-tp2 branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>RDMA-tp2</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/papers/#two-mac-m6-tp2-thunderbolt-rdma"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-TP2-C1"><svg aria-hidden="true"><use href="#box"/></svg>Weights</a><a href="/tp2-prefill/"><svg aria-hidden="true"><use href="#play"/></svg>Prefill</a><a href="/tp2-decode/"><svg aria-hidden="true"><use href="#play"/></svg>Decode</a></div>
+      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/RDMA-tp2" aria-label="Open RDMA-tp2 branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>RDMA-tp2</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/papers/#two-mac-m6-tp2-thunderbolt-rdma"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-TP2-C1"><svg aria-hidden="true"><use href="#box"/></svg>TP2 weights</a><a href="/tp2-prefill/"><svg aria-hidden="true"><use href="#play"/></svg>Prefill</a><a href="/tp2-decode/"><svg aria-hidden="true"><use href="#play"/></svg>Decode</a></div>
     </div>
     <div class="picture"><img alt="" src="/home/research.svg" width="440" height="266"></div>
   </article>
@@ -97,9 +109,9 @@
       <h2>Run four coding agents together</h2>
       <p class="description">The same two Macs serve several conversations at once. A new request can start while the other agents keep generating code.</p>
       <div class="metric"><b>186.1 <small>tokens/s</small></b><span>Combined average over 40 seconds, about 46.5 tokens/s per agent at 93.5 W total wall power.</span></div>
-      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/continous-batching" aria-label="Open continous-batching branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>continous-batching</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/#two-mac"><svg aria-hidden="true"><use href="#file"/></svg>Full results</a><a href="https://github.com/Anemll/anemll-forge/tree/RDMA-tp2"><svg aria-hidden="true"><use href="#branch"/></svg>TP2 setup</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-TP2-C1"><svg aria-hidden="true"><use href="#box"/></svg>Weights</a></div>
+      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/continous-batching" aria-label="Continuous batching on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>Batching</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/#two-mac"><svg aria-hidden="true"><use href="#file"/></svg>Full results</a><a href="https://github.com/Anemll/anemll-forge/tree/RDMA-tp2"><svg aria-hidden="true"><use href="#branch"/></svg>TP2 setup</a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-TP2-C1"><svg aria-hidden="true"><use href="#box"/></svg>TP2 weights</a></div>
     </div>
-    <div class="picture"><img alt="" src="batching.svg" width="440" height="266"></div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2129892620436701582" aria-label="Watch on X · Four coding agents"><img alt="" src="batching.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2129892620436701582"><svg aria-hidden="true"><use href="#play"/></svg><span>Watch on X</span></a><span>Four coding agents</span></div></div>
   </article>
   <article class="story" id="bonsai" style="--tint:255 196 126">
     <div class="text">
@@ -109,28 +121,51 @@
       <div class="metric"><b>6.37 <small>GiB</small></b><span>Packed weights for 401 matrices. The full download and runtime need more memory.</span></div>
       <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/bonsai-2.5" aria-label="Open bonsai-2.5 branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>bonsai-2.5</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/papers/#ternary-to-vq-bonsai-2-5-27b-m6"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="https://huggingface.co/anemll/anemll-forge-bonsai-2.5-27B-64K"><svg aria-hidden="true"><use href="#box"/></svg>64K weights</a><a href="https://huggingface.co/anemll/anemll-forge-bonsai-2.5-27B-96K"><svg aria-hidden="true"><use href="#box"/></svg>96K weights</a></div>
     </div>
-    <div class="picture"><img alt="" src="bonsai.svg" width="440" height="266"></div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2128196465331933534" aria-label="Bonsai results on X"><img alt="" src="bonsai.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2128196465331933534"><svg aria-hidden="true"><use href="#out"/></svg><span>Results on X</span></a></div></div>
+  </article>
+  <article class="story" id="super-adapter" style="--tint:255 166 219">
+    <div class="text">
+      <p class="eyeline"><span>06</span> Qwen3.8-27B  ·  Forge C1  ·  M6</p>
+      <h2>Super Adapter for coding agents</h2>
+      <p class="description">Forge C1 folds the harness-hub Super Adapter into the model’s corrections, keeping the original 3-bit weights intact. C1 comes ready for coding agents like Pi. For general chat, you can still use the original model.</p>
+      <div class="metric"><b>5 min <small>34 sec</small></b><span>Time for Pi to build and test Tetris in one M6 demo using only the Neural Engine.</span></div>
+      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/main"><svg aria-hidden="true"><use href="#github"/></svg><span>main</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Anemll/anemll-forge/blob/main/docs/RELEASE_NOTES_v0.3.md"><svg aria-hidden="true"><use href="#file"/></svg><span>C1 notes</span></a><a href="https://huggingface.co/anemll/anemll-forge-qwen3.8-27B-96K-C1"><svg aria-hidden="true"><use href="#box"/></svg><span>C1 model</span></a><a href="https://huggingface.co/blog/harness-adapters-at-scale"><svg aria-hidden="true"><use href="#book"/></svg><span>Adapter study</span></a><a href="https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter"><svg aria-hidden="true"><use href="#box"/></svg><span>Original LoRA</span></a></div>
+    </div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2127534531838390606" aria-label="Watch on X · C1 coding demo"><img alt="" src="adapter.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2127534531838390606"><svg aria-hidden="true"><use href="#play"/></svg><span>Watch on X</span></a><a class="extra-demo" href="https://x.com/anemll/status/2125258501442453689"><svg aria-hidden="true"><use href="#play"/></svg><span>Pagoda comparison</span></a></div></div>
+  </article>
+  <article class="story" id="jeff" style="--tint:163 245 173">
+    <div class="text">
+      <p class="eyeline"><span>07</span> System 1 ANE  ·  Qwen3.5-0.8B</p>
+      <h2>Jeff chooses the next move</h2>
+      <p class="description">Jeff scores a set of choices in one pass. Watch it steer a snake, place a Tetris piece or route a support request. The project started in Forge and now lives in its own System 1 ANE repository.</p>
+      <div class="metric"><b>62–65 <small>ms</small></b><span>Time for one Snake move or routing decision on an M5 Max.</span></div>
+      <div class="tools"><a class="code" href="https://github.com/Anemll/system1-ane"><svg aria-hidden="true"><use href="#github"/></svg><span>system1-ane</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Anemll/system1-ane/blob/main/docs/RESULTS.md"><svg aria-hidden="true"><use href="#file"/></svg><span>Results</span></a><a href="https://github.com/Anemll/system1-ane/blob/main/docs/ORIGIN.md"><svg aria-hidden="true"><use href="#branch"/></svg><span>Forge origins</span></a></div>
+      <div class="tools extra-models"><a href="https://huggingface.co/anemll/jeff-ane-base-coreai"><svg aria-hidden="true"><use href="#box"/></svg><span>Jeff base</span></a><a href="https://huggingface.co/anemll/jeff-ane-snake-coreai"><svg aria-hidden="true"><use href="#box"/></svg><span>Snake LoRA</span></a><a href="https://huggingface.co/anemll/jeff-ane-tetris-coreai"><svg aria-hidden="true"><use href="#box"/></svg><span>Tetris LoRA</span></a></div>
+    </div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2108749444292264241" aria-label="Watch on X · Snake &amp; Tetris"><img alt="" src="jeff.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2108749444292264241"><svg aria-hidden="true"><use href="#play"/></svg><span>Watch on X</span></a><a class="extra-demo" href="https://x.com/anemll/status/2116325917849248148"><svg aria-hidden="true"><use href="#play"/></svg><span>iPhone Duo</span></a></div></div>
   </article>
   <article class="story" id="app" style="--tint:125 217 255">
     <div class="text">
-      <p class="eyeline"><span>06</span> Qwen4-35B-A3B  ·  iPhone and Mac</p>
+      <p class="eyeline"><span>08</span> Qwen4-35B-A3B  ·  iPhone and Mac</p>
       <h2>Try the research on your own device</h2>
       <p class="description">Chat offline, ask about an image or build a small HTML app. Forge uses the Neural Engine alongside the GPU and can also serve a coding client through an OpenAI-compatible API.</p>
       <div class="metric"><b>517.7 <small>tokens/s</small></b><span>16K prompt processing on iPhone 17 Pro with Forge v0.2.5. Allow about 32 GB free for setup.</span></div>
       <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B" aria-label="Open qwen4-35B branch on GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>qwen4-35B</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="/forge/"><svg aria-hidden="true"><use href="#phone"/></svg>Try the app</a><a href="https://huggingface.co/blog/anemll/why-iphone-llms-need-the-neural-engine"><svg aria-hidden="true"><use href="#book"/></svg>Paper</a><a href="https://huggingface.co/anemll/Qwen4-35B-A3B-CoreAI-ANE"><svg aria-hidden="true"><use href="#box"/></svg>Weights</a><a href="https://github.com/Anemll/anemll-forge/blob/qwen4-35B/docs/RELEASE_NOTES_v0.2.5.md"><svg aria-hidden="true"><use href="#file"/></svg>Release notes</a></div>
     </div>
-    <div class="picture"><img alt="" src="/home/forge.svg" width="440" height="266"></div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2135870518184251491" aria-label="Watch on X · v0.2.5 highlights"><img alt="" src="/home/forge.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2135870518184251491"><svg aria-hidden="true"><use href="#play"/></svg><span>Watch on X</span></a><span>v0.2.5 highlights</span></div></div>
   </article>
   <section id="branches" class="index">
-    <div class="heading"><h2>Branch directory</h2><span>anemll-forge / GitHub</span></div>
+    <div class="heading"><h2>Branch directory</h2><span>Forge and related repositories</span></div>
     <table>
-      <thead><tr><th>Project</th><th>Hardware</th><th>What it does</th><th>GitHub branch</th></tr></thead>
+      <thead><tr><th>Project</th><th>Hardware</th><th>What it does</th><th>GitHub source</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><a href="#ane">Neural Engine only</a></th><td>One M6 Mac</td><td>Runs Qwen3.8-27B and its drafter on the ANE.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/main">main ↗</a></td></tr>
-        <tr><th scope="row"><a href="#hybrid">Hybrid ANE + GPU</a></th><td>One M6 Mac</td><td>Splits the work between two accelerators.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/v8-gpu-ane-prefill">v8-gpu-ane-prefill ↗</a></td></tr>
+        <tr><th scope="row"><a href="#ane">Neural Engine only</a></th><td>One M6 Mac</td><td>Runs the model and drafter on the ANE.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/main">main ↗</a></td></tr>
+        <tr><th scope="row"><a href="#hybrid">Hybrid ANE + GPU</a></th><td>One M6 Mac</td><td>Runs attention on the GPU alongside the ANE.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/v8-gpu-ane-prefill">v8-gpu-ane-prefill ↗</a></td></tr>
         <tr><th scope="row"><a href="#tp2">Two-Mac TP2</a></th><td>Two M6 Macs</td><td>Splits each layer over Thunderbolt 4 RDMA.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/RDMA-tp2">RDMA-tp2 ↗</a></td></tr>
         <tr><th scope="row"><a href="#batching">Continuous batching</a></th><td>Two M6 Macs</td><td>Serves up to four coding agents on TP2.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/continous-batching">continous-batching ↗</a></td></tr>
         <tr><th scope="row"><a href="#bonsai">Bonsai 2.5</a></th><td>One M6 Mac</td><td>Converts ternary weights for the Neural Engine.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/bonsai-2.5">bonsai-2.5 ↗</a></td></tr>
+        <tr><th scope="row"><a href="#super-adapter">Super Adapter</a></th><td>M6 Mac</td><td>Adapts Qwen3.8-27B for coding agents.</td><td><a href="https://github.com/Anemll/anemll-forge/blob/main/docs/RELEASE_NOTES_v0.3.md">main · C1 notes ↗</a></td></tr>
+        <tr><th scope="row"><a href="#jeff">Jeff / System 1</a></th><td>Mac, iPhone</td><td>Scores the available choices in one pass.</td><td><a href="https://github.com/Anemll/system1-ane">system1-ane ↗</a></td></tr>
         <tr><th scope="row"><a href="#app">App &amp; server</a></th><td>iPhone, iPad, Mac</td><td>Runs Qwen4 locally with chat, vision and an API.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B">qwen4-35B ↗</a></td></tr>
       </tbody>
     </table>

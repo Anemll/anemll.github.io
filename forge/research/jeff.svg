@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 266" width="440" height="266" fill="none">
+ <defs>
+  <linearGradient id="face" x2=".6" y2="1"><stop stop-color="#1f4f54"/><stop offset="1" stop-color="#0a162b"/></linearGradient>
+  <linearGradient id="edge" x2=".88" y2=".85"><stop stop-color="#d6ffdd"/><stop offset=".42" stop-color="#93efc8"/><stop offset="1" stop-color="#195b68"/></linearGradient>
+  <linearGradient id="mint" x2="1" y2=".4"><stop stop-color="#227b83"/><stop offset=".52" stop-color="#3bdda4"/><stop offset="1" stop-color="#d9ff96"/></linearGradient>
+  <pattern id="board" x="0" y="0" patternUnits="userSpaceOnUse" width="25" height="25"><rect x=".8" y=".8" width="23.4" height="23.4" rx="4" fill="#080e26" opacity=".66"/></pattern>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  <g id="key"><rect width="50" height="50" y="4" rx="11" fill="#152d44"/><rect width="50" height="50" rx="11" fill="url(#face)" stroke="#507681"/><path d="m15 25 10-10 10 10m-10-10v21" stroke="#8dbacd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </defs>
+ <g transform="translate(42 33) rotate(-4 100 100)">
+  <rect x="-10" y="-4" width="220" height="220" rx="19" fill="#144351" stroke="#578776"/>
+  <rect x="-10" y="-10" width="220" height="220" rx="19" fill="url(#face)" stroke="url(#edge)" stroke-width="2"/>
+  <rect width="200" height="200" fill="url(#board)"/>
+  <path d="M37.5 162.5h50v-50h-50v-50h100" stroke="url(#mint)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="125" y="50" width="25" height="25" rx="8" fill="#d9ff96"/>
+  <g fill="#0b2c31"><circle cx="142" cy="57" r="2.3"/><circle cx="142" cy="68" r="2.3"/></g>
+  <path d="M152 62.5h21" stroke="#ccff89" stroke-width="2.8" stroke-dasharray="3 5"/>
+  <circle cx="187.5" cy="62.5" r="9" fill="#ff6930" filter="url(#glow)"/>
+  <circle cx="187.5" cy="62.5" r="8" fill="#ff9c68" stroke="#ffd398" stroke-width="2"/>
+ </g>
+ <g transform="translate(268 76)">
+  <use href="#key" x="55"/><use href="#key" transform="translate(0 107) rotate(-90)"/><use href="#key" transform="translate(105 107) rotate(180)"/>
+  <rect x="110" y="57" width="50" height="50" rx="11" fill="#75f786" filter="url(#glow)" opacity=".44"/>
+  <rect x="110" y="60" width="50" height="51" rx="11" fill="#438267"/>
+  <rect x="110" y="57" width="50" height="50" rx="11" fill="#b3ffac" stroke="#eaffce"/>
+  <path d="M124 82h22m-10-10 10 10-10 10" stroke="#103238" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+</svg>
