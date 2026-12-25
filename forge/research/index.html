@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ANEMLL">
   <meta property="og:title" content="Forge Research · Large language models on the Apple Neural Engine">
-  <meta property="og:description" content="Explore eight Forge projects for iPhone and Mac. Find benchmarks, GitHub branches, model weights and demos.">
+  <meta property="og:description" content="Explore nine Apple Neural Engine projects, including the Forge app for iPhone and Mac. Find benchmarks, GitHub branches, model weights and demos.">
   <meta property="og:url" content="https://www.anemll.com/forge/research/">
   <meta property="og:image" content="https://www.anemll.com/home/preview.jpg">
   <meta property="og:image:alt" content="ANEMLL Library, ANEMLL Forge and research on Apple Silicon.">
@@ -17,7 +17,7 @@
   <title>Forge Research · ANEMLL</title>
   <meta name="description" content="Run large language models on the Apple Neural Engine. Compare Neural Engine, hybrid GPU and two-Mac inference and find each branch, paper, demo and model.">
   <link rel="icon" href="/AneMLL-robot.png">
-  <link rel="stylesheet" href="research.css?v=8projects">
+  <link rel="stylesheet" href="research.css?v=latest1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -45,14 +45,16 @@
     <a class="brand" href="/"><img src="/AneMLL-robot.png" width="33" height="33" alt="">ANEMLL</a>
     <a href="/" class="home">Home</a>
     <a href="/forge/">Forge app</a>
-    <a href="/forge/research/" aria-current="page">Research</a>
+    <a href="/forge/research/" aria-current="page"><span class="forge-name">Forge </span>Research</a>
     <a href="/papers/">Papers</a>
     <a class="repository" href="https://github.com/Anemll/anemll-forge"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
   </nav>
 </header>
 <main class="wrap">
   <div class="mast">
-    <div class="eyeline">ANEMLL Forge <span></span> Research</div>
+    <div class="app-spotlight">
+      <a href="/forge/"><img src="/forge/icon.png" width="26" height="26" alt=""><strong>Latest</strong><b>ANEMLL Forge App</b><span>iPhone &amp; Mac</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
     <h1>Large language models on the<br> <span>Apple Neural Engine</span></h1>
   </div>
   <nav class="chooser" aria-label="Choose a project">
@@ -64,6 +66,7 @@
     <a href="#super-adapter" style="--tint:255 166 219"><svg aria-hidden="true"><use href="#fusion"/></svg>Super Adapter</a>
     <a href="#jeff" style="--tint:163 245 173"><svg aria-hidden="true"><use href="#option"/></svg>Jeff</a>
     <a href="#app" style="--tint:125 217 255"><svg aria-hidden="true"><use href="#phone"/></svg>App &amp; server</a>
+    <a href="#embeddings" style="--tint:136 239 219"><svg aria-hidden="true"><use href="#layers"/></svg>Embeddings</a>
     <a href="#branches">All branches <svg aria-hidden="true"><use href="#down"/></svg></a>
   </nav>
   <article class="story" id="ane" style="--tint:111 222 255">
@@ -135,7 +138,7 @@
   </article>
   <article class="story" id="jeff" style="--tint:163 245 173">
     <div class="text">
-      <p class="eyeline"><span>07</span> System 1 ANE  ·  Qwen3.5-0.8B</p>
+      <p class="eyeline"><span>07</span> Related project  ·  System 1 ANE</p>
       <h2>Jeff chooses the next move</h2>
       <p class="description">Jeff scores a set of choices in one pass. Watch it steer a snake, place a Tetris piece or route a support request. The project started in Forge and now lives in its own System 1 ANE repository.</p>
       <div class="metric"><b>62–65 <small>ms</small></b><span>Time for one Snake move or routing decision on an M5 Max.</span></div>
@@ -154,6 +157,16 @@
     </div>
     <div class="media"><a class="picture" href="https://x.com/anemll/status/2135870518184251491" aria-label="Watch on X · v0.2.5 highlights"><img alt="" src="/home/forge.svg" width="440" height="266"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2135870518184251491"><svg aria-hidden="true"><use href="#play"/></svg><span>Watch on X</span></a><span>v0.2.5 highlights</span></div></div>
   </article>
+  <article class="story related" id="embeddings" style="--tint:136 239 219">
+    <div class="text">
+      <p class="eyeline"><span>09</span> Related project  ·  EmbeddingGemma 2</p>
+      <h2>ANEMLL Embeddings</h2>
+      <p class="description">Search for “ocean waves” to find a beach photo, the sound of the surf or a note about your trip. EmbeddingGemma 2 compares all three by meaning. Everything stays on your Mac.</p>
+      <div class="metric"><b>768 <small>values</small></b><span>Each image, sound or sentence becomes a vector of the same size, so one search can compare them all.</span></div>
+      <div class="tools"><a class="code" href="https://github.com/Anemll/anemll-embeddings"><svg aria-hidden="true"><use href="#github"/></svg><span>anemll-embeddings</span><svg aria-hidden="true"><use href="#out"/></svg></a><a href="https://huggingface.co/anemll/anemll-embeddinggemma-2-ane"><svg aria-hidden="true"><use href="#box"/></svg>Model weights</a><a href="https://github.com/Anemll/anemll-embeddings#try-the-demo">Run locally</a></div>
+    </div>
+    <div class="media"><a class="picture" href="https://x.com/anemll/status/2108232929973555547" aria-label="Watch the Embeddings demo on X"><img alt="" src="/home/embeddings.svg" width="360" height="205"></a><div class="watch"><a class="play-link" href="https://x.com/anemll/status/2108232929973555547"><svg aria-hidden="true"><use href="#play"/></svg>Watch on X</a><span>Front door demo</span></div></div>
+  </article>
   <section id="branches" class="index">
     <div class="heading"><h2>Branch directory</h2><span>Forge and related repositories</span></div>
     <table>
@@ -167,6 +180,7 @@
         <tr><th scope="row"><a href="#super-adapter">Super Adapter</a></th><td>M6 Mac</td><td>Adapts Qwen3.8-27B for coding agents.</td><td><a href="https://github.com/Anemll/anemll-forge/blob/main/docs/RELEASE_NOTES_v0.3.md">main · C1 notes ↗</a></td></tr>
         <tr><th scope="row"><a href="#jeff">Jeff / System 1</a></th><td>Mac, iPhone</td><td>Scores the available choices in one pass.</td><td><a href="https://github.com/Anemll/system1-ane">system1-ane ↗</a></td></tr>
         <tr><th scope="row"><a href="#app">App &amp; server</a></th><td>iPhone, iPad, Mac</td><td>Runs Qwen4 locally with chat, vision and an API.</td><td><a href="https://github.com/Anemll/anemll-forge/tree/qwen4-35B">qwen4-35B ↗</a></td></tr>
+        <tr><th scope="row"><a href="#embeddings">ANEMLL Embeddings</a></th><td>Apple Silicon Mac</td><td>Searches images, sounds and text together.</td><td><a href="https://github.com/Anemll/anemll-embeddings">anemll-embeddings ↗</a></td></tr>
       </tbody>
     </table>
     <p class="caution">The hybrid and two-Mac research builds require reduced macOS security settings. Review the requirements in each branch before choosing a machine.</p>
