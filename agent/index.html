@@ -212,8 +212,8 @@
         <p>To get started, clone the <a href="https://github.com/Anemll/anemll_macOS_agent">source on GitHub</a> and run <a href="https://github.com/Anemll/anemll_macOS_agent/blob/main/Tests/run-action-checks.sh"><code>bash Tests/run-action-checks.sh</code></a> from the project folder. This tests how the agent runs one action at a time, without downloading models or controlling your Mac.</p>
         <details id="build">
           <summary>Build from source</summary>
-          <p>Use an Apple silicon Mac with Xcode and the macOS 27 SDK. A full build also requires the native Forge Gemma E2B sources, which are missing from the public Forge checkout. The Agent Host repository alone won’t build the complete app.</p>
-          <p>If you have those sources, follow the <a href="https://github.com/Anemll/anemll_macOS_agent/blob/main/Gemma/README.md#build">Forge and SentencePiece setup</a>, then run the <a href="https://github.com/Anemll/anemll_macOS_agent#building-from-source">Xcode build command in the README</a>.</p>
+          <p>Agent Host includes the <a href="https://github.com/Anemll/anemll_macOS_agent/tree/main/AnemllAgentHost/Gemma4Native">native Gemma 4 E2B runtime</a>. You can build the app from this repository alone on an Apple silicon Mac with Xcode and the macOS 27 SDK.</p>
+          <p>Open <code>AnemllAgentHost.xcodeproj</code> in Xcode or run the <a href="https://github.com/Anemll/anemll_macOS_agent#building-from-source">build command in the README</a>. On first launch, use <strong>Setup &amp; Models</strong> to download the models. Forge is optional for Qwen planning.</p>
         </details>
       </div>
     </section>
