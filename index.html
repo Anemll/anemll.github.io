@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANEMLL — On-Device AI for Apple Silicon</title>
-    <meta name="description" content="Explore the ANEMLL library for the Apple Neural Engine, try local AI apps on TestFlight and read our Apple Silicon research.">
+    <meta name="description" content="Control your Mac by voice with ANEMLL Agent Host, run local models with Forge and explore our Apple Silicon library and research.">
     <meta name="theme-color" content="#06060f">
     <link rel="canonical" href="https://www.anemll.com/">
     <link rel="icon" type="image/png" href="AneMLL-robot.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ANEMLL">
     <meta property="og:title" content="ANEMLL — On-Device AI for Apple Silicon">
-    <meta property="og:description" content="Explore the ANEMLL library for the Apple Neural Engine, try local AI apps on TestFlight and read our Apple Silicon research.">
+    <meta property="og:description" content="Control your Mac by voice with ANEMLL Agent Host, run local models with Forge and explore our Apple Silicon library and research.">
     <meta property="og:url" content="https://www.anemll.com/">
     <meta property="og:image:alt" content="ANEMLL Library, ANEMLL Forge and research on Apple Silicon.">
     <meta property="og:image" content="https://www.anemll.com/home/preview.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@anemll">
     <meta name="twitter:title" content="ANEMLL — On-Device AI for Apple Silicon">
-    <meta name="twitter:description" content="Explore the ANEMLL library for the Apple Neural Engine, try local AI apps on TestFlight and read our Apple Silicon research.">
+    <meta name="twitter:description" content="Control your Mac by voice with ANEMLL Agent Host, run local models with Forge and explore our Apple Silicon library and research.">
     <meta name="twitter:image" content="https://www.anemll.com/home/preview.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -349,10 +349,10 @@
             margin-bottom: 12px;
         }
 
-        /* ─── TESTFLIGHT APPS ─── */
+        /* ─── APPS ─── */
         .app-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 16px;
         }
         .app-card {
@@ -743,7 +743,7 @@
             .repo-card, .ecosystem { padding: 16px; overflow-wrap: anywhere; }
         }
     </style>
-    <link rel="stylesheet" href="/home/overview.css?v=compact5">
+    <link rel="stylesheet" href="/home/overview.css?v=agent1">
     <link rel="stylesheet" href="/home/gists.css?v=1">
 </head>
 <body>
@@ -795,7 +795,18 @@
                 </a>
                 <div class="links">
                     <a href="/forge/">App guide →</a>
-                    <a href="https://testflight.apple.com/join/ThyEupev">Join TestFlight ↗</a>
+                    <a href="https://testflight.apple.com/join/ThyEupev">TestFlight ↗</a>
+                </div>
+            </article>
+            <article class="destination" id="agent-host">
+                <a class="entry" href="/agent/">
+                    <img src="/agent/icon.png" width="142" height="84" alt="">
+                    <h2>ANEMLL Agent Host</h2>
+                    <p>Control your Mac by voice. Open apps, switch tabs and save files with local AI.</p>
+                </a>
+                <div class="links">
+                    <a href="/agent/#demo">See demo →</a>
+                    <a href="/agent/#setup">Setup guide →</a>
                 </div>
             </article>
             <article class="destination">
@@ -805,7 +816,7 @@
                     <p>See how we run large models on the Neural Engine and across two Macs.</p>
                 </a>
                 <div class="links">
-                    <a href="/papers/">Read papers →</a>
+                    <a href="/papers/">Papers →</a>
                     <a href="/forge/research/">Forge research →</a>
                 </div>
             </article>
@@ -1024,10 +1035,19 @@
 <!-- ─── TESTFLIGHT APPS ─── -->
 <section id="apps">
     <div class="container">
-        <p class="section-label">Public betas</p>
-        <h2 class="section-title">TestFlight Apps</h2>
+        <p class="section-label">Downloads and public betas</p>
+        <h2 class="section-title">ANEMLL Apps</h2>
 
         <div class="app-grid">
+            <div class="app-card" id="agent-app">
+                <img class="app-icon" src="/agent/icon.png" alt="" width="56" height="56" loading="lazy">
+                <div class="app-info">
+                    <h4>ANEMLL Agent Host</h4>
+                    <div class="app-platforms">Apple silicon &middot; macOS 27 or later</div>
+                    <p>Use your voice to control Mac apps. Speech recognition, screen analysis and planning can all run on your Mac. <a href="/agent/#demo" style="color:var(--ice)">See the demo</a>.</p>
+                    <a href="/agent/" class="testflight-btn">Mac download and setup <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
             <div class="app-card" id="forge-beta">
                 <img class="app-icon" src="/forge/icon.png" alt="" width="56" height="56" loading="lazy">
                 <div class="app-info">
@@ -1228,7 +1248,7 @@
                     <h4><a href="https://github.com/Anemll/anemll_macOS_agent" target="_blank">anemll_macOS_agent</a></h4>
                     <span class="lang-dot lang-swift" title="Swift"></span>
                 </div>
-                <p>Visual development agent for macOS — fast UI iterations via iPhone Mirroring, screen capture, and automated interaction loops.</p>
+                <p><a href="/agent/" style="color:var(--ice)">ANEMLL Agent Host</a> brings private voice control to the Mac. Developers can also inspect windows and automate UI tests.</p>
                 <div class="stats-row">
                     <span class="stat"><i class="fas fa-star" style="color:#facc15"></i> <span class="num" id="stars-macos-agent">12</span></span>
                 </div>

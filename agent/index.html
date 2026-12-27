@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070917">
+  <title>ANEMLL Agent Host · Private voice control for Mac</title>
+  <meta name="description" content="Control your Mac by voice. Transcribe speech, understand the screen and plan actions on Apple silicon, or share a local model across your devices.">
+  <link rel="canonical" href="https://www.anemll.com/agent/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ANEMLL">
+  <meta property="og:title" content="ANEMLL Agent Host · Private voice control for Mac">
+  <meta property="og:description" content="Say the word. Your Mac gets to work. Watch Agent Host save, open and close a PDF with three voice commands.">
+  <meta property="og:url" content="https://www.anemll.com/agent/">
+  <meta property="og:image" content="https://www.anemll.com/agent/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="ANEMLL Agent Host. Say the word. Your Mac gets to work.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@anemll">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="agent.css">
+  <script defer src="agent.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <nav aria-label="Main navigation" class="wrap">
+    <a class="brand" href="https://www.anemll.com/"><img src="/AneMLL-robot.png" width="32" height="32" alt="">ANEMLL</a>
+    <a href="#voice">Voice control</a><a href="#setup">Setup</a>
+    <a href="#models">Models</a><a href="#privacy">Privacy</a>
+    <a class="forge" href="https://www.anemll.com/forge/">Forge ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="intro">
+    <div class="wrap">
+      <div class="pitch">
+        <p class="eyebrow">ANEMLL Agent Host <span>For macOS</span></p>
+        <h1>Control your Mac<br><span>with your voice.</span></h1>
+        <p class="summary">Open apps, switch tabs, or save a PDF in seconds. Keep your work private by running speech recognition, screen analysis and planning on your Mac.</p>
+        <div class="actions">
+          <a class="button primary" href="https://huggingface.co/anemll/anemll-agent-coreai/resolve/main/releases/AnemllAgentHost-latest.dmg?download=true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Mac</a>
+          <a class="button" href="demo.mp4" data-start="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"/></svg>Watch demo <span>1:16</span></a>
+        </div>
+        <p class="note">Apple silicon · macOS 27 or later &nbsp; <a href="#setup">Setup guide</a></p>
+      </div>
+      <figure class="sample" aria-label="Interactive example of a PDF task">
+        <div class="desktop" data-view="0" aria-hidden="true">
+          <div class="shine"></div>
+          <div class="window">
+            <div class="toolbar"><i></i><strong data-title>Save as PDF</strong></div>
+            <div class="sheet save">
+              <div class="file"><span>PDF</span></div>
+              <div class="fields">
+                <div><span>Save As</span><b>Research.pdf</b></div>
+                <div><span>Where</span><b><i></i>Downloads</b></div>
+              </div>
+              <div class="buttons"><span>Cancel</span><b>Save</b></div>
+            </div>
+            <div class="sheet open">
+              <div class="pages"><i></i><i></i></div>
+              <div class="paper"><b>ANEMLL Research</b><div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lines"></div></div>
+            </div>
+            <div class="sheet close">
+              <div class="finder"><div>Recents</div><div>Desktop</div><b>Downloads</b></div>
+              <div class="folder"><small>Name</small><div><i></i>Research.pdf</div></div>
+            </div>
+          </div>
+          <div class="pointer">
+            <svg viewBox="0 0 36 42"><path d="M4 3 32 23 19 25 11 37Z" fill="#397efa" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <span>Agent</span>
+          </div>
+          <div class="transcript">
+            <img src="icon.png" alt="" width="44" height="44">
+            <strong data-request>Save this as a PDF.</strong>
+            <span class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <figcaption>
+          <div class="steps" role="group" aria-label="Preview a command">
+            <button type="button" aria-pressed="true">Save</button>
+            <button type="button" aria-pressed="false">Open</button>
+            <button type="button" aria-pressed="false">Close</button>
+          </div>
+          <p id="result" aria-live="polite">The agent saves the document to Downloads.</p>
+          <noscript>Open the video to see all three commands.</noscript>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap guide">
+    <section id="voice">
+      <h2><span>01</span>Two ways to talk</h2>
+      <div>
+        <div class="mode">
+          <span class="keys" aria-label="Option Z"><kbd>⌥</kbd><kbd>Z</kbd></span>
+          <div><h3>Push-to-Command</h3><p>Hold Option-Z, say “Open Safari,” then release. The agent runs the command and mutes the mic. Handy for a quick task during a conversation.</p></div>
+        </div>
+        <div class="mode">
+          <span class="keys" aria-label="Option A"><kbd>⌥</kbd><kbd>A</kbd></span>
+          <div><h3>Continuous listening</h3><p>Press Option-A once. Say “Scroll down,” pause, then say “Zoom in.” The mic stays ready for the next request until you say “mute” or press Option-A again.</p></div>
+        </div>
+        <p class="tip">Prefer to type? Choose <strong>Type</strong> in the menu bar and press Return to run a command. You can change both shortcuts there too.</p>
+      </div>
+    </section>
+    <section id="demo">
+      <h2><span>02</span>Say the word. Your Mac gets to work.</h2>
+      <div>
+        <p>Watch the agent save a README from Xcode, find “this PDF” without hearing a filename, then close it in Preview. The blue pointer shows what the agent is doing.</p>
+        <div class="chapters">
+          <a data-start="0" href="demo.mp4"><time>00:00</time> Meet ANEMLL Agent Host</a>
+          <a data-start="5" href="demo.mp4#t=5"><time>00:05</time> Save a document as a PDF</a>
+          <a data-start="19.1" href="demo.mp4#t=19.1"><time>00:19</time> Open the file in Preview</a>
+          <a data-start="26.6" href="demo.mp4#t=26.6"><time>00:27</time> How the models work together</a>
+          <a data-start="44.8" href="demo.mp4#t=44.8"><time>00:45</time> Close the PDF hands-free</a>
+          <a data-start="59.6" href="demo.mp4#t=59.6"><time>01:00</time> Run Qwen on one Mac or share it across Macs</a>
+          <a data-start="69" href="demo.mp4#t=69"><time>01:09</time> Keep the whole task on your Mac</a>
+        </div>
+        <p class="fine">76 seconds · English captions · Edited for time and privacy</p>
+        <p class="fine">The voiceover recreates the three recorded commands. <a href="demo.mp4">Open the video directly</a>.</p>
+      </div>
+    </section>
+    <section id="setup">
+      <h2><span>03</span>Set up your Mac</h2>
+      <div>
+        <ol>
+          <li>Open the disk image and drag <strong>AnemllAgentHost</strong> into Applications. Launch the app and open <strong>Setup &amp; Models</strong> from the menu bar.</li>
+          <li>Review the permissions. Screen Recording lets the agent see the screen, Accessibility lets it operate controls, and Microphone lets you speak commands.</li>
+          <li>Review the model licenses and select <strong>Download &amp; Install</strong>. The app verifies the downloads from <a href="https://huggingface.co/anemll/anemll-agent-coreai">Hugging Face</a>.</li>
+          <li>Choose <strong>Core AI Only</strong> for basic offline tasks. For multi-step tasks like the demo, open the bundled <a href="https://www.anemll.com/forge/">ANEMLL Forge</a> app to download Qwen, or connect to another Mac running Forge.</li>
+        </ol>
+        <p>Use <strong>ANEMLL Forge 0.2.6 or later</strong> on the Mac running Qwen. This version includes the visual cache fix the agent needs to check the screen reliably between steps. The bundled app already meets this requirement.</p>
+        <p class="tip">To review each step before it runs, turn on <strong>Guided mode</strong> in Settings. Use <strong>Recent</strong> to see why a command stopped, edit it or try again.</p>
+      </div>
+    </section>
+    <section id="models">
+      <h2><span>04</span>What runs on your Mac</h2>
+      <div>
+        <p>Simple commands like “Scroll down” can run without waiting for a planner. For requests like “Open this PDF,” the agent keeps track of the active app, the visible controls and what just changed.</p>
+        <dl>
+          <div><dt>Whisper</dt><dd>Turns English speech into text as you speak.</dd></div>
+          <div><dt>Gemma 4 E2B + Vision</dt><dd>Reads the screen and plans basic offline actions.</dd></div>
+          <div><dt>EmbeddingGemma 2</dt><dd>Matches your words to controls by meaning, such as “make a PDF” and “Export as PDF.”</dd></div>
+          <div><dt>Jeff <small>Optional</small></dt><dd>Ranks likely controls as a second opinion. Its pick alone cannot trigger a click.</dd></div>
+        </dl>
+        <p>The models work together for speed and accuracy. Small models quickly identify likely controls. For longer tasks, <strong>Qwen 35B</strong> can plan each step with Forge. Run all five models on one Mac, or share just the Qwen planner across Macs on your network.</p>
+      </div>
+    </section>
+    <section id="privacy">
+      <h2><span>05</span>Where your data goes</h2>
+      <div>
+        <p><strong>On one Mac.</strong> Speech, screen analysis and planning can all run privately on your device after setup. Local inference requires no subscription, API key or per-command fee. Downloads, updates and online apps still use the network.</p>
+        <p><strong>On your network.</strong> In the demo, audio stays on the Mac with the microphone. Command text and relevant screen context go to Qwen on a second Mac. Both devices are under the same owner’s control.</p>
+        <details><summary>What if I connect an external API?</summary>
+          <p>An optional OpenAI-compatible endpoint can receive command text, window titles, labels and text from the screen. When Vision fallback is enabled, a remote model can also receive an image of the active window. For a custom API this is on by default. Turn off <strong>Allow this API as remote Vision fallback</strong> to keep images local.</p>
+        </details>
+        <details><summary>Does the agent keep my commands?</summary>
+          <p>The panel shows recent commands for review. Transcript logging to the local diagnostic file is off by default. Check <strong>Settings → Log transcripts locally</strong> before sharing logs.</p>
+        </details>
+      </div>
+    </section>
+    <section id="research">
+      <h2><span>06</span>Built on ANEMLL research</h2>
+      <div>
+        <p>We built Agent Host to help coding agents inspect and operate Mac apps during development. We added voice and a desktop world model that remembers where you saw a window, then checks it again before acting.</p>
+        <p>Explore our work on <a href="https://github.com/Anemll/system1-ane">System 1 decisions</a>, <a href="https://github.com/Anemll/anemll-embeddings">embeddings</a> and <a href="https://www.anemll.com/forge/research/">local inference with Forge</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><strong>ANEMLL</strong><a href="https://www.anemll.com/forge/">Forge</a><a href="https://github.com/Anemll/anemll_macOS_agent">GitHub ↗</a><a href="https://huggingface.co/anemll/anemll-agent-coreai">Core AI models ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog id="player" aria-labelledby="player-title">
+  <div class="bar">
+    <h2 id="player-title">ANEMLL Agent Host <span>1:16 · Narrated demo</span></h2>
+    <button class="close" type="button" aria-label="Close video" autofocus>×</button>
+  </div>
+  <video controls playsinline preload="none" poster="preview.jpg" src="demo.mp4" width="1920" height="1080" aria-label="Saving, opening and closing a PDF by voice, with on-screen captions"> <a href="demo.mp4">Open video</a> </video>
+  <p hidden class="fallback">This browser couldn’t play the video. <a href="demo.mp4">Open the MP4</a></p>
+</dialog>
+</body>
+</html>
