@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@anemll">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="agent.css">
+  <link rel="stylesheet" href="agent.css?v=permissions1">
   <script defer src="agent.js"></script>
 </head>
 <body>
@@ -128,13 +128,46 @@
       <div>
         <ol>
           <li>Open the disk image and drag <strong>AnemllAgentHost</strong> into Applications. Launch the app and open <strong>Setup &amp; Models</strong> from the menu bar.</li>
-          <li>Review the permissions. Screen Recording lets the agent see the screen, Accessibility lets it operate controls, and Microphone lets you speak commands.</li>
+          <li id="permissions">In <strong>Permissions</strong>, click <strong>Grant Accessibility</strong> to let Agent Host click and type. Open <strong>System Settings → Privacy &amp; Security</strong>.
+            <details open>
+              <summary>macOS 27.3 or later</summary>
+              <p>Scroll down to <strong>System &amp; App Protection Override</strong>.</p>
+              <figure class="permission-shot"><img src="permissions/control-heading.png" alt="System &amp; App Protection Override in macOS System Settings" width="976" height="168" loading="lazy"></figure>
+              <p>Click <strong>+</strong> at the bottom left of the app list, even if the list is empty.</p>
+              <figure class="permission-shot add-control"><img src="permissions/add-control.png" alt="The plus button is to the left of the minus button below the list." width="976" height="64" loading="lazy"></figure>
+              <p>Select <strong>AnemllAgentHost</strong> under <strong>Recently Requested</strong>. If it’s missing, use <strong>Choose App…</strong> to open the file picker. If the picker opens directly, you can skip the menu. Select <strong>Applications → AnemllAgentHost.app</strong> and click <strong>Add</strong>.</p>
+              <p><strong>Choose the access you need</strong></p>
+              <ul>
+                <li><strong>Choose Apps</strong> limits control to selected apps. Add the apps you need and select <strong>Ask First</strong> or <strong>At Any Time</strong> for each. Some desktop-wide commands may be unavailable.</li>
+                <li><strong>Override System Protections</strong> gives Agent Host control of your entire Mac, including access to background windows and keystrokes. Choose this only if you trust the app and need that access. <a href="https://support.apple.com/en-us/149699">Review Apple’s guidance</a>.</li>
+              </ul>
+              <p class="permission-help"><strong>Is Allow dimmed?</strong> Scroll to the bottom of the full-access warning. Review each item and click <strong>OK</strong> next to each one you accept. Once you’ve acknowledged every item, click <strong>Allow System &amp; App Protection Override</strong>. Authenticate and click <strong>Modify Settings</strong> if prompted.</p>
+              <figure class="permission-shot"><img src="permissions/control-granted.png" alt="AnemllAgentHost with the full-control setting and an Info button on the right." width="976" height="94" loading="lazy"><figcaption>Example of full control. Click ⓘ to review the access you granted.</figcaption></figure>
+            </details>
+            <details>
+              <summary>macOS 27.0–27.2</summary>
+              <p>Open <strong>Device Control and Data Access</strong> and turn on <strong>AnemllAgentHost</strong>. If it’s missing, click <strong>+</strong> and select it in Applications. Earlier macOS releases call this setting <strong>Accessibility</strong>.</p>
+            </details>
+          </li>
+          <li>Back in <strong>Permissions</strong>, click <strong>Grant Screen Recording</strong> so Agent Host can read the screen. Enable <strong>AnemllAgentHost</strong> in <strong>Screen &amp; System Audio Recording</strong>. Choose <strong>Quit &amp; Reopen</strong> if prompted.
+            <figure class="permission-shot"><img src="permissions/recording.png" alt="Screen &amp; System Audio Recording with the switch for AnemllAgentHost turned on." width="976" height="212" loading="lazy"></figure>
+          </li>
+          <li>For voice commands, click <strong>Grant Microphone</strong> and allow access. If you previously declined, enable <strong>AnemllAgentHost</strong> in <strong>Privacy &amp; Security → Microphone</strong>.
+            <figure class="permission-shot"><img src="permissions/microphone.png" alt="AnemllAgentHost enabled in Microphone settings." width="976" height="84" loading="lazy"></figure>
+            Check for <strong>Granted</strong> beside each permission you enabled, then click <strong>Next</strong>.
+          </li>
           <li>Review the model licenses and select <strong>Download &amp; Install</strong>. The app verifies the downloads from <a href="https://huggingface.co/anemll/anemll-agent-coreai">Hugging Face</a>.</li>
           <li>Choose <strong>Core AI Only</strong> for basic offline tasks. For multi-step tasks like the demo, open the bundled <a href="https://www.anemll.com/forge/">ANEMLL Forge</a> app to download Qwen, or connect to another Mac running Forge.</li>
         </ol>
         <p>Use <strong>ANEMLL Forge 0.2.6 or later</strong> on the Mac running Qwen. This version includes the visual cache fix the agent needs to check the screen reliably between steps. The bundled app already meets this requirement.</p>
         <p class="tip">To review each step before it runs, turn on <strong>Guided mode</strong> in Settings. Use <strong>Recent</strong> to see why a command stopped, edit it or try again.</p>
       </div>
+      <aside class="first-launch" id="m1">
+        <h3>First launch on M1 Macs</h3>
+        <p>After the download, allow <strong>2–5 minutes</strong> for the Core AI pack to compile models for the Apple Neural Engine (ANE). Local Forge can take <strong>4–8 minutes</strong> on its first start.</p>
+        <p>Keep the apps open while they finish. Later launches reuse the cache.</p>
+        <p>Jeff was especially slow to compile on the M1 Neural Engine. Since build 72, Agent Host prefers the GPU for this optional model on M1 Macs.</p>
+      </aside>
     </section>
     <section id="models">
       <h2><span>04</span>What runs on your Mac</h2>
