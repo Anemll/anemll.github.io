@@ -44,7 +44,8 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Mac</a>
           <a class="button" href="demo.mp4?v=4" data-start="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"/></svg>Watch demo <span>1:16</span></a>
         </div>
-        <p class="note">Apple silicon · macOS 27 or later &nbsp; <a href="#setup">Setup guide</a></p>
+        <p class="note">Apple silicon · macOS 27 or later</p>
+        <p class="note"><a href="#setup">Setup guide</a> &nbsp; <a href="https://github.com/Anemll/anemll_macOS_agent">Source on GitHub ↗</a> &nbsp; <a href="#contribute">Build &amp; contribute</a></p>
       </div>
       <figure class="sample" aria-label="Interactive example of a PDF task">
         <div class="desktop" data-view="0" aria-hidden="true">
@@ -201,6 +202,19 @@
       <div>
         <p>We built Agent Host to help coding agents inspect and operate Mac apps during development. We added voice and a desktop world model that remembers where you saw a window, then checks it again before acting.</p>
         <p>Explore our work on <a href="https://github.com/Anemll/system1-ane">System 1 decisions</a>, <a href="https://github.com/Anemll/anemll-embeddings">embeddings</a> and <a href="https://www.anemll.com/forge/research/">local inference with Forge</a>.</p>
+      </div>
+    </section>
+    <section id="contribute">
+      <h2><span>07</span>Contributions welcome</h2>
+      <div>
+        <p>I use Agent Host every day. I’d love your help making it more reliable in the apps you use.</p>
+        <p>If a command goes wrong, <a href="https://github.com/Anemll/anemll_macOS_agent/issues">open an issue</a> with the app, what you said, what you expected and what happened. Replace private details with examples. Pull requests for fixes, tests and documentation are welcome.</p>
+        <p>To get started, clone the <a href="https://github.com/Anemll/anemll_macOS_agent">source on GitHub</a> and run <a href="https://github.com/Anemll/anemll_macOS_agent/blob/main/Tests/run-action-checks.sh"><code>bash Tests/run-action-checks.sh</code></a> from the project folder. This tests how the agent runs one action at a time, without downloading models or controlling your Mac.</p>
+        <details id="build">
+          <summary>Build from source</summary>
+          <p>Use an Apple silicon Mac with Xcode and the macOS 27 SDK. A full build also requires the native Forge Gemma E2B sources, which are missing from the public Forge checkout. The Agent Host repository alone won’t build the complete app.</p>
+          <p>If you have those sources, follow the <a href="https://github.com/Anemll/anemll_macOS_agent/blob/main/Gemma/README.md#build">Forge and SentencePiece setup</a>, then run the <a href="https://github.com/Anemll/anemll_macOS_agent#building-from-source">Xcode build command in the README</a>.</p>
+        </details>
       </div>
     </section>
   </div>
