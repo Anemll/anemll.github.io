@@ -41,6 +41,12 @@ h1 span{color:var(--ice);background:linear-gradient(105deg,#79eaff,#9cb8ff 65%,#
 .primary:hover{background:#bff1ff;color:#07162e}
 .note,.fine{color:var(--soft);font-size:.86rem}
 .note a{white-space:nowrap}
+.project-links,.project-links span{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.project-links{margin-top:12px}
+.star-link{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:9px;border:1px solid #c7dcff40;background:#c7dcff10;color:var(--ink);font-weight:640;text-decoration:none}
+.star-link svg{fill:none;stroke:#ffda79;stroke-width:1.9;stroke-linejoin:round}
+.star-link:hover,.star-link:focus-visible{background:#c7dcff24}
+.star-link:hover svg,.star-link:focus-visible svg{fill:#ffda79}
 .sample{container-type:inline-size;min-width:0;position:relative}
 .desktop{
   position:relative;aspect-ratio:1.55;border-radius:4.8cqw;overflow:hidden;
